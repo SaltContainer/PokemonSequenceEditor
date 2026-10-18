@@ -42,12 +42,14 @@ namespace PokemonSequenceEditor.Engine
                 };
                 editorFile.Groups.Add(editorGroup);
 
-                editorFile.Commands.AddRange([.. bdspGroup.Commands.Select(c =>
+                editorGroup.Commands = [.. bdspGroup.Commands.Select(c =>
                 {
                     var editorCommand = EditorSequenceFileCommand.ConvertFromBDSPCommand(c);
                     editorCommand.Group = editorGroup;
                     return editorCommand;
-                })]);
+                })];
+
+                editorFile.Commands.AddRange(editorGroup.Commands);
             }
 
             return editorFile;

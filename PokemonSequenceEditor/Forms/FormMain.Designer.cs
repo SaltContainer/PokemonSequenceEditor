@@ -30,7 +30,6 @@
         {
             button1 = new Button();
             label1 = new Label();
-            panelTimeline = new Panel();
             SuspendLayout();
             // 
             // button1
@@ -54,22 +53,11 @@
             label1.TabIndex = 1;
             label1.Text = "0 commands total, in 0 groups";
             // 
-            // panelTimeline
-            // 
-            panelTimeline.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            panelTimeline.AutoScroll = true;
-            panelTimeline.BackColor = SystemColors.ControlLight;
-            panelTimeline.Location = new Point(12, 73);
-            panelTimeline.Name = "panelTimeline";
-            panelTimeline.Size = new Size(776, 365);
-            panelTimeline.TabIndex = 2;
-            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(panelTimeline);
             Controls.Add(label1);
             Controls.Add(button1);
             MinimumSize = new Size(816, 489);
@@ -83,6 +71,5 @@
 
         private Button button1;
         private Label label1;
-        private Panel panelTimeline;
     }
 }

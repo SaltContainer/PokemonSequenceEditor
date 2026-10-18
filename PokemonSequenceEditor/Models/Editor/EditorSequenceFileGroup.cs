@@ -15,6 +15,16 @@
         public byte ColB { get; set; }
         public string GrpOption { get; set; }
 
-        public List<EditorSequenceFileGroupOption> GroupOption { get; set; }
+        public List<EditorSequenceFileGroupOption> GroupOption { get; set; } = [];
+        public List<EditorSequenceFileCommand> Commands { get; set; } = [];
+
+        public int MinimumStartFrame => Commands.Min(c => c.StartFrame);
+        public int MaximumEndFrame => Commands.Max(c => c.EndFrame);
+
+        public void AddCommand(EditorSequenceFileCommand command)
+        {
+            command.Group = this;
+            Commands.Add(command);
+        }
     }
 }

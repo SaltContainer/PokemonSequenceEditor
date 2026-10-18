@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Controls;
 using PokemonSequenceEditor.Engine;
 using PokemonSequenceEditor.Models.Editor;
 
@@ -9,16 +10,34 @@ namespace PokemonSequenceEditor.Forms
 
         private EditorSequenceFile loadedFile;
 
+        private TimelineControl timelineControl;
+
         public FormMain()
         {
             InitializeComponent();
 
             engine = new SequenceEditorEngine();
+
+            CreateTimeline();
+        }
+
+        private void CreateTimeline()
+        {
+            timelineControl = new TimelineControl();
+            timelineControl.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            timelineControl.BackColor = SystemColors.ControlLight;
+            timelineControl.Location = new Point(12, 73);
+            timelineControl.Name = "timelineControl";
+            timelineControl.Size = new Size(776, 365);
+            timelineControl.TabIndex = 2;
+
+            Controls.Add(timelineControl);
         }
 
         private void ReadFile(string path)
         {
             loadedFile = engine.ReadBDSPSequenceFileFromJSON(path);
+            timelineControl.SequenceFile = loadedFile;
             label1.Text = $"{loadedFile.Commands.Count} commands total, in {loadedFile.Groups.Count} groups";
         }
 
