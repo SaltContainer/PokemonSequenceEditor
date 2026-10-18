@@ -1,0 +1,30 @@
+using PokemonSequenceEditor.Models.BDSP;
+using PokemonSequenceEditor.Models.Enums;
+using System.Numerics;
+
+namespace PokemonSequenceEditor.Models.Editor.Commands
+{
+    public class SoundBelugaMoveRelativePoke : EditorSequenceFileCommand
+    {
+        public override CommandNo CommandNo => CommandNo.SoundBelugaMoveRelativePoke;
+        public override string Name => "SoundBelugaMoveRelativePoke";
+        public override string Color => "blue";
+        public override string Type => "";
+        public override string PreFunc => "";
+
+		public SEQ_DEF_POS Trg { get; set; }
+		public SEQ_DEF_NODE Node { get; set; }
+		public Vector3 Pos { get; set; }
+		public int Rate { get; set; }
+		public SEQ_DEF_MOVETYPE Move { get; set; }
+
+        public SoundBelugaMoveRelativePoke(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        {
+            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            Node = (SEQ_DEF_NODE?)bdspCommand.Macro.GetValue("node")?.ParseInt() ?? 0;
+            Pos = bdspCommand.Macro.GetValue("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Rate = bdspCommand.Macro.GetValue("rate")?.ParseInt() ?? 100;
+            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
+        }
+    }
+}

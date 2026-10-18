@@ -1,0 +1,21 @@
+using PokemonSequenceEditor.Models.BDSP;
+using PokemonSequenceEditor.Models.Enums;
+
+namespace PokemonSequenceEditor.Models.Editor.Commands
+{
+    public class Sound3DPostEvent : EditorSequenceFileCommand
+    {
+        public override CommandNo CommandNo => CommandNo.Sound3DPostEvent;
+        public override string Name => "Sound3DPostEvent";
+        public override string Color => "blue";
+        public override string Type => "one_frame";
+        public override string PreFunc => "";
+
+		public string Event { get; set; }
+
+        public Sound3DPostEvent(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        {
+            Event = bdspCommand.Macro.GetValue("event")?.ParseString() ?? string.Empty;
+        }
+    }
+}

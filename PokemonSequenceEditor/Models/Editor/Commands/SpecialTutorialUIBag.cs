@@ -1,0 +1,21 @@
+using PokemonSequenceEditor.Models.BDSP;
+using PokemonSequenceEditor.Models.Enums;
+
+namespace PokemonSequenceEditor.Models.Editor.Commands
+{
+    public class SpecialTutorialUIBag : EditorSequenceFileCommand
+    {
+        public override CommandNo CommandNo => CommandNo.SpecialTutorialUIBag;
+        public override string Name => "SpecialTutorialUIBag";
+        public override string Color => "purple";
+        public override string Type => "one_frame";
+        public override string PreFunc => "";
+
+		public bool Visible { get; set; }
+
+        public SpecialTutorialUIBag(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        {
+            Visible = bdspCommand.Macro.GetValue("visible")?.ParseBool() ?? false;
+        }
+    }
+}

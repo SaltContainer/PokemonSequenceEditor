@@ -1,0 +1,19 @@
+using PokemonSequenceEditor.Models.BDSP;
+using PokemonSequenceEditor.Models.Enums;
+
+namespace PokemonSequenceEditor.Models.Editor.Commands
+{
+    public class LabelOtherModel : EditorSequenceFileCommand
+    {
+        public override CommandNo CommandNo => CommandNo.LabelOtherModel;
+        public override string Name => "LabelOtherModel";
+        public override string Color => "violet";
+        public override string Type => "";
+        public override string PreFunc => "";
+
+
+        public LabelOtherModel(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        {
+        }
+    }
+}

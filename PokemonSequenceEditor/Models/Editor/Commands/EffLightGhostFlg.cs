@@ -1,0 +1,23 @@
+using PokemonSequenceEditor.Models.BDSP;
+using PokemonSequenceEditor.Models.Enums;
+
+namespace PokemonSequenceEditor.Models.Editor.Commands
+{
+    public class EffLightGhostFlg : EditorSequenceFileCommand
+    {
+        public override CommandNo CommandNo => CommandNo.EffLightGhostFlg;
+        public override string Name => "EffLightGhostFlg";
+        public override string Color => "lightgreen";
+        public override string Type => "";
+        public override string PreFunc => "";
+
+		public bool Visible { get; set; }
+		public bool SubCamera { get; set; }
+
+        public EffLightGhostFlg(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        {
+            Visible = bdspCommand.Macro.GetValue("visible")?.ParseBool() ?? true;
+            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
+        }
+    }
+}

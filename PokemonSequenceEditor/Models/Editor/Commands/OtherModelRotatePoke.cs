@@ -1,0 +1,29 @@
+using PokemonSequenceEditor.Models.BDSP;
+using PokemonSequenceEditor.Models.Enums;
+
+namespace PokemonSequenceEditor.Models.Editor.Commands
+{
+    public class OtherModelRotatePoke : EditorSequenceFileCommand
+    {
+        public override CommandNo CommandNo => CommandNo.OtherModelRotatePoke;
+        public override string Name => "OtherModelRotatePoke";
+        public override string Color => "violet";
+        public override string Type => "one_frame";
+        public override string PreFunc => "";
+
+		public SEQ_DEF_POS TrgPoke { get; set; }
+		public SEQ_DEF_POS DirPoke { get; set; }
+		public SEQ_DEF_NODE Node { get; set; }
+		public float Ofs { get; set; }
+		public SEQ_DEF_MOVETYPE Move { get; set; }
+
+        public OtherModelRotatePoke(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        {
+            TrgPoke = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trgPoke")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            DirPoke = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("dirPoke")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            Node = (SEQ_DEF_NODE?)bdspCommand.Macro.GetValue("node")?.ParseInt() ?? 0;
+            Ofs = bdspCommand.Macro.GetValue("ofs")?.ParseFloat() ?? 0.0f;
+            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
+        }
+    }
+}

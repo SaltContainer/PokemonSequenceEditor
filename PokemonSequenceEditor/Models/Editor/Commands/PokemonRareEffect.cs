@@ -1,0 +1,21 @@
+using PokemonSequenceEditor.Models.BDSP;
+using PokemonSequenceEditor.Models.Enums;
+
+namespace PokemonSequenceEditor.Models.Editor.Commands
+{
+    public class PokemonRareEffect : EditorSequenceFileCommand
+    {
+        public override CommandNo CommandNo => CommandNo.PokemonRareEffect;
+        public override string Name => "PokemonRareEffect";
+        public override string Color => "red";
+        public override string Type => "one_frame";
+        public override string PreFunc => "";
+
+		public SEQ_DEF_POS Trg { get; set; }
+
+        public PokemonRareEffect(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        {
+            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+        }
+    }
+}

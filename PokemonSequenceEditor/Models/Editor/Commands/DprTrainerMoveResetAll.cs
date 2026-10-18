@@ -1,0 +1,21 @@
+using PokemonSequenceEditor.Models.BDSP;
+using PokemonSequenceEditor.Models.Enums;
+
+namespace PokemonSequenceEditor.Models.Editor.Commands
+{
+    public class DprTrainerMoveResetAll : EditorSequenceFileCommand
+    {
+        public override CommandNo CommandNo => CommandNo.DprTrainerMoveResetAll;
+        public override string Name => "DprTrainerMoveResetAll";
+        public override string Color => "lightyellow";
+        public override string Type => "one_frame";
+        public override string PreFunc => "";
+
+		public SEQ_DEF_DEFAULT_PLACEMENT Place { get; set; }
+
+        public DprTrainerMoveResetAll(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        {
+            Place = (SEQ_DEF_DEFAULT_PLACEMENT?)bdspCommand.Macro.GetValue("place")?.ParseInt() ?? 0;
+        }
+    }
+}

@@ -1,0 +1,28 @@
+using PokemonSequenceEditor.Models.BDSP;
+using PokemonSequenceEditor.Models.Enums;
+using System.Numerics;
+
+namespace PokemonSequenceEditor.Models.Editor.Commands
+{
+    public class PokemonScale : EditorSequenceFileCommand
+    {
+        public override CommandNo CommandNo => CommandNo.PokemonScale;
+        public override string Name => "PokemonScale";
+        public override string Color => "red";
+        public override string Type => "";
+        public override string PreFunc => "";
+
+		public SEQ_DEF_POS Trg { get; set; }
+		public Vector3 Scale { get; set; }
+		public bool Relative { get; set; }
+		public SEQ_DEF_MOVETYPE Move { get; set; }
+
+        public PokemonScale(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        {
+            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            Scale = bdspCommand.Macro.GetValue("scale")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            Relative = bdspCommand.Macro.GetValue("relative")?.ParseBool() ?? false;
+            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
+        }
+    }
+}

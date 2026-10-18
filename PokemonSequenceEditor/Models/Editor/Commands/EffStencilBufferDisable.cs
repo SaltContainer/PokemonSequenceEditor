@@ -1,0 +1,19 @@
+using PokemonSequenceEditor.Models.BDSP;
+using PokemonSequenceEditor.Models.Enums;
+
+namespace PokemonSequenceEditor.Models.Editor.Commands
+{
+    public class EffStencilBufferDisable : EditorSequenceFileCommand
+    {
+        public override CommandNo CommandNo => CommandNo.EffStencilBufferDisable;
+        public override string Name => "EffStencilBufferDisable";
+        public override string Color => "lightgreen";
+        public override string Type => "one_frame";
+        public override string PreFunc => "";
+
+
+        public EffStencilBufferDisable(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        {
+        }
+    }
+}

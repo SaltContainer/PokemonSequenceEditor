@@ -1,0 +1,23 @@
+using PokemonSequenceEditor.Models.BDSP;
+using PokemonSequenceEditor.Models.Enums;
+
+namespace PokemonSequenceEditor.Models.Editor.Commands
+{
+    public class EffDepthOfFieldFlg : EditorSequenceFileCommand
+    {
+        public override CommandNo CommandNo => CommandNo.EffDepthOfFieldFlg;
+        public override string Name => "EffDepthOfFieldFlg";
+        public override string Color => "lightgreen";
+        public override string Type => "";
+        public override string PreFunc => "";
+
+		public bool Enable { get; set; }
+		public bool SubCamera { get; set; }
+
+        public EffDepthOfFieldFlg(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        {
+            Enable = bdspCommand.Macro.GetValue("enable")?.ParseBool() ?? true;
+            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
+        }
+    }
+}
