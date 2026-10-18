@@ -28,7 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            SuspendLayout();
+            ResumeLayout(false);
         }
 
         #endregion

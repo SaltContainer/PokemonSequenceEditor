@@ -23,6 +23,8 @@ namespace PokemonSequenceEditor.Models.Editor
         public abstract string Type { get; }
         public abstract string PreFunc { get; }
 
+        public int FrameCount => EndFrame - StartFrame;
+
         public EditorSequenceFileCommand(SequenceFileCommand bdspCommand)
         {
             StartFrame = bdspCommand.StartFrame;

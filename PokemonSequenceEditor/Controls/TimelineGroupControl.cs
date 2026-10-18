@@ -1,28 +1,82 @@
 ﻿using PokemonSequenceEditor.Models.Editor;
+using PokemonSequenceEditor.Utils;
 
 namespace PokemonSequenceEditor.Controls
 {
     public partial class TimelineGroupControl : Control
     {
-        public EditorSequenceFileGroup Group { get; private set; }
+        private List<TimelineCommandControl> commandControls = [];
+        private Label lbName;
 
-        public TimelineGroupControl(EditorSequenceFileGroup group)
+        private EditorSequenceFileGroup _group;
+        public EditorSequenceFileGroup Group
+        {
+            get => _group;
+            set
+            {
+                _group = value;
+                RecreateControls();
+                Invalidate();
+            }
+        }
+
+        public TimelineGroupControl(EditorSequenceFileGroup group, int index)
         {
             InitializeComponent();
 
+            SetStyle(ControlStyles.ResizeRedraw, true);
+
+            InitializeNameLabel(group, index);
+            InitializeGroupFields(group, index);
+
             Group = group;
-
-            Name = $"tlgrp{Group.Name}";
-            BackColor = Color.FromArgb(Group.BgColR, Group.BgColG, Group.BgColB);
-            TabIndex = Group.GrpNo;
-
-            UpdateSize();
         }
 
-        private void UpdateSize()
+        private void InitializeNameLabel(EditorSequenceFileGroup group, int index)
         {
-            Size = new Size(Group.MaximumEndFrame - Group.MinimumStartFrame, 10);
-            Invalidate();
+            SuspendLayout();
+            lbName = new Label();
+            lbName.Name = "lbName";
+            lbName.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            lbName.AutoSize = true;
+            lbName.Location = new Point(Constants.Layout.GroupNamePadding.Left, Constants.Layout.GroupNamePadding.Top);
+            lbName.Text = group.Name;
+            lbName.BackColor = Color.Transparent;
+            Controls.Add(lbName);
+            ResumeLayout(false);
+        }
+
+        private void InitializeGroupFields(EditorSequenceFileGroup group, int index)
+        {
+            SuspendLayout();
+            Name = $"tlgrp{group.Name}";
+            TabIndex = index;
+            Size = new Size(100, Constants.Layout.GroupBorder.Top + Constants.Layout.GroupBorder.Bottom +
+                                 Constants.Layout.GroupPadding.Top + Constants.Layout.GroupPadding.Bottom +
+                                 group.Commands.Count * Constants.Layout.CommandSize.Height);
+            Dock = DockStyle.Fill;
+            ResumeLayout(false);
+        }
+
+        public void AddCommand(EditorSequenceFileCommand command)
+        {
+            var commandControl = new TimelineCommandControl(command, commandControls.Count);
+            commandControls.Add(commandControl);
+            Controls.Add(commandControl);
+        }
+
+        private void RecreateControls()
+        {
+            foreach (var control in commandControls)
+            {
+                control.Dispose();
+                Controls.Remove(control);
+            }
+
+            commandControls.Clear();
+
+            foreach (var command in Group.Commands)
+                AddCommand(command);
         }
 
         protected override void OnPaint(PaintEventArgs pe)
@@ -32,7 +86,13 @@ namespace PokemonSequenceEditor.Controls
             rect.Width -= 1;
             rect.Height -= 1;
 
-            pe.Graphics.DrawRectangle(new Pen(BackColor), rect);
+            pe.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(Group.BgColR, Group.BgColG, Group.BgColB)), rect);
+
+            rect.X += Constants.Layout.GroupBorder.Left;
+            rect.Y += Constants.Layout.GroupBorder.Top;
+            rect.Width -= (Constants.Layout.GroupBorder.Left + Constants.Layout.GroupBorder.Right);
+            rect.Height -= (Constants.Layout.GroupBorder.Top + Constants.Layout.GroupBorder.Bottom);
+            pe.Graphics.FillRectangle(new SolidBrush(SystemColors.ControlLight), rect);
         }
     }
 }
