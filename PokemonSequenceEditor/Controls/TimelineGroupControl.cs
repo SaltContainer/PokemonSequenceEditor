@@ -60,7 +60,7 @@ namespace PokemonSequenceEditor.Controls
 
         public void AddCommand(EditorSequenceFileCommand command)
         {
-            var commandControl = new TimelineCommandControl(command, commandControls.Count);
+            var commandControl = new TimelineCommandControl(command, commandControls.Count, this);
             commandControls.Add(commandControl);
             Controls.Add(commandControl);
         }

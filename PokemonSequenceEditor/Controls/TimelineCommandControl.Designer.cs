@@ -28,7 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            SuspendLayout();
+            // 
+            // TimelineCommandControl
+            // 
+            MouseDoubleClick += TimelineCommandControl_MouseDoubleClick;
+            ResumeLayout(false);
         }
 
         #endregion
