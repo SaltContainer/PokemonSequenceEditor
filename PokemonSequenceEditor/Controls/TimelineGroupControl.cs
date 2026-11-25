@@ -1,4 +1,5 @@
-﻿using PokemonSequenceEditor.Models.Editor;
+﻿using PokemonSequenceEditor.Forms;
+using PokemonSequenceEditor.Models.Editor;
 using PokemonSequenceEditor.Utils;
 
 namespace PokemonSequenceEditor.Controls
@@ -42,6 +43,8 @@ namespace PokemonSequenceEditor.Controls
             lbName.Location = new Point(Constants.Layout.GroupNamePadding.Left, Constants.Layout.GroupNamePadding.Top);
             lbName.Text = group.Name;
             lbName.BackColor = Color.Transparent;
+            lbName.ForeColor = Color.FromArgb(group.ColR, group.ColG, group.ColB);
+            lbName.MouseDoubleClick += TimelineGroupControl_MouseDoubleClick;
             Controls.Add(lbName);
             ResumeLayout(false);
         }
@@ -56,6 +59,12 @@ namespace PokemonSequenceEditor.Controls
                                  group.Commands.Count * Constants.Layout.CommandSize.Height);
             Dock = DockStyle.Fill;
             ResumeLayout(false);
+        }
+
+        private void UpdateData(EditorSequenceFileGroup group)
+        {
+            lbName.Text = group.Name;
+            lbName.ForeColor = Color.FromArgb(group.ColR, group.ColG, group.ColB);
         }
 
         public void AddCommand(EditorSequenceFileCommand command)
@@ -93,6 +102,17 @@ namespace PokemonSequenceEditor.Controls
             rect.Width -= (Constants.Layout.GroupBorder.Left + Constants.Layout.GroupBorder.Right);
             rect.Height -= (Constants.Layout.GroupBorder.Top + Constants.Layout.GroupBorder.Bottom);
             pe.Graphics.FillRectangle(new SolidBrush(SystemColors.ControlLight), rect);
+        }
+
+        private void TimelineGroupControl_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            var form = new FormGroupEditor(_group);
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                UpdateData(_group);
+                Invalidate();
+                lbName.Invalidate();
+            }
         }
     }
 }

@@ -29,6 +29,10 @@
         private void InitializeComponent()
         {
             SuspendLayout();
+            // 
+            // TimelineGroupControl
+            // 
+            MouseDoubleClick += TimelineGroupControl_MouseDoubleClick;
             ResumeLayout(false);
         }
 

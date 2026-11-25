@@ -2,6 +2,8 @@
 using PokemonSequenceEditor.Models.Editor.Commands;
 using PokemonSequenceEditor.Models.Enums;
 using PokemonSequenceEditor.Models.Unity;
+using PokemonSequenceEditor.Utils;
+using System.Reflection;
 
 namespace PokemonSequenceEditor.Models.Editor
 {
@@ -24,6 +26,8 @@ namespace PokemonSequenceEditor.Models.Editor
         public abstract string PreFunc { get; }
 
         public int FrameCount => EndFrame - StartFrame;
+
+        public List<PropertyInfo> SubCommandProperties => [.. GetType().GetProperties().Where(p => !p.DeclaringType.Equals(typeof(EditorSequenceFileCommand)) && !Constants.CommandEditor.IgnoredCommonProperties.Contains(p.Name))];
 
         public EditorSequenceFileCommand(SequenceFileCommand bdspCommand)
         {

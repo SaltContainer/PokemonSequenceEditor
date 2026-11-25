@@ -172,10 +172,10 @@
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(12, 404);
+            btnSave.Location = new Point(12, 227);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(360, 34);
-            btnSave.TabIndex = 14;
+            btnSave.TabIndex = 15;
             btnSave.Text = "Save";
             btnSave.UseVisualStyleBackColor = true;
             btnSave.Click += btnSave_Click;
@@ -185,7 +185,7 @@
             AcceptButton = btnSave;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(384, 450);
+            ClientSize = new Size(384, 273);
             Controls.Add(btnSave);
             Controls.Add(numCamFilePathID);
             Controls.Add(lbCamFilePathID);
@@ -203,8 +203,8 @@
             Controls.Add(lbStartFrame);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
-            MaximumSize = new Size(400, 489);
-            MinimumSize = new Size(400, 489);
+            MaximumSize = new Size(400, 312);
+            MinimumSize = new Size(400, 312);
             Name = "FormCommandEditor";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Command Editor";

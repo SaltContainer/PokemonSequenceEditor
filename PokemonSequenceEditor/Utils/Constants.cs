@@ -2,6 +2,30 @@
 {
     public static class Constants
     {
+        public static class CommandEditor
+        {
+            public static string[] IgnoredCommonProperties => ["CommandNo", "Name", "Color", "Type", "PreFunc"];
+
+            public static Point PropertiesValueLocation => new Point(109, 227);
+            public static Point PropertiesNameLocation => new Point(12, 229);
+
+            public static Size PropertiesFullSize => new Size(263, 29);
+            public static Size PropertiesNameSize => new Size(91, 15);
+
+            public static Size PropertiesTextBoxSize => new Size(263, 23);
+            public static Size PropertiesNumFieldSize => new Size(155, 23);
+
+            public static Point PropertiesVector3NumFieldYLocation => new Point(198, 227);
+            public static Point PropertiesVector3NumFieldZLocation => new Point(288, 227);
+            public static Size PropertiesVector3NumFieldXSize => new Size(84, 23);
+            public static Size PropertiesVector3NumFieldYSize => new Size(85, 23);
+            public static Size PropertiesVector3NumFieldZSize => new Size(84, 23);
+
+            public static Size PropertiesEnumComboBoxSize => new Size(155, 23);
+            public static Point PropertiesEnumNumFieldLocation => new Point(270, 227);
+            public static Size PropertiesEnumNumFieldSize => new Size(102, 23);
+        }
+
         public static class Layout
         {
             public static Padding GroupPadding => new Padding(3, 3, 3, 3);
