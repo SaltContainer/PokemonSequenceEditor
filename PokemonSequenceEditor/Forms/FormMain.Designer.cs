@@ -30,6 +30,7 @@
         {
             button1 = new Button();
             label1 = new Label();
+            button2 = new Button();
             SuspendLayout();
             // 
             // button1
@@ -47,17 +48,29 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(128, 12);
+            label1.Location = new Point(244, 9);
             label1.Name = "label1";
             label1.Size = new Size(168, 15);
             label1.TabIndex = 1;
             label1.Text = "0 commands total, in 0 groups";
+            // 
+            // button2
+            // 
+            button2.AllowDrop = true;
+            button2.Location = new Point(128, 12);
+            button2.Name = "button2";
+            button2.Size = new Size(110, 55);
+            button2.TabIndex = 2;
+            button2.Text = "button2";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
             // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(button2);
             Controls.Add(label1);
             Controls.Add(button1);
             MinimumSize = new Size(816, 489);
@@ -71,5 +84,6 @@
 
         private Button button1;
         private Label label1;
+        private Button button2;
     }
 }

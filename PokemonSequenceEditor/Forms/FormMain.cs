@@ -56,5 +56,25 @@ namespace PokemonSequenceEditor.Forms
             else
                 ReadFile(files[0]);
         }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            if (loadedFile == null)
+                return;
+
+            using SaveFileDialog saveFileDialog = new SaveFileDialog();
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    engine.SaveToBDSPSequenceFile(loadedFile, saveFileDialog.FileName);
+                    MessageBox.Show("Successfully saved the sequence file!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("There was an error while saving the sequence file. Full exception: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
     }
 }

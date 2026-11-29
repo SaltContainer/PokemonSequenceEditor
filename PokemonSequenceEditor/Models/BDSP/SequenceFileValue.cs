@@ -6,6 +6,14 @@ namespace PokemonSequenceEditor.Models.BDSP
     public class SequenceFileValue
     {
         private static CultureInfo culture_us;
+        private static CultureInfo Culture_US
+        {
+            get
+            {
+                culture_us ??= CultureInfo.CreateSpecificCulture("en-us");
+                return culture_us;
+            }
+        }
 
         public string Name { get; set; }
         public List<string> Values { get; set; }
@@ -56,12 +64,45 @@ namespace PokemonSequenceEditor.Models.BDSP
 
         private float? float_Parse(string s)
         {
-            culture_us ??= CultureInfo.CreateSpecificCulture("en-us");
-
-            if (float.TryParse(s, NumberStyles.Float | NumberStyles.AllowThousands, culture_us, out float result))
+            if (float.TryParse(s, NumberStyles.Float | NumberStyles.AllowThousands, Culture_US, out float result))
                 return result;
             else
                 return null;
+        }
+
+        public void SetValuesFrom(string value)
+        {
+            Values = [value];
+        }
+
+        public void SetValuesFrom(int value)
+        {
+            Values = [value.ToString()];
+        }
+
+        public void SetValuesFrom(Vector3 value)
+        {
+            Values = [float_Convert(value.X), float_Convert(value.Y), float_Convert(value.Z)];
+        }
+
+        public void SetValuesFrom(float value)
+        {
+            Values = [float_Convert(value)];
+        }
+
+        public void SetValuesFrom(bool value)
+        {
+            Values = [value ? "1" : "0"];
+        }
+
+        public void SetValuesFrom(bool[] value)
+        {
+            Values = [value[0] ? "1" : "0", value[1] ? "1" : "0", value[2] ? "1" : "0"];
+        }
+
+        private string float_Convert(float f)
+        {
+            return f.ToString("F6", Culture_US);
         }
     }
 }
