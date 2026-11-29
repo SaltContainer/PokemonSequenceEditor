@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,11 +12,17 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("farDepth")]
 		public float FarDepth { get; set; }
+		[CommandValueName("focalLength")]
 		public float FocalLength { get; set; }
+		[CommandValueName("distance")]
 		public float Distance { get; set; }
+		[CommandValueName("blurry")]
 		public float Blurry { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
+		[CommandValueName("isReset")]
 		public bool IsReset { get; set; }
 
         public PostEffectDepthOfFieldSet(SequenceFileCommand bdspCommand) : base(bdspCommand)

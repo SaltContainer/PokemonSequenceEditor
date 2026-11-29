@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,8 +13,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("length")]
 		public float Length { get; set; }
+		[CommandValueName("ofs")]
 		public Vector3 Ofs { get; set; }
+		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
         public ModelAutoCameraRotate(SequenceFileCommand bdspCommand) : base(bdspCommand)

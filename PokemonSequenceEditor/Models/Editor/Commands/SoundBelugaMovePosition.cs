@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,8 +13,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("pos")]
 		public Vector3 Pos { get; set; }
+		[CommandValueName("relative")]
 		public bool Relative { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
         public SoundBelugaMovePosition(SequenceFileCommand bdspCommand) : base(bdspCommand)

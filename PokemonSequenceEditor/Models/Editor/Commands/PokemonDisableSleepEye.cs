@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,7 +12,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_POS Trg { get; set; }
+		[CommandValueName("disable")]
 		public bool Disable { get; set; }
 
         public PokemonDisableSleepEye(SequenceFileCommand bdspCommand) : base(bdspCommand)

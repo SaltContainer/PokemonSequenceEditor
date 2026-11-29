@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,16 +13,27 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("colorScale")]
 		public Vector3 ColorScale { get; set; }
+		[CommandValueName("colorBias")]
 		public Vector3 ColorBias { get; set; }
+		[CommandValueName("brightness")]
 		public float Brightness { get; set; }
+		[CommandValueName("saturation")]
 		public float Saturation { get; set; }
+		[CommandValueName("contrast")]
 		public float Contrast { get; set; }
+		[CommandValueName("temperature")]
 		public float Temperature { get; set; }
+		[CommandValueName("sepiaTone")]
 		public float SepiaTone { get; set; }
+		[CommandValueName("inversion")]
 		public bool Inversion { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
+		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
+		[CommandValueName("isReset")]
 		public bool IsReset { get; set; }
 
         public EffColorCorrectionSet(SequenceFileCommand bdspCommand) : base(bdspCommand)

@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,8 +12,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "PreloadGPokemonIntro";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_POS Trg { get; set; }
+		[CommandValueName("landSpeed")]
 		public int LandSpeed { get; set; }
+		[CommandValueName("roraEffCnt")]
 		public int RoraEffCnt { get; set; }
 
         public GPokemonIntroMotion(SequenceFileCommand bdspCommand) : base(bdspCommand)

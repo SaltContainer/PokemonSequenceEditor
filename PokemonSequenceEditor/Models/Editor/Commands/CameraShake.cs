@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,11 +12,17 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("srate")]
 		public float Srate { get; set; }
+		[CommandValueName("erate")]
 		public float Erate { get; set; }
+		[CommandValueName("dec")]
 		public float Dec { get; set; }
+		[CommandValueName("axis")]
 		public SEQ_DEF_AXIS Axis { get; set; }
+		[CommandValueName("pos")]
 		public bool Pos { get; set; }
+		[CommandValueName("trg")]
 		public bool Trg { get; set; }
 
         public CameraShake(SequenceFileCommand bdspCommand) : base(bdspCommand)

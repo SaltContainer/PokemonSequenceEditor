@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,9 +13,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("rot")]
 		public Vector3 Rot { get; set; }
+		[CommandValueName("rotRand")]
 		public int RotRand { get; set; }
+		[CommandValueName("spd")]
 		public float Spd { get; set; }
+		[CommandValueName("acc")]
 		public float Acc { get; set; }
 
         public ClusterSpeedDir(SequenceFileCommand bdspCommand) : base(bdspCommand)

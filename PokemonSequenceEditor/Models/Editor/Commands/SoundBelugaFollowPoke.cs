@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,9 +13,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("isEnable")]
 		public bool IsEnable { get; set; }
+		[CommandValueName("trg")]
 		public SEQ_DEF_POS Trg { get; set; }
+		[CommandValueName("node")]
 		public SEQ_DEF_NODE Node { get; set; }
+		[CommandValueName("ofs")]
 		public Vector3 Ofs { get; set; }
 
         public SoundBelugaFollowPoke(SequenceFileCommand bdspCommand) : base(bdspCommand)

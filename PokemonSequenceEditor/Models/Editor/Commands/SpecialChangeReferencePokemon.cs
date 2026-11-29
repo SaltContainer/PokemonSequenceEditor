@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,8 +12,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_POS Trg { get; set; }
 		public SEQ_DEF_POS Ref;
+		[CommandValueName("noLoad")]
 		public bool NoLoad { get; set; }
 
         public SpecialChangeReferencePokemon(SequenceFileCommand bdspCommand) : base(bdspCommand)

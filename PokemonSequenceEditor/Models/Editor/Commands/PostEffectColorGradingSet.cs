@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,8 +12,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("texture")]
 		public string Texture { get; set; }
+		[CommandValueName("influence")]
 		public float Influence { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
         public PostEffectColorGradingSet(SequenceFileCommand bdspCommand) : base(bdspCommand)

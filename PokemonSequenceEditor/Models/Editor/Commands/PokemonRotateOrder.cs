@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,8 +12,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("trgPoke")]
 		public SEQ_DEF_POS TrgPoke { get; set; }
+		[CommandValueName("rotOrder")]
 		public SEQ_DEF_ROTATE_ORDER RotOrder { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
         public PokemonRotateOrder(SequenceFileCommand bdspCommand) : base(bdspCommand)

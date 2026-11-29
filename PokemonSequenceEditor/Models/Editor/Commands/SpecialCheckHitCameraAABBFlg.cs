@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,7 +12,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("poke")]
 		public bool Poke { get; set; }
+		[CommandValueName("tra")]
 		public bool Tra { get; set; }
 
         public SpecialCheckHitCameraAABBFlg(SequenceFileCommand bdspCommand) : base(bdspCommand)

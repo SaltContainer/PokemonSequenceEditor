@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,10 +12,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("reset")]
 		public bool Reset { get; set; }
+		[CommandValueName("luminance")]
 		public float Luminance { get; set; }
+		[CommandValueName("threshold")]
 		public float Threshold { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
+		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
         public EffGlareControl(SequenceFileCommand bdspCommand) : base(bdspCommand)

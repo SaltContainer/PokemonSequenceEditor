@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,8 +12,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_POS Trg { get; set; }
+		[CommandValueName("state")]
 		public string State { get; set; }
+		[CommandValueName("reset")]
 		public bool Reset { get; set; }
 
         public OtherModelMotionState(SequenceFileCommand bdspCommand) : base(bdspCommand)

@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,11 +13,17 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "PreloadCameraAnimation";
 
+		[CommandValueName("camFileValue")]
 		public string CamFileValue { get; set; }
+		[CommandValueName("anmFile")]
 		public string AnmFile { get; set; }
+		[CommandValueName("posTrg")]
 		public SEQ_DEF_SPPOS PosTrg { get; set; }
+		[CommandValueName("posOfs")]
 		public Vector3 PosOfs { get; set; }
+		[CommandValueName("isFlip")]
 		public bool IsFlip { get; set; }
+		[CommandValueName("isRot")]
 		public bool IsRot { get; set; }
 
         public SubCameraAnimationSpecialPos(SequenceFileCommand bdspCommand) : base(bdspCommand)

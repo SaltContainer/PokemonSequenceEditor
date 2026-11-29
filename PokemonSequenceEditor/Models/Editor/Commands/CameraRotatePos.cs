@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,11 +12,17 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("angle")]
 		public int Angle { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
+		[CommandValueName("isFlip")]
 		public bool IsFlip { get; set; }
+		[CommandValueName("flipTrg")]
 		public SEQ_DEF_POS FlipTrg { get; set; }
+		[CommandValueName("moveOpt")]
 		public SEQ_DEF_MOVETYPE MoveOpt { get; set; }
+		[CommandValueName("targetDist")]
 		public float TargetDist { get; set; }
 
         public CameraRotatePos(SequenceFileCommand bdspCommand) : base(bdspCommand)

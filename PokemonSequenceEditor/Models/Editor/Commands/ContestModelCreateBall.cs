@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,10 +12,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "PreloadModelBall";
 
+		[CommandValueName("index")]
 		public int Index { get; set; }
+		[CommandValueName("trgChara")]
 		public SEQ_DEF_TRAINER TrgChara { get; set; }
+		[CommandValueName("animeType")]
 		public BALL_ANIME AnimeType { get; set; }
+		[CommandValueName("drawType")]
 		public SEQ_DEF_DRAWTYPE DrawType { get; set; }
+		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
         public ContestModelCreateBall(SequenceFileCommand bdspCommand) : base(bdspCommand)

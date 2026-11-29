@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,9 +12,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("isReset")]
 		public bool IsReset { get; set; }
+		[CommandValueName("pitch")]
 		public float Pitch { get; set; }
+		[CommandValueName("yaw")]
 		public float Yaw { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
         public DispEffectSpEnvironmentLightDir(SequenceFileCommand bdspCommand) : base(bdspCommand)

@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,8 +12,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_TRAINER Trg { get; set; }
+		[CommandValueName("node")]
 		public SEQ_DEF_NODE_MODEL Node { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
         public DprCameraLookAtTrainer(SequenceFileCommand bdspCommand) : base(bdspCommand)

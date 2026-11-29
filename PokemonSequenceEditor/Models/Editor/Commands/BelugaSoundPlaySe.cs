@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,7 +12,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("event")]
 		public string Event { get; set; }
+		[CommandValueName("is3d")]
 		public bool Is3d { get; set; }
 
         public BelugaSoundPlaySe(SequenceFileCommand bdspCommand) : base(bdspCommand)

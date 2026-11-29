@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,19 +13,33 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("intensity")]
 		public float Intensity { get; set; }
+		[CommandValueName("lsColor")]
 		public Vector3 LsColor { get; set; }
+		[CommandValueName("srcPos")]
 		public Vector3 SrcPos { get; set; }
+		[CommandValueName("length")]
 		public float Length { get; set; }
+		[CommandValueName("glareRatio")]
 		public float GlareRatio { get; set; }
+		[CommandValueName("attenuation")]
 		public float Attenuation { get; set; }
+		[CommandValueName("noiseMask")]
 		public float NoiseMask { get; set; }
+		[CommandValueName("noiseMaskFrequency")]
 		public float NoiseMaskFrequency { get; set; }
+		[CommandValueName("ringIntensity")]
 		public float RingIntensity { get; set; }
+		[CommandValueName("ringOutClr")]
 		public Vector3 RingOutClr { get; set; }
+		[CommandValueName("ringRadius")]
 		public float RingRadius { get; set; }
+		[CommandValueName("ringAttenua")]
 		public float RingAttenua { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
+		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
         public EffLightShaftSet(SequenceFileCommand bdspCommand) : base(bdspCommand)

@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,9 +12,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_POS Trg { get; set; }
+		[CommandValueName("monsno")]
 		public int Monsno { get; set; }
+		[CommandValueName("form")]
 		public int Form { get; set; }
+		[CommandValueName("gType")]
 		public SEQ_DEF_POKE_G GType { get; set; }
 
         public SpecialChangePokemonFromSimpleParam(SequenceFileCommand bdspCommand) : base(bdspCommand)

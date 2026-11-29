@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,10 +13,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_POS Trg { get; set; }
+		[CommandValueName("startColor")]
 		public Vector3 StartColor { get; set; }
+		[CommandValueName("endColor")]
 		public Vector3 EndColor { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
+		[CommandValueName("isForce")]
 		public bool IsForce { get; set; }
 
         public DprPokemonUndiscoveredSet(SequenceFileCommand bdspCommand) : base(bdspCommand)

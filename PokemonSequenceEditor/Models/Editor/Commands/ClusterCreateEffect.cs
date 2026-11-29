@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,21 +13,37 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("file")]
 		public string File { get; set; }
+		[CommandValueName("drawType")]
 		public SEQ_DEF_EFF_DRAWTYPE DrawType { get; set; }
+		[CommandValueName("rotOrder")]
 		public SEQ_DEF_ROTATE_ORDER RotOrder { get; set; }
+		[CommandValueName("spawnMax")]
 		public int SpawnMax { get; set; }
+		[CommandValueName("spawnTime")]
 		public int SpawnTime { get; set; }
+		[CommandValueName("spawnInterval")]
 		public int SpawnInterval { get; set; }
+		[CommandValueName("spawnNum")]
 		public int SpawnNum { get; set; }
+		[CommandValueName("spawnRate")]
 		public int SpawnRate { get; set; }
+		[CommandValueName("spawnLife")]
 		public int SpawnLife { get; set; }
+		[CommandValueName("spawnType")]
 		public CLUSTER_SPAWN SpawnType { get; set; }
+		[CommandValueName("spawnAxis")]
 		public CLUSTER_POS_AXIS SpawnAxis { get; set; }
+		[CommandValueName("spawnSize")]
 		public Vector3 SpawnSize { get; set; }
+		[CommandValueName("spawnDegS")]
 		public int SpawnDegS { get; set; }
+		[CommandValueName("spawnDegE")]
 		public int SpawnDegE { get; set; }
+		[CommandValueName("spawnLen")]
 		public int SpawnLen { get; set; }
+		[CommandValueName("isMulti")]
 		public bool IsMulti { get; set; }
 
         public ClusterCreateEffect(SequenceFileCommand bdspCommand) : base(bdspCommand)

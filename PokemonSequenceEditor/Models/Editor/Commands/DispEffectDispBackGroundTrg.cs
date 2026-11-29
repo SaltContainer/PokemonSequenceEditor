@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,8 +12,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("isDisp")]
 		public bool IsDisp { get; set; }
+		[CommandValueName("trg")]
 		public SEQ_DEF_BACKGROUND_TRG Trg { get; set; }
+		[CommandValueName("index")]
 		public int Index { get; set; }
 
         public DispEffectDispBackGroundTrg(SequenceFileCommand bdspCommand) : base(bdspCommand)

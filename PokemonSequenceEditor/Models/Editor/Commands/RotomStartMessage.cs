@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,7 +12,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("effType")]
 		public ROTOM_EFFECT EffType { get; set; }
+		[CommandValueName("opt")]
 		public int Opt { get; set; }
 
         public RotomStartMessage(SequenceFileCommand bdspCommand) : base(bdspCommand)

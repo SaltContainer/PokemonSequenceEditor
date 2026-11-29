@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,9 +13,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("visible")]
 		public bool Visible { get; set; }
+		[CommandValueName("col")]
 		public Vector3 Col { get; set; }
+		[CommandValueName("alpha")]
 		public float Alpha { get; set; }
+		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
         public EffSpBackColFlg(SequenceFileCommand bdspCommand) : base(bdspCommand)

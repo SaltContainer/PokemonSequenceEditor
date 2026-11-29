@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,10 +13,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_POS Trg { get; set; }
+		[CommandValueName("start_col")]
 		public Vector3 Start_col { get; set; }
+		[CommandValueName("start_pow")]
 		public float Start_pow { get; set; }
+		[CommandValueName("end_col")]
 		public Vector3 End_col { get; set; }
+		[CommandValueName("end_pow")]
 		public float End_pow { get; set; }
 
         public PokemonShaderCol(SequenceFileCommand bdspCommand) : base(bdspCommand)

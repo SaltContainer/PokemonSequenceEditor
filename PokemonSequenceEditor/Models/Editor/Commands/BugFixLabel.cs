@@ -1,4 +1,5 @@
-﻿using PokemonSequenceEditor.Models.BDSP;
+﻿using PokemonSequenceEditor.Models.Attributes;
+using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands

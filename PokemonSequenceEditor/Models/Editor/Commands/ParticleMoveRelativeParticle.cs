@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,9 +13,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public int Trg { get; set; }
+		[CommandValueName("pos")]
 		public Vector3 Pos { get; set; }
+		[CommandValueName("isRotPos")]
 		public bool IsRotPos { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
         public ParticleMoveRelativeParticle(SequenceFileCommand bdspCommand) : base(bdspCommand)

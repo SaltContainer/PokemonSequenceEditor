@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,8 +12,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("parent")]
 		public int Parent { get; set; }
+		[CommandValueName("clusterType")]
 		public CLUSTER_CHILD ClusterType { get; set; }
+		[CommandValueName("follow")]
 		public bool Follow { get; set; }
 
         public ClusterSetChild(SequenceFileCommand bdspCommand) : base(bdspCommand)

@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,9 +13,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("reset")]
 		public bool Reset { get; set; }
+		[CommandValueName("dir")]
 		public Vector3 Dir { get; set; }
+		[CommandValueName("flip")]
 		public bool Flip { get; set; }
+		[CommandValueName("flipTrg")]
 		public SEQ_DEF_POS FlipTrg { get; set; }
 
         public ModelLightDir(SequenceFileCommand bdspCommand) : base(bdspCommand)

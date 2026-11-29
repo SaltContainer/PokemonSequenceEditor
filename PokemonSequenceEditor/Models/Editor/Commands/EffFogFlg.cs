@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,8 +12,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("visible")]
 		public bool Visible { get; set; }
+		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
+		[CommandValueName("isReset")]
 		public bool IsReset { get; set; }
 
         public EffFogFlg(SequenceFileCommand bdspCommand) : base(bdspCommand)

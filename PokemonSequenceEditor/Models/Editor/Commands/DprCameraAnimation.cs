@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,6 +12,7 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "PreloadCameraAnimation";
 
+		[CommandValueName("camFileValue")]
 		public string CamFileValue { get; set; }
 
         public DprCameraAnimation(SequenceFileCommand bdspCommand) : base(bdspCommand)

@@ -14,12 +14,16 @@
 
             public static Size PropertiesTextBoxSize => new Size(263, 23);
             public static Size PropertiesNumFieldSize => new Size(155, 23);
+            public static Size PropertiesCheckBoxSize => new Size(13, 23);
 
             public static Point PropertiesVector3NumFieldYLocation => new Point(198, 227);
             public static Point PropertiesVector3NumFieldZLocation => new Point(288, 227);
             public static Size PropertiesVector3NumFieldXSize => new Size(84, 23);
             public static Size PropertiesVector3NumFieldYSize => new Size(85, 23);
             public static Size PropertiesVector3NumFieldZSize => new Size(84, 23);
+
+            public static Point PropertiesBoolArrayCheck2Location => new Point(159, 227);
+            public static Point PropertiesBoolArrayCheck3Location => new Point(209, 227);
 
             public static Size PropertiesEnumComboBoxSize => new Size(155, 23);
             public static Point PropertiesEnumNumFieldLocation => new Point(270, 227);

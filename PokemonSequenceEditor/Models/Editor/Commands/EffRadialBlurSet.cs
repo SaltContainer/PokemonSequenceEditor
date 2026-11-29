@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,12 +12,19 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("posx")]
 		public float Posx { get; set; }
+		[CommandValueName("posy")]
 		public float Posy { get; set; }
+		[CommandValueName("scale")]
 		public float Scale { get; set; }
+		[CommandValueName("intensity")]
 		public float Intensity { get; set; }
+		[CommandValueName("numSamples")]
 		public int NumSamples { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
+		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
         public EffRadialBlurSet(SequenceFileCommand bdspCommand) : base(bdspCommand)

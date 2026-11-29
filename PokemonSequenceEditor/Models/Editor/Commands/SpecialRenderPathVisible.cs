@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,9 +12,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("trgRender")]
 		public SEQ_DEF_RENDERER_TYPE TrgRender { get; set; }
+		[CommandValueName("shadowPath")]
 		public bool ShadowPath { get; set; }
+		[CommandValueName("yedis")]
 		public bool Yedis { get; set; }
+		[CommandValueName("zprePath")]
 		public bool ZprePath { get; set; }
 
         public SpecialRenderPathVisible(SequenceFileCommand bdspCommand) : base(bdspCommand)

@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,6 +13,7 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("pos")]
 		public Vector3 Pos { get; set; }
 
         public DprSetCameraTargetPos(SequenceFileCommand bdspCommand) : base(bdspCommand)

@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,8 +12,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("rtpc")]
 		public string Rtpc { get; set; }
+		[CommandValueName("value")]
 		public float Value { get; set; }
+		[CommandValueName("intr")]
 		public int Intr { get; set; }
 
         public SoundSetRTPC(SequenceFileCommand bdspCommand) : base(bdspCommand)

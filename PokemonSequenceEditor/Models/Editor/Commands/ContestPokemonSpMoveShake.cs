@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,12 +12,19 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_POS Trg { get; set; }
+		[CommandValueName("srate")]
 		public float Srate { get; set; }
+		[CommandValueName("erate")]
 		public float Erate { get; set; }
+		[CommandValueName("sdec")]
 		public float Sdec { get; set; }
+		[CommandValueName("edec")]
 		public float Edec { get; set; }
+		[CommandValueName("axis")]
 		public SEQ_DEF_AXIS Axis { get; set; }
+		[CommandValueName("isFlip")]
 		public bool IsFlip { get; set; }
 
         public ContestPokemonSpMoveShake(SequenceFileCommand bdspCommand) : base(bdspCommand)

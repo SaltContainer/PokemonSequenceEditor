@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,7 +13,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "PreloadGroundParticle";
 
+		[CommandValueName("wazaType")]
 		public SEQ_DEF_FWAZA_TYPE WazaType { get; set; }
+		[CommandValueName("ofs")]
 		public Vector3 Ofs { get; set; }
 
         public SpecialFieldEffectCreate(SequenceFileCommand bdspCommand) : base(bdspCommand)

@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,15 +13,25 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "PreloadCameraAnimationTrainer";
 
+		[CommandValueName("camType")]
 		public SEQ_DEF_TR_CAM CamType { get; set; }
+		[CommandValueName("camFileValue")]
 		public string CamFileValue { get; set; }
+		[CommandValueName("trg")]
 		public SEQ_DEF_TRAINER Trg { get; set; }
+		[CommandValueName("node")]
 		public SEQ_DEF_NODE_MODEL Node { get; set; }
+		[CommandValueName("pos")]
 		public Vector3 Pos { get; set; }
+		[CommandValueName("isFlip")]
 		public bool IsFlip { get; set; }
+		[CommandValueName("isScale")]
 		public bool IsScale { get; set; }
+		[CommandValueName("isRot")]
 		public bool IsRot { get; set; }
+		[CommandValueName("forceUpdate")]
 		public bool ForceUpdate { get; set; }
+		[CommandValueName("isLoseCam")]
 		public bool IsLoseCam { get; set; }
 
         public DprCameraAnimationTrainer(SequenceFileCommand bdspCommand) : base(bdspCommand)

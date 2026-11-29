@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,8 +12,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("isReset")]
 		public bool IsReset { get; set; }
+		[CommandValueName("shadowDistance")]
 		public float ShadowDistance { get; set; }
+		[CommandValueName("shadowNearPlaneOffset")]
 		public float ShadowNearPlaneOffset { get; set; }
 
         public UniQualitySettingsShadow(SequenceFileCommand bdspCommand) : base(bdspCommand)

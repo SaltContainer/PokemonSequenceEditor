@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,7 +12,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "PreloadParticle";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_TRAINER Trg { get; set; }
+		[CommandValueName("deleteType")]
 		public SEQ_DEF_PARTICLE_DELETE DeleteType { get; set; }
 
         public DprParticleCreateCutSceneTrainer(SequenceFileCommand bdspCommand) : base(bdspCommand)

@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,15 +13,25 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("frame1")]
 		public int Frame1 { get; set; }
+		[CommandValueName("rotate1")]
 		public Vector3 Rotate1 { get; set; }
+		[CommandValueName("frame2")]
 		public int Frame2 { get; set; }
+		[CommandValueName("rotate2")]
 		public Vector3 Rotate2 { get; set; }
+		[CommandValueName("frame3")]
 		public int Frame3 { get; set; }
+		[CommandValueName("rotate3")]
 		public Vector3 Rotate3 { get; set; }
+		[CommandValueName("frame4")]
 		public int Frame4 { get; set; }
+		[CommandValueName("rotate4")]
 		public Vector3 Rotate4 { get; set; }
+		[CommandValueName("frame5")]
 		public int Frame5 { get; set; }
+		[CommandValueName("rotate5")]
 		public Vector3 Rotate5 { get; set; }
 
         public ClusterAnimeRotate(SequenceFileCommand bdspCommand) : base(bdspCommand)

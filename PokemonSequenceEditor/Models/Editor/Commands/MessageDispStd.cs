@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,8 +12,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("msgId")]
 		public int MsgId { get; set; }
+		[CommandValueName("option")]
 		public int Option { get; set; }
+		[CommandValueName("autoHide")]
 		public bool AutoHide { get; set; }
 
         public MessageDispStd(SequenceFileCommand bdspCommand) : base(bdspCommand)

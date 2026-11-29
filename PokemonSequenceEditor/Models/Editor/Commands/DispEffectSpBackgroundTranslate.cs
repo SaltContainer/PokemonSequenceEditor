@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,10 +13,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("isReset")]
 		public bool IsReset { get; set; }
+		[CommandValueName("position")]
 		public Vector3 Position { get; set; }
+		[CommandValueName("rotation")]
 		public Vector3 Rotation { get; set; }
+		[CommandValueName("scale")]
 		public Vector3 Scale { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
         public DispEffectSpBackgroundTranslate(SequenceFileCommand bdspCommand) : base(bdspCommand)

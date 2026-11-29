@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,10 +13,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("isReset")]
 		public bool IsReset { get; set; }
+		[CommandValueName("pokeLightColor")]
 		public Vector3 PokeLightColor { get; set; }
+		[CommandValueName("pokeLightIntensity")]
 		public float PokeLightIntensity { get; set; }
+		[CommandValueName("pokeReflectorColor")]
 		public Vector3 PokeReflectorColor { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
         public DispEffectSpEnvironmentPokemonColorSet(SequenceFileCommand bdspCommand) : base(bdspCommand)

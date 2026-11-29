@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,7 +12,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("regist")]
 		public string Regist { get; set; }
+		[CommandValueName("isVoice")]
 		public bool IsVoice { get; set; }
 
         public Sound3DCreate(SequenceFileCommand bdspCommand) : base(bdspCommand)

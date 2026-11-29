@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,10 +13,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("reset")]
 		public bool Reset { get; set; }
+		[CommandValueName("isGauge")]
 		public bool IsGauge { get; set; }
+		[CommandValueName("col")]
 		public Vector3 Col { get; set; }
+		[CommandValueName("alpha")]
 		public float Alpha { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
         public ParticleColorChange(SequenceFileCommand bdspCommand) : base(bdspCommand)

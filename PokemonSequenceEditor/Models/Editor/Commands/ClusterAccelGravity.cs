@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,9 +13,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("clusterType")]
 		public CLUSTER_POS ClusterType { get; set; }
+		[CommandValueName("pos")]
 		public Vector3 Pos { get; set; }
+		[CommandValueName("relative")]
 		public bool Relative { get; set; }
+		[CommandValueName("power")]
 		public float Power { get; set; }
 
         public ClusterAccelGravity(SequenceFileCommand bdspCommand) : base(bdspCommand)

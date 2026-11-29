@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,6 +12,7 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("capturePersent")]
 		public int CapturePersent { get; set; }
 
         public ContestCaptureScene(SequenceFileCommand bdspCommand) : base(bdspCommand)

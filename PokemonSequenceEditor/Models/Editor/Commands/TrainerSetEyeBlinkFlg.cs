@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,9 +12,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_TRAINER_ADD Trg { get; set; }
+		[CommandValueName("enable")]
 		public bool Enable { get; set; }
+		[CommandValueName("check")]
 		public bool Check { get; set; }
+		[CommandValueName("loseCheck")]
 		public bool LoseCheck { get; set; }
 
         public TrainerSetEyeBlinkFlg(SequenceFileCommand bdspCommand) : base(bdspCommand)

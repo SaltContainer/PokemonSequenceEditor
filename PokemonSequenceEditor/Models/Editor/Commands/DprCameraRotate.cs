@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,9 +13,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("rot")]
 		public Vector3 Rot { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
+		[CommandValueName("relative")]
 		public bool Relative { get; set; }
+		[CommandValueName("enableElemRot")]
 		public bool[] EnableElemRot { get; set; }
 
         public DprCameraRotate(SequenceFileCommand bdspCommand) : base(bdspCommand)

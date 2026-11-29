@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,9 +12,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_POS Trg { get; set; }
+		[CommandValueName("index")]
 		public int Index { get; set; }
+		[CommandValueName("duration")]
 		public float Duration { get; set; }
+		[CommandValueName("startTime")]
 		public float StartTime { get; set; }
 
         public DprPokemonRateMotion(SequenceFileCommand bdspCommand) : base(bdspCommand)

@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,8 +12,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("msgId")]
 		public string MsgId { get; set; }
+		[CommandValueName("isKeyWait")]
 		public bool IsKeyWait { get; set; }
+		[CommandValueName("windowType")]
 		public SEQ_DEF_WINDOW_TYPE WindowType { get; set; }
 
         public MessageDispTalk(SequenceFileCommand bdspCommand) : base(bdspCommand)

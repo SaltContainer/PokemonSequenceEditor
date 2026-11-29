@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,17 +12,29 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("trgNo1")]
 		public SEQ_STENCIL_TARGET TrgNo1 { get; set; }
+		[CommandValueName("grpNo1Start")]
 		public int GrpNo1Start { get; set; }
+		[CommandValueName("grpNo1End")]
 		public int GrpNo1End { get; set; }
+		[CommandValueName("trgNo2")]
 		public SEQ_STENCIL_TARGET TrgNo2 { get; set; }
+		[CommandValueName("grpNo2Start")]
 		public int GrpNo2Start { get; set; }
+		[CommandValueName("grpNo2End")]
 		public int GrpNo2End { get; set; }
+		[CommandValueName("trgNo3")]
 		public SEQ_STENCIL_TARGET TrgNo3 { get; set; }
+		[CommandValueName("grpNo3Start")]
 		public int GrpNo3Start { get; set; }
+		[CommandValueName("grpNo3End")]
 		public int GrpNo3End { get; set; }
+		[CommandValueName("trgNo4")]
 		public SEQ_STENCIL_TARGET TrgNo4 { get; set; }
+		[CommandValueName("grpNo4Start")]
 		public int GrpNo4Start { get; set; }
+		[CommandValueName("grpNo4End")]
 		public int GrpNo4End { get; set; }
 
         public EffStencilBufferEnable(SequenceFileCommand bdspCommand) : base(bdspCommand)

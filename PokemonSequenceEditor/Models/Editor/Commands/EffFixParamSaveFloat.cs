@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,10 +12,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_POS Trg { get; set; }
+		[CommandValueName("trgPoke")]
 		public bool TrgPoke { get; set; }
+		[CommandValueName("trgTra")]
 		public bool TrgTra { get; set; }
+		[CommandValueName("effName")]
 		public string EffName { get; set; }
+		[CommandValueName("dataresto")]
 		public bool Dataresto { get; set; }
 
         public EffFixParamSaveFloat(SequenceFileCommand bdspCommand) : base(bdspCommand)

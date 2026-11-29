@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,7 +13,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("pos")]
 		public Vector3 Pos { get; set; }
+		[CommandValueName("relative")]
 		public bool Relative { get; set; }
 
         public ClusterMovePosition(SequenceFileCommand bdspCommand) : base(bdspCommand)

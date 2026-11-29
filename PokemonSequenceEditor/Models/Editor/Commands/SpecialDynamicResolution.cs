@@ -1,4 +1,5 @@
-﻿using PokemonSequenceEditor.Models.BDSP;
+﻿using PokemonSequenceEditor.Models.Attributes;
+using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
@@ -11,7 +12,8 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => string.Empty;
         public override string PreFunc => string.Empty;
 
-        public bool Enable { get; set; }
+        [CommandValueName("enable")]
+		public bool Enable { get; set; }
 
         public SpecialDynamicResolution(SequenceFileCommand bdspCommand) : base(bdspCommand)
         {

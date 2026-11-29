@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,8 +12,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_TRAINER_ADD Trg { get; set; }
+		[CommandValueName("duration")]
 		public float Duration { get; set; }
+		[CommandValueName("ballThrowType")]
 		public SEQ_DEF_TRAINER_MOTION_THROW_BALL BallThrowType { get; set; }
 
         public DprTrainerChangeMotionThrowBall(SequenceFileCommand bdspCommand) : base(bdspCommand)

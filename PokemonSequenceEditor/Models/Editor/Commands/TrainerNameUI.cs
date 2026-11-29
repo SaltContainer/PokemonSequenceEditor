@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,7 +12,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("visible")]
 		public bool Visible { get; set; }
+		[CommandValueName("value")]
 		public int Value { get; set; }
 
         public TrainerNameUI(SequenceFileCommand bdspCommand) : base(bdspCommand)

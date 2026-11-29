@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,12 +13,19 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("relative")]
 		public bool Relative { get; set; }
+		[CommandValueName("p0")]
 		public Vector3 P0 { get; set; }
+		[CommandValueName("p1")]
 		public Vector3 P1 { get; set; }
+		[CommandValueName("p2")]
 		public Vector3 P2 { get; set; }
+		[CommandValueName("p3")]
 		public Vector3 P3 { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
+		[CommandValueName("enableElem")]
 		public bool[] EnableElem { get; set; }
 
         public DprCameraMovePositionBezier(SequenceFileCommand bdspCommand) : base(bdspCommand)

@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,8 +12,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("isEnable")]
 		public bool IsEnable { get; set; }
+		[CommandValueName("height")]
 		public float Height { get; set; }
+		[CommandValueName("isFreeze")]
 		public bool IsFreeze { get; set; }
 
         public DprCameraGroundCheckFlg(SequenceFileCommand bdspCommand) : base(bdspCommand)

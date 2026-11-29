@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,11 +13,17 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("isEnable")]
 		public bool IsEnable { get; set; }
+		[CommandValueName("pos")]
 		public SEQ_DEF_POS Pos { get; set; }
+		[CommandValueName("node")]
 		public SEQ_DEF_NODE Node { get; set; }
+		[CommandValueName("posOfs")]
 		public Vector3 PosOfs { get; set; }
+		[CommandValueName("isRot")]
 		public bool IsRot { get; set; }
+		[CommandValueName("isScl")]
 		public bool IsScl { get; set; }
 
         public ParticleFollowPoke(SequenceFileCommand bdspCommand) : base(bdspCommand)

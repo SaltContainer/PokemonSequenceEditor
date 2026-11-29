@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,17 +12,29 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "PreloadParticle";
 
+		[CommandValueName("file")]
 		public string File { get; set; }
+		[CommandValueName("isBallEffect")]
 		public bool IsBallEffect { get; set; }
+		[CommandValueName("isCapture")]
 		public bool IsCapture { get; set; }
+		[CommandValueName("isStreamLineEffect")]
 		public bool IsStreamLineEffect { get; set; }
+		[CommandValueName("isAttrEffect")]
 		public bool IsAttrEffect { get; set; }
+		[CommandValueName("index")]
 		public int Index { get; set; }
+		[CommandValueName("isMulti")]
 		public bool IsMulti { get; set; }
+		[CommandValueName("drawType")]
 		public SEQ_DEF_EFF_DRAWTYPE DrawType { get; set; }
+		[CommandValueName("rotOrder")]
 		public SEQ_DEF_ROTATE_ORDER RotOrder { get; set; }
+		[CommandValueName("forceCalc")]
 		public int ForceCalc { get; set; }
+		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
+		[CommandValueName("deleteType")]
 		public SEQ_DEF_PARTICLE_DELETE DeleteType { get; set; }
 
         public ParticleCreate(SequenceFileCommand bdspCommand) : base(bdspCommand)

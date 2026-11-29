@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,12 +13,19 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_POS Trg { get; set; }
+		[CommandValueName("node")]
 		public SEQ_DEF_NODE Node { get; set; }
+		[CommandValueName("reset")]
 		public bool Reset { get; set; }
+		[CommandValueName("scale")]
 		public Vector3 Scale { get; set; }
+		[CommandValueName("relative")]
 		public bool Relative { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
+		[CommandValueName("origin")]
 		public bool Origin { get; set; }
 
         public PokemonScaleNode(SequenceFileCommand bdspCommand) : base(bdspCommand)

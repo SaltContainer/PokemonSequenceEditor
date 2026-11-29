@@ -59,6 +59,8 @@ namespace PokemonSequenceEditor.Forms
                     InitializeBoolFields(command, property, addedProperties);
                 else if (property.PropertyType.Equals(typeof(Vector3)))
                     InitializeVector3Fields(command, property, addedProperties);
+                else if (property.PropertyType.Equals(typeof(bool[])))
+                    InitializeBoolArrayFields(command, property, addedProperties);
                 else if (property.PropertyType.IsEnum)
                     InitializeEnumFields(command, property, addedProperties);
                 else
@@ -157,6 +159,7 @@ namespace PokemonSequenceEditor.Forms
             checkBox.Name = $"check{property.Name}";
             checkBox.TabIndex = Controls.Count - 1;
             checkBox.Text = string.Empty;
+            checkBox.Size = Constants.CommandEditor.PropertiesCheckBoxSize;
             checkBox.CheckAlign = ContentAlignment.MiddleLeft;
             checkBox.Checked = (bool)property.GetValue(command);
 
@@ -212,6 +215,49 @@ namespace PokemonSequenceEditor.Forms
             Controls.Add(numField3);
         }
 
+        private void InitializeBoolArrayFields(EditorSequenceFileCommand command, PropertyInfo property, int index)
+        {
+            InitializeLabelOfField(command, property, index);
+
+            var arr = (bool[])property.GetValue(command);
+
+            var checkBox1 = new CheckBox();
+            checkBox1.Location = new Point(Constants.CommandEditor.PropertiesValueLocation.X,
+                                          Constants.CommandEditor.PropertiesValueLocation.Y + (Constants.CommandEditor.PropertiesFullSize.Height * index));
+            checkBox1.Name = $"check{property.Name}1";
+            checkBox1.TabIndex = Controls.Count - 1;
+            checkBox1.Text = string.Empty;
+            checkBox1.Size = Constants.CommandEditor.PropertiesCheckBoxSize;
+            checkBox1.CheckAlign = ContentAlignment.MiddleLeft;
+            checkBox1.Checked = arr[0];
+
+            Controls.Add(checkBox1);
+
+            var checkBox2 = new CheckBox();
+            checkBox2.Location = new Point(Constants.CommandEditor.PropertiesBoolArrayCheck2Location.X,
+                                          Constants.CommandEditor.PropertiesBoolArrayCheck2Location.Y + (Constants.CommandEditor.PropertiesFullSize.Height * index));
+            checkBox2.Name = $"check{property.Name}2";
+            checkBox2.TabIndex = Controls.Count - 1;
+            checkBox2.Text = string.Empty;
+            checkBox2.Size = Constants.CommandEditor.PropertiesCheckBoxSize;
+            checkBox2.CheckAlign = ContentAlignment.MiddleLeft;
+            checkBox2.Checked = arr[1];
+
+            Controls.Add(checkBox2);
+
+            var checkBox3 = new CheckBox();
+            checkBox3.Location = new Point(Constants.CommandEditor.PropertiesBoolArrayCheck3Location.X,
+                                          Constants.CommandEditor.PropertiesBoolArrayCheck3Location.Y + (Constants.CommandEditor.PropertiesFullSize.Height * index));
+            checkBox3.Name = $"check{property.Name}3";
+            checkBox3.TabIndex = Controls.Count - 1;
+            checkBox3.Text = string.Empty;
+            checkBox3.Size = Constants.CommandEditor.PropertiesCheckBoxSize;
+            checkBox3.CheckAlign = ContentAlignment.MiddleLeft;
+            checkBox3.Checked = arr[2];
+
+            Controls.Add(checkBox3);
+        }
+
         private void InitializeEnumFields(EditorSequenceFileCommand command, PropertyInfo property, int index)
         {
             InitializeLabelOfField(command, property, index);
@@ -264,6 +310,8 @@ namespace PokemonSequenceEditor.Forms
                     property.SetValue(_command, GetCheckBoxValue(property));
                 else if (property.PropertyType.Equals(typeof(Vector3)))
                     property.SetValue(_command, GetVector3NumValue(property));
+                else if (property.PropertyType.Equals(typeof(bool[])))
+                    property.SetValue(_command, GetCheckBoxesValue(property));
                 else if (property.PropertyType.IsEnum)
                     property.SetValue(_command, GetEnumValue(property));
                 else
@@ -276,12 +324,16 @@ namespace PokemonSequenceEditor.Forms
 
         private string GetTextBoxValue(PropertyInfo property) => (Controls[$"txt{property.Name}"] as TextBox).Text;
         private float GetFloatNumValue(PropertyInfo property) => (float)(Controls[$"num{property.Name}"] as NumericUpDown).Value;
-        private float GetIntNumValue(PropertyInfo property) => (int)(Controls[$"num{property.Name}"] as NumericUpDown).Value;
+        private int GetIntNumValue(PropertyInfo property) => (int)(Controls[$"num{property.Name}"] as NumericUpDown).Value;
         private bool GetCheckBoxValue(PropertyInfo property) => (Controls[$"check{property.Name}"] as CheckBox).Checked;
         private Vector3 GetVector3NumValue(PropertyInfo property) => new Vector3(
             (float)(Controls[$"num{property.Name}1"] as NumericUpDown).Value,
             (float)(Controls[$"num{property.Name}2"] as NumericUpDown).Value,
             (float)(Controls[$"num{property.Name}3"] as NumericUpDown).Value);
+        private bool[] GetCheckBoxesValue(PropertyInfo property) => [
+            (Controls[$"check{property.Name}1"] as CheckBox).Checked,
+            (Controls[$"check{property.Name}2"] as CheckBox).Checked,
+            (Controls[$"check{property.Name}3"] as CheckBox).Checked];
 
         private object GetEnumValue(PropertyInfo property)
         {

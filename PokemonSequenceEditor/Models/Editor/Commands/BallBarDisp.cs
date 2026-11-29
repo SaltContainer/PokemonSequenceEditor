@@ -12,7 +12,8 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-        public SEQ_DEF_POS Trg { get; set; }
+        [CommandValueName("trg")]
+		public SEQ_DEF_POS Trg { get; set; }
 
         public BallBarDisp(SequenceFileCommand bdspCommand) : base(bdspCommand)
         {

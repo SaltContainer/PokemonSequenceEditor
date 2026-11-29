@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using System.Numerics;
@@ -12,9 +13,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("center")]
 		public Vector3 Center { get; set; }
+		[CommandValueName("intensity")]
 		public float Intensity { get; set; }
+		[CommandValueName("numSamples")]
 		public int NumSamples { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
         public PostEffectRadialBlurSet(SequenceFileCommand bdspCommand) : base(bdspCommand)

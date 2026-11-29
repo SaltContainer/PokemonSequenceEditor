@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,9 +12,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("index")]
 		public int Index { get; set; }
+		[CommandValueName("duration")]
 		public float Duration { get; set; }
+		[CommandValueName("startTime")]
 		public float StartTime { get; set; }
+		[CommandValueName("isLoop")]
 		public bool IsLoop { get; set; }
 
         public ContestDprModelAnimationPlayIndex(SequenceFileCommand bdspCommand) : base(bdspCommand)

@@ -1,4 +1,5 @@
-﻿using PokemonSequenceEditor.Models.Editor;
+﻿using PokemonSequenceEditor.Models.Attributes;
+using PokemonSequenceEditor.Models.Editor;
 using PokemonSequenceEditor.Models.Unity;
 using System.Numerics;
 using System.Reflection;
@@ -49,7 +50,7 @@ namespace PokemonSequenceEditor.Models.BDSP
         {
             var bdspValue = new SequenceFileValue()
             {
-                Name = property.Name,
+                Name = property.GetCustomAttribute<CommandValueNameAttribute>().Name,
                 Values = [],
             };
 

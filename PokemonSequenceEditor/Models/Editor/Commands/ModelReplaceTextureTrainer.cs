@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,9 +12,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_TRAINER Trg { get; set; }
+		[CommandValueName("trTexType")]
 		public SEQ_DEF_TR_TEX TrTexType { get; set; }
+		[CommandValueName("matName")]
 		public string MatName { get; set; }
+		[CommandValueName("texNo")]
 		public int TexNo { get; set; }
 
         public ModelReplaceTextureTrainer(SequenceFileCommand bdspCommand) : base(bdspCommand)

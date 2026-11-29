@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,14 +12,23 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+		[CommandValueName("weight")]
 		public float Weight { get; set; }
+		[CommandValueName("rotation")]
 		public float Rotation { get; set; }
+		[CommandValueName("scale")]
 		public float Scale { get; set; }
+		[CommandValueName("hue")]
 		public float Hue { get; set; }
+		[CommandValueName("saturation")]
 		public float Saturation { get; set; }
+		[CommandValueName("brightness")]
 		public float Brightness { get; set; }
+		[CommandValueName("contrast")]
 		public float Contrast { get; set; }
+		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
+		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
         public EffFeedbackEffectSet(SequenceFileCommand bdspCommand) : base(bdspCommand)

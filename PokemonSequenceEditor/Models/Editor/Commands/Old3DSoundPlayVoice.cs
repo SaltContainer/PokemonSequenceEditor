@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,10 +12,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("trg")]
 		public SEQ_DEF_POS Trg { get; set; }
+		[CommandValueName("voiceType")]
 		public string VoiceType { get; set; }
+		[CommandValueName("is2DSound")]
 		public bool Is2DSound { get; set; }
+		[CommandValueName("isPinch")]
 		public bool IsPinch { get; set; }
+		[CommandValueName("isGPoke")]
 		public bool IsGPoke { get; set; }
 
         public Old3DSoundPlayVoice(SequenceFileCommand bdspCommand) : base(bdspCommand)

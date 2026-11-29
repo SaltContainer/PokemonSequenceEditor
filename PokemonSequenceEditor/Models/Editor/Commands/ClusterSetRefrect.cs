@@ -1,3 +1,4 @@
+using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 
@@ -11,10 +12,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
+		[CommandValueName("pos")]
 		public float Pos { get; set; }
+		[CommandValueName("relative")]
 		public bool Relative { get; set; }
+		[CommandValueName("refDir")]
 		public CLUSTER_POS_PLANE RefDir { get; set; }
+		[CommandValueName("refAct")]
 		public CLUSTER_REFRECT RefAct { get; set; }
+		[CommandValueName("brake")]
 		public float Brake { get; set; }
 
         public ClusterSetRefrect(SequenceFileCommand bdspCommand) : base(bdspCommand)
