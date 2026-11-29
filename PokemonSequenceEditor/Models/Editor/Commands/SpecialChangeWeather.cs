@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("weatherType")]
 		public SEQ_DEF_WEATHER WeatherType { get; set; }
 
-        public SpecialChangeWeather(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SpecialChangeWeather(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            WeatherType = (SEQ_DEF_WEATHER?)bdspCommand.Macro.GetValue("type")?.ParseInt() ?? 0;
+            WeatherType = (SEQ_DEF_WEATHER?)values.GetValueOrDefault("type")?.ParseInt() ?? 0;
         }
     }
 }

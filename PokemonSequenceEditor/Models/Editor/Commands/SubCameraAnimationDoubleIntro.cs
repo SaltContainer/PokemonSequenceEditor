@@ -36,19 +36,19 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("forceUpdate")]
 		public bool ForceUpdate { get; set; }
 
-        public SubCameraAnimationDoubleIntro(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SubCameraAnimationDoubleIntro(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Envfile = bdspCommand.Macro.GetValue("envfile")?.ParseString() ?? string.Empty;
-            MotfileA = bdspCommand.Macro.GetValue("motfileA")?.ParseString() ?? string.Empty;
-            MotfileB = bdspCommand.Macro.GetValue("motfileB")?.ParseString() ?? string.Empty;
-            MotfileC = bdspCommand.Macro.GetValue("motfileC")?.ParseString() ?? string.Empty;
-            TrgA = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trgA")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            TrgB = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trgB")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Node = (SEQ_DEF_NODE?)bdspCommand.Macro.GetValue("node")?.ParseInt() ?? 0;
-            Pos = bdspCommand.Macro.GetValue("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            IsFlip = bdspCommand.Macro.GetValue("isFlip")?.ParseBool() ?? true;
-            IsRot = bdspCommand.Macro.GetValue("isRot")?.ParseBool() ?? true;
-            ForceUpdate = bdspCommand.Macro.GetValue("forceUpdate")?.ParseBool() ?? false;
+            Envfile = values.GetValueOrDefault("envfile")?.ParseString() ?? string.Empty;
+            MotfileA = values.GetValueOrDefault("motfileA")?.ParseString() ?? string.Empty;
+            MotfileB = values.GetValueOrDefault("motfileB")?.ParseString() ?? string.Empty;
+            MotfileC = values.GetValueOrDefault("motfileC")?.ParseString() ?? string.Empty;
+            TrgA = (SEQ_DEF_POS?)values.GetValueOrDefault("trgA")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            TrgB = (SEQ_DEF_POS?)values.GetValueOrDefault("trgB")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            Node = (SEQ_DEF_NODE?)values.GetValueOrDefault("node")?.ParseInt() ?? 0;
+            Pos = values.GetValueOrDefault("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            IsFlip = values.GetValueOrDefault("isFlip")?.ParseBool() ?? true;
+            IsRot = values.GetValueOrDefault("isRot")?.ParseBool() ?? true;
+            ForceUpdate = values.GetValueOrDefault("forceUpdate")?.ParseBool() ?? false;
         }
     }
 }

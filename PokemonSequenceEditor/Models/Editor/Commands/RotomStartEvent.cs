@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("effType")]
 		public ROTOM_EFFECT EffType { get; set; }
 
-        public RotomStartEvent(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public RotomStartEvent(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            EffType = (ROTOM_EFFECT?)bdspCommand.Macro.GetValue("type")?.ParseInt() ?? 0;
+            EffType = (ROTOM_EFFECT?)values.GetValueOrDefault("type")?.ParseInt() ?? 0;
         }
     }
 }

@@ -20,11 +20,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
-        public EffSpBackColSet(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffSpBackColSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Col = bdspCommand.Macro.GetValue("col")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Alpha = bdspCommand.Macro.GetValue("alpha")?.ParseFloat() ?? 0.0f;
-            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
+            Col = values.GetValueOrDefault("col")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Alpha = values.GetValueOrDefault("alpha")?.ParseFloat() ?? 0.0f;
+            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
         }
     }
 }

@@ -34,18 +34,18 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("scale5")]
 		public Vector3 Scale5 { get; set; }
 
-        public ClusterAnimeScale(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ClusterAnimeScale(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Frame1 = bdspCommand.Macro.GetValue("frame1")?.ParseInt() ?? -1;
-            Scale1 = bdspCommand.Macro.GetValue("scale1")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            Frame2 = bdspCommand.Macro.GetValue("frame2")?.ParseInt() ?? -1;
-            Scale2 = bdspCommand.Macro.GetValue("scale2")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            Frame3 = bdspCommand.Macro.GetValue("frame3")?.ParseInt() ?? -1;
-            Scale3 = bdspCommand.Macro.GetValue("scale3")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            Frame4 = bdspCommand.Macro.GetValue("frame4")?.ParseInt() ?? -1;
-            Scale4 = bdspCommand.Macro.GetValue("scale4")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            Frame5 = bdspCommand.Macro.GetValue("frame5")?.ParseInt() ?? -1;
-            Scale5 = bdspCommand.Macro.GetValue("scale5")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            Frame1 = values.GetValueOrDefault("frame1")?.ParseInt() ?? -1;
+            Scale1 = values.GetValueOrDefault("scale1")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            Frame2 = values.GetValueOrDefault("frame2")?.ParseInt() ?? -1;
+            Scale2 = values.GetValueOrDefault("scale2")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            Frame3 = values.GetValueOrDefault("frame3")?.ParseInt() ?? -1;
+            Scale3 = values.GetValueOrDefault("scale3")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            Frame4 = values.GetValueOrDefault("frame4")?.ParseInt() ?? -1;
+            Scale4 = values.GetValueOrDefault("scale4")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            Frame5 = values.GetValueOrDefault("frame5")?.ParseInt() ?? -1;
+            Scale5 = values.GetValueOrDefault("scale5")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
         }
     }
 }

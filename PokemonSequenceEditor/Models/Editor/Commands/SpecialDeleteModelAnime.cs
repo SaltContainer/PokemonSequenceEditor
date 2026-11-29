@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("file")]
 		public string File { get; set; }
 
-        public SpecialDeleteModelAnime(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SpecialDeleteModelAnime(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            File = bdspCommand.Macro.GetValue("file")?.ParseString() ?? string.Empty;
+            File = values.GetValueOrDefault("file")?.ParseString() ?? string.Empty;
         }
     }
 }

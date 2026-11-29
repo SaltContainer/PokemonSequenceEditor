@@ -42,22 +42,22 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
-        public EffLightShaftSet(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffLightShaftSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Intensity = bdspCommand.Macro.GetValue("intensity")?.ParseFloat() ?? 1.0f;
-            LsColor = bdspCommand.Macro.GetValue("lsColor")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            SrcPos = bdspCommand.Macro.GetValue("srcPos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Length = bdspCommand.Macro.GetValue("length")?.ParseFloat() ?? 1.0f;
-            GlareRatio = bdspCommand.Macro.GetValue("glareRatio")?.ParseFloat() ?? 0.25f;
-            Attenuation = bdspCommand.Macro.GetValue("attenuation")?.ParseFloat() ?? 1.0f;
-            NoiseMask = bdspCommand.Macro.GetValue("noiseMask")?.ParseFloat() ?? 1.0f;
-            NoiseMaskFrequency = bdspCommand.Macro.GetValue("noiseMaskFrequency")?.ParseFloat() ?? 1.0f;
-            RingIntensity = bdspCommand.Macro.GetValue("ringIntensity")?.ParseFloat() ?? 0.5f;
-            RingOutClr = bdspCommand.Macro.GetValue("ringOutClr")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            RingRadius = bdspCommand.Macro.GetValue("ringRadius")?.ParseFloat() ?? 15.0f;
-            RingAttenua = bdspCommand.Macro.GetValue("ringAttenua")?.ParseFloat() ?? 0.5f;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
+            Intensity = values.GetValueOrDefault("intensity")?.ParseFloat() ?? 1.0f;
+            LsColor = values.GetValueOrDefault("lsColor")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            SrcPos = values.GetValueOrDefault("srcPos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Length = values.GetValueOrDefault("length")?.ParseFloat() ?? 1.0f;
+            GlareRatio = values.GetValueOrDefault("glareRatio")?.ParseFloat() ?? 0.25f;
+            Attenuation = values.GetValueOrDefault("attenuation")?.ParseFloat() ?? 1.0f;
+            NoiseMask = values.GetValueOrDefault("noiseMask")?.ParseFloat() ?? 1.0f;
+            NoiseMaskFrequency = values.GetValueOrDefault("noiseMaskFrequency")?.ParseFloat() ?? 1.0f;
+            RingIntensity = values.GetValueOrDefault("ringIntensity")?.ParseFloat() ?? 0.5f;
+            RingOutClr = values.GetValueOrDefault("ringOutClr")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            RingRadius = values.GetValueOrDefault("ringRadius")?.ParseFloat() ?? 15.0f;
+            RingAttenua = values.GetValueOrDefault("ringAttenua")?.ParseFloat() ?? 0.5f;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
         }
     }
 }

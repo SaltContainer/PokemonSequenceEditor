@@ -16,9 +16,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("pos")]
 		public Vector3 Pos { get; set; }
 
-        public DprSetCameraTargetPos(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public DprSetCameraTargetPos(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Pos = bdspCommand.Macro.GetValue("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Pos = values.GetValueOrDefault("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
         }
     }
 }

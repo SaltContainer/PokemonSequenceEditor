@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("hash")]
 		public string Hash { get; set; }
 
-        public VibrationPlay(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public VibrationPlay(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Hash = bdspCommand.Macro.GetValue("hash")?.ParseString() ?? string.Empty;
+            Hash = values.GetValueOrDefault("hash")?.ParseString() ?? string.Empty;
         }
     }
 }

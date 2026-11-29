@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("place")]
 		public SEQ_DEF_DEFAULT_PLACEMENT Place { get; set; }
 
-        public DprTrainerMoveResetAll(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public DprTrainerMoveResetAll(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Place = (SEQ_DEF_DEFAULT_PLACEMENT?)bdspCommand.Macro.GetValue("place")?.ParseInt() ?? 0;
+            Place = (SEQ_DEF_DEFAULT_PLACEMENT?)values.GetValueOrDefault("place")?.ParseInt() ?? 0;
         }
     }
 }

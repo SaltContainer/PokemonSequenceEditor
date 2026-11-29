@@ -27,15 +27,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isLocalScl")]
 		public bool IsLocalScl { get; set; }
 
-        public ContestModelAttachTrainer(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ContestModelAttachTrainer(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            IsEnable = bdspCommand.Macro.GetValue("isEnable")?.ParseBool() ?? true;
-            Trg = (SEQ_DEF_TRAINER?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? 0;
-            Node = (SEQ_DEF_NODE_MODEL?)bdspCommand.Macro.GetValue("node")?.ParseInt() ?? (SEQ_DEF_NODE_MODEL)(-1);
-            IgnoreDominantHand = bdspCommand.Macro.GetValue("ignoreDominantHand")?.ParseBool() ?? false;
-            ChangeLight = bdspCommand.Macro.GetValue("changeLight")?.ParseBool() ?? false;
-            IsAnimScl = bdspCommand.Macro.GetValue("isAnimScl")?.ParseBool() ?? false;
-            IsLocalScl = bdspCommand.Macro.GetValue("isLocalScl")?.ParseBool() ?? false;
+            IsEnable = values.GetValueOrDefault("isEnable")?.ParseBool() ?? true;
+            Trg = (SEQ_DEF_TRAINER?)values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
+            Node = (SEQ_DEF_NODE_MODEL?)values.GetValueOrDefault("node")?.ParseInt() ?? (SEQ_DEF_NODE_MODEL)(-1);
+            IgnoreDominantHand = values.GetValueOrDefault("ignoreDominantHand")?.ParseBool() ?? false;
+            ChangeLight = values.GetValueOrDefault("changeLight")?.ParseBool() ?? false;
+            IsAnimScl = values.GetValueOrDefault("isAnimScl")?.ParseBool() ?? false;
+            IsLocalScl = values.GetValueOrDefault("isLocalScl")?.ParseBool() ?? false;
         }
     }
 }

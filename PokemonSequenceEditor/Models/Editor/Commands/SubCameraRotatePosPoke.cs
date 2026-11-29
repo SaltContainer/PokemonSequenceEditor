@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
-        public SubCameraRotatePosPoke(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SubCameraRotatePosPoke(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            PosTrg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("posTrg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
+            PosTrg = (SEQ_DEF_POS?)values.GetValueOrDefault("posTrg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
         }
     }
 }

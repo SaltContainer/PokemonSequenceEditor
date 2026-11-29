@@ -30,16 +30,16 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
-        public TrainerMoveRelativeTrainer(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public TrainerMoveRelativeTrainer(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            MoveTrg = (SEQ_DEF_TRAINER?)bdspCommand.Macro.GetValue("moveTrg")?.ParseInt() ?? 0;
-            MoveNode = bdspCommand.Macro.GetValue("moveNode")?.ParseString() ?? string.Empty;
-            PosTrg = (SEQ_DEF_TRAINER?)bdspCommand.Macro.GetValue("posTrg")?.ParseInt() ?? 0;
-            PosNode = bdspCommand.Macro.GetValue("posNode")?.ParseString() ?? string.Empty;
-            Pos = bdspCommand.Macro.GetValue("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            IsRot = bdspCommand.Macro.GetValue("isRot")?.ParseBool() ?? false;
-            ForceUpdate = bdspCommand.Macro.GetValue("forceUpdate")?.ParseBool() ?? false;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
+            MoveTrg = (SEQ_DEF_TRAINER?)values.GetValueOrDefault("moveTrg")?.ParseInt() ?? 0;
+            MoveNode = values.GetValueOrDefault("moveNode")?.ParseString() ?? string.Empty;
+            PosTrg = (SEQ_DEF_TRAINER?)values.GetValueOrDefault("posTrg")?.ParseInt() ?? 0;
+            PosNode = values.GetValueOrDefault("posNode")?.ParseString() ?? string.Empty;
+            Pos = values.GetValueOrDefault("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            IsRot = values.GetValueOrDefault("isRot")?.ParseBool() ?? false;
+            ForceUpdate = values.GetValueOrDefault("forceUpdate")?.ParseBool() ?? false;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
         }
     }
 }

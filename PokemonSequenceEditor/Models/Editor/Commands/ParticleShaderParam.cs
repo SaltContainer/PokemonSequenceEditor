@@ -22,12 +22,12 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
-        public ParticleShaderParam(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ParticleShaderParam(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Reset = bdspCommand.Macro.GetValue("reset")?.ParseBool() ?? false;
-            Col = bdspCommand.Macro.GetValue("col")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            Alpha = bdspCommand.Macro.GetValue("alpha")?.ParseFloat() ?? 1.0f;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
+            Reset = values.GetValueOrDefault("reset")?.ParseBool() ?? false;
+            Col = values.GetValueOrDefault("col")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            Alpha = values.GetValueOrDefault("alpha")?.ParseFloat() ?? 1.0f;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
         }
     }
 }

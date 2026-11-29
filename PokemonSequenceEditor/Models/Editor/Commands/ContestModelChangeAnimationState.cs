@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("state")]
 		public string State { get; set; }
 
-        public ContestModelChangeAnimationState(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ContestModelChangeAnimationState(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            State = bdspCommand.Macro.GetValue("state")?.ParseString() ?? string.Empty;
+            State = values.GetValueOrDefault("state")?.ParseString() ?? string.Empty;
         }
     }
 }

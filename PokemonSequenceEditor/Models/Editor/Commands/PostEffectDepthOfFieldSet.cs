@@ -25,14 +25,14 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isReset")]
 		public bool IsReset { get; set; }
 
-        public PostEffectDepthOfFieldSet(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public PostEffectDepthOfFieldSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            FarDepth = bdspCommand.Macro.GetValue("farDepth")?.ParseFloat() ?? 30.0f;
-            FocalLength = bdspCommand.Macro.GetValue("focalLength")?.ParseFloat() ?? 5.0f;
-            Distance = bdspCommand.Macro.GetValue("distance")?.ParseFloat() ?? 0.0f;
-            Blurry = bdspCommand.Macro.GetValue("blurry")?.ParseFloat() ?? 0.0f;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            IsReset = bdspCommand.Macro.GetValue("isReset")?.ParseBool() ?? false;
+            FarDepth = values.GetValueOrDefault("farDepth")?.ParseFloat() ?? 30.0f;
+            FocalLength = values.GetValueOrDefault("focalLength")?.ParseFloat() ?? 5.0f;
+            Distance = values.GetValueOrDefault("distance")?.ParseFloat() ?? 0.0f;
+            Blurry = values.GetValueOrDefault("blurry")?.ParseFloat() ?? 0.0f;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            IsReset = values.GetValueOrDefault("isReset")?.ParseBool() ?? false;
         }
     }
 }

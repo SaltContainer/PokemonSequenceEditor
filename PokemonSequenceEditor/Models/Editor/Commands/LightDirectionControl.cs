@@ -34,18 +34,18 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("flipTrg")]
 		public SEQ_DEF_POS FlipTrg { get; set; }
 
-        public LightDirectionControl(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public LightDirectionControl(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            LightType = (LIGHT_TYPE?)bdspCommand.Macro.GetValue("type")?.ParseInt() ?? 0;
-            TrgSide = (SEQ_DEF_LIGHT_TRG_SIDE?)bdspCommand.Macro.GetValue("trgSide")?.ParseInt() ?? 0;
-            Poke = bdspCommand.Macro.GetValue("poke")?.ParseBool() ?? false;
-            Gpoke = bdspCommand.Macro.GetValue("gpoke")?.ParseBool() ?? false;
-            Trainer = bdspCommand.Macro.GetValue("trainer")?.ParseBool() ?? false;
-            Background = bdspCommand.Macro.GetValue("background")?.ParseBool() ?? false;
-            Shadow = bdspCommand.Macro.GetValue("shadow")?.ParseBool() ?? false;
-            Dir = bdspCommand.Macro.GetValue("dir")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Flip = bdspCommand.Macro.GetValue("flip")?.ParseBool() ?? false;
-            FlipTrg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("flipTrg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            LightType = (LIGHT_TYPE?)values.GetValueOrDefault("type")?.ParseInt() ?? 0;
+            TrgSide = (SEQ_DEF_LIGHT_TRG_SIDE?)values.GetValueOrDefault("trgSide")?.ParseInt() ?? 0;
+            Poke = values.GetValueOrDefault("poke")?.ParseBool() ?? false;
+            Gpoke = values.GetValueOrDefault("gpoke")?.ParseBool() ?? false;
+            Trainer = values.GetValueOrDefault("trainer")?.ParseBool() ?? false;
+            Background = values.GetValueOrDefault("background")?.ParseBool() ?? false;
+            Shadow = values.GetValueOrDefault("shadow")?.ParseBool() ?? false;
+            Dir = values.GetValueOrDefault("dir")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Flip = values.GetValueOrDefault("flip")?.ParseBool() ?? false;
+            FlipTrg = (SEQ_DEF_POS?)values.GetValueOrDefault("flipTrg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
         }
     }
 }

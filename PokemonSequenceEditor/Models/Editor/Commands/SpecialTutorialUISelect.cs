@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("visible")]
 		public bool Visible { get; set; }
 
-        public SpecialTutorialUISelect(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SpecialTutorialUISelect(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Visible = bdspCommand.Macro.GetValue("visible")?.ParseBool() ?? false;
+            Visible = values.GetValueOrDefault("visible")?.ParseBool() ?? false;
         }
     }
 }

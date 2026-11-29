@@ -28,15 +28,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
-        public SubCameraMoveSpecialPos(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SubCameraMoveSpecialPos(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            PosTrg = (SEQ_DEF_SPPOS?)bdspCommand.Macro.GetValue("posTrg")?.ParseInt() ?? 0;
-            Pos = bdspCommand.Macro.GetValue("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Trg = bdspCommand.Macro.GetValue("trg")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Fov = bdspCommand.Macro.GetValue("fov")?.ParseFloat() ?? 0.0f;
-            IsFlip = bdspCommand.Macro.GetValue("isFlip")?.ParseBool() ?? true;
-            IsRot = bdspCommand.Macro.GetValue("isRot")?.ParseBool() ?? true;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
+            PosTrg = (SEQ_DEF_SPPOS?)values.GetValueOrDefault("posTrg")?.ParseInt() ?? 0;
+            Pos = values.GetValueOrDefault("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Trg = values.GetValueOrDefault("trg")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Fov = values.GetValueOrDefault("fov")?.ParseFloat() ?? 0.0f;
+            IsFlip = values.GetValueOrDefault("isFlip")?.ParseBool() ?? true;
+            IsRot = values.GetValueOrDefault("isRot")?.ParseBool() ?? true;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
         }
     }
 }

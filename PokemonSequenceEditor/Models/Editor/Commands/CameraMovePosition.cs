@@ -28,15 +28,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("enableElemTrg")]
 		public bool[] EnableElemTrg { get; set; }
 
-        public CameraMovePosition(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public CameraMovePosition(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Pos = bdspCommand.Macro.GetValue("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Trg = bdspCommand.Macro.GetValue("trg")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Fov = bdspCommand.Macro.GetValue("fov")?.ParseFloat() ?? 0.0f;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            Relative = bdspCommand.Macro.GetValue("relative")?.ParseBool() ?? false;
-            EnableElemPos = bdspCommand.Macro.GetValue("enableElemPos")?.ParseBoolArray() ?? [true, true, true];
-            EnableElemTrg = bdspCommand.Macro.GetValue("enableElemTrg")?.ParseBoolArray() ?? [true, true, true];
+            Pos = values.GetValueOrDefault("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Trg = values.GetValueOrDefault("trg")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Fov = values.GetValueOrDefault("fov")?.ParseFloat() ?? 0.0f;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            Relative = values.GetValueOrDefault("relative")?.ParseBool() ?? false;
+            EnableElemPos = values.GetValueOrDefault("enableElemPos")?.ParseBoolArray() ?? [true, true, true];
+            EnableElemTrg = values.GetValueOrDefault("enableElemTrg")?.ParseBoolArray() ?? [true, true, true];
         }
     }
 }

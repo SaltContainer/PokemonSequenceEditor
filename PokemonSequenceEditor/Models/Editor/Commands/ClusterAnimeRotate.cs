@@ -34,18 +34,18 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("rotate5")]
 		public Vector3 Rotate5 { get; set; }
 
-        public ClusterAnimeRotate(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ClusterAnimeRotate(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Frame1 = bdspCommand.Macro.GetValue("frame1")?.ParseInt() ?? -1;
-            Rotate1 = bdspCommand.Macro.GetValue("rotate1")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Frame2 = bdspCommand.Macro.GetValue("frame2")?.ParseInt() ?? -1;
-            Rotate2 = bdspCommand.Macro.GetValue("rotate2")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Frame3 = bdspCommand.Macro.GetValue("frame3")?.ParseInt() ?? -1;
-            Rotate3 = bdspCommand.Macro.GetValue("rotate3")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Frame4 = bdspCommand.Macro.GetValue("frame4")?.ParseInt() ?? -1;
-            Rotate4 = bdspCommand.Macro.GetValue("rotate4")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Frame5 = bdspCommand.Macro.GetValue("frame5")?.ParseInt() ?? -1;
-            Rotate5 = bdspCommand.Macro.GetValue("rotate5")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Frame1 = values.GetValueOrDefault("frame1")?.ParseInt() ?? -1;
+            Rotate1 = values.GetValueOrDefault("rotate1")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Frame2 = values.GetValueOrDefault("frame2")?.ParseInt() ?? -1;
+            Rotate2 = values.GetValueOrDefault("rotate2")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Frame3 = values.GetValueOrDefault("frame3")?.ParseInt() ?? -1;
+            Rotate3 = values.GetValueOrDefault("rotate3")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Frame4 = values.GetValueOrDefault("frame4")?.ParseInt() ?? -1;
+            Rotate4 = values.GetValueOrDefault("rotate4")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Frame5 = values.GetValueOrDefault("frame5")?.ParseInt() ?? -1;
+            Rotate5 = values.GetValueOrDefault("rotate5")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
         }
     }
 }

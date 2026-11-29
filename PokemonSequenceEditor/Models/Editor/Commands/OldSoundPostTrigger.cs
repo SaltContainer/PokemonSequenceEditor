@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("trigger")]
 		public string Trigger { get; set; }
 
-        public OldSoundPostTrigger(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public OldSoundPostTrigger(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trigger = bdspCommand.Macro.GetValue("trigger")?.ParseString() ?? string.Empty;
+            Trigger = values.GetValueOrDefault("trigger")?.ParseString() ?? string.Empty;
         }
     }
 }

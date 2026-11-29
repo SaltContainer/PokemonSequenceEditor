@@ -38,20 +38,20 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("enableElemTrg")]
 		public bool[] EnableElemTrg { get; set; }
 
-        public DprCameraMoveRelativeTrainer(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public DprCameraMoveRelativeTrainer(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            TrgChara = (SEQ_DEF_TRAINER?)bdspCommand.Macro.GetValue("trgChara")?.ParseInt() ?? 0;
-            Node = (SEQ_DEF_NODE_MODEL?)bdspCommand.Macro.GetValue("node")?.ParseInt() ?? (SEQ_DEF_NODE_MODEL)(-1);
-            Pos = bdspCommand.Macro.GetValue("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Trg = bdspCommand.Macro.GetValue("trg")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Fov = bdspCommand.Macro.GetValue("fov")?.ParseFloat() ?? 0.0f;
-            Rate = bdspCommand.Macro.GetValue("rate")?.ParseInt() ?? 100;
-            IsFlip = bdspCommand.Macro.GetValue("isFlip")?.ParseBool() ?? true;
-            IsRot = bdspCommand.Macro.GetValue("isRot")?.ParseBool() ?? true;
-            ForceUpdate = bdspCommand.Macro.GetValue("forceUpdate")?.ParseBool() ?? false;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            EnableElemPos = bdspCommand.Macro.GetValue("enableElemPos")?.ParseBoolArray() ?? [true, true, true];
-            EnableElemTrg = bdspCommand.Macro.GetValue("enableElemTrg")?.ParseBoolArray() ?? [true, true, true];
+            TrgChara = (SEQ_DEF_TRAINER?)values.GetValueOrDefault("trgChara")?.ParseInt() ?? 0;
+            Node = (SEQ_DEF_NODE_MODEL?)values.GetValueOrDefault("node")?.ParseInt() ?? (SEQ_DEF_NODE_MODEL)(-1);
+            Pos = values.GetValueOrDefault("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Trg = values.GetValueOrDefault("trg")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Fov = values.GetValueOrDefault("fov")?.ParseFloat() ?? 0.0f;
+            Rate = values.GetValueOrDefault("rate")?.ParseInt() ?? 100;
+            IsFlip = values.GetValueOrDefault("isFlip")?.ParseBool() ?? true;
+            IsRot = values.GetValueOrDefault("isRot")?.ParseBool() ?? true;
+            ForceUpdate = values.GetValueOrDefault("forceUpdate")?.ParseBool() ?? false;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            EnableElemPos = values.GetValueOrDefault("enableElemPos")?.ParseBoolArray() ?? [true, true, true];
+            EnableElemTrg = values.GetValueOrDefault("enableElemTrg")?.ParseBoolArray() ?? [true, true, true];
         }
     }
 }

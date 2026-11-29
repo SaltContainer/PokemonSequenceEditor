@@ -36,19 +36,19 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isReset")]
 		public bool IsReset { get; set; }
 
-        public EffColorCorrectionSet(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffColorCorrectionSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            ColorScale = bdspCommand.Macro.GetValue("colorScale")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            ColorBias = bdspCommand.Macro.GetValue("colorBias")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Brightness = bdspCommand.Macro.GetValue("brightness")?.ParseFloat() ?? 1.0f;
-            Saturation = bdspCommand.Macro.GetValue("saturation")?.ParseFloat() ?? 1.0f;
-            Contrast = bdspCommand.Macro.GetValue("contrast")?.ParseFloat() ?? 1.0f;
-            Temperature = bdspCommand.Macro.GetValue("temperature")?.ParseFloat() ?? 6500.0f;
-            SepiaTone = bdspCommand.Macro.GetValue("sepiaTone")?.ParseFloat() ?? 0.0f;
-            Inversion = bdspCommand.Macro.GetValue("inversion")?.ParseBool() ?? false;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
-            IsReset = bdspCommand.Macro.GetValue("isReset")?.ParseBool() ?? false;
+            ColorScale = values.GetValueOrDefault("colorScale")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            ColorBias = values.GetValueOrDefault("colorBias")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Brightness = values.GetValueOrDefault("brightness")?.ParseFloat() ?? 1.0f;
+            Saturation = values.GetValueOrDefault("saturation")?.ParseFloat() ?? 1.0f;
+            Contrast = values.GetValueOrDefault("contrast")?.ParseFloat() ?? 1.0f;
+            Temperature = values.GetValueOrDefault("temperature")?.ParseFloat() ?? 6500.0f;
+            SepiaTone = values.GetValueOrDefault("sepiaTone")?.ParseFloat() ?? 0.0f;
+            Inversion = values.GetValueOrDefault("inversion")?.ParseBool() ?? false;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
+            IsReset = values.GetValueOrDefault("isReset")?.ParseBool() ?? false;
         }
     }
 }

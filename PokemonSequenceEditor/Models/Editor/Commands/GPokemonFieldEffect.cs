@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("enable")]
 		public bool Enable { get; set; }
 
-        public GPokemonFieldEffect(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public GPokemonFieldEffect(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Enable = bdspCommand.Macro.GetValue("enable")?.ParseBool() ?? false;
+            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            Enable = values.GetValueOrDefault("enable")?.ParseBool() ?? false;
         }
     }
 }

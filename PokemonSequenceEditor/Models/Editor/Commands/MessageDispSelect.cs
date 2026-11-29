@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("msgId3")]
 		public string MsgId3 { get; set; }
 
-        public MessageDispSelect(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public MessageDispSelect(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            MsgId1 = bdspCommand.Macro.GetValue("MsgId1")?.ParseString() ?? string.Empty;
-            MsgId2 = bdspCommand.Macro.GetValue("MsgId2")?.ParseString() ?? string.Empty;
-            MsgId3 = bdspCommand.Macro.GetValue("MsgId3")?.ParseString() ?? string.Empty;
+            MsgId1 = values.GetValueOrDefault("MsgId1")?.ParseString() ?? string.Empty;
+            MsgId2 = values.GetValueOrDefault("MsgId2")?.ParseString() ?? string.Empty;
+            MsgId3 = values.GetValueOrDefault("MsgId3")?.ParseString() ?? string.Empty;
         }
     }
 }

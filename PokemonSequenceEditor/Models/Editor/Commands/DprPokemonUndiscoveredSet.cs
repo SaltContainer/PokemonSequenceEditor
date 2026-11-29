@@ -24,13 +24,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isForce")]
 		public bool IsForce { get; set; }
 
-        public DprPokemonUndiscoveredSet(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public DprPokemonUndiscoveredSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            StartColor = bdspCommand.Macro.GetValue("startColor")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            StartColor = bdspCommand.Macro.GetValue("endColor")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            IsForce = bdspCommand.Macro.GetValue("isForce")?.ParseBool() ?? false;
+            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            StartColor = values.GetValueOrDefault("startColor")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            StartColor = values.GetValueOrDefault("endColor")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            IsForce = values.GetValueOrDefault("isForce")?.ParseBool() ?? false;
         }
     }
 }

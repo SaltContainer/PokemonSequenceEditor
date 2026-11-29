@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("animConfType")]
 		public SEQ_DEF_ANIMCONF AnimConfType { get; set; }
 
-        public PokemonChangeAnimationConfig(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public PokemonChangeAnimationConfig(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            AnimConfType = (SEQ_DEF_ANIMCONF?)bdspCommand.Macro.GetValue("type")?.ParseInt() ?? 0;
+            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            AnimConfType = (SEQ_DEF_ANIMCONF?)values.GetValueOrDefault("type")?.ParseInt() ?? 0;
         }
     }
 }

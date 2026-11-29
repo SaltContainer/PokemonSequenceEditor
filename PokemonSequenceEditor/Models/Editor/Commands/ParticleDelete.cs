@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("deleteType")]
 		public SEQ_DEF_PARTICLE_DELETE DeleteType { get; set; }
 
-        public ParticleDelete(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ParticleDelete(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            DeleteType = (SEQ_DEF_PARTICLE_DELETE?)bdspCommand.Macro.GetValue("deleteType")?.ParseInt() ?? 0;
+            DeleteType = (SEQ_DEF_PARTICLE_DELETE?)values.GetValueOrDefault("deleteType")?.ParseInt() ?? 0;
         }
     }
 }

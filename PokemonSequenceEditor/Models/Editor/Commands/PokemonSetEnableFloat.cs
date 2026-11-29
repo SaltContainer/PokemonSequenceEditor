@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("visible")]
 		public bool Visible { get; set; }
 
-        public PokemonSetEnableFloat(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public PokemonSetEnableFloat(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Enable = bdspCommand.Macro.GetValue("enable")?.ParseBool() ?? true;
-            Visible = bdspCommand.Macro.GetValue("visible")?.ParseBool() ?? false;
+            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            Enable = values.GetValueOrDefault("enable")?.ParseBool() ?? true;
+            Visible = values.GetValueOrDefault("visible")?.ParseBool() ?? false;
         }
     }
 }

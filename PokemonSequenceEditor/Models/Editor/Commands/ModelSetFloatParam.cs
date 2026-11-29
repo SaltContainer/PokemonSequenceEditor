@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("value")]
 		public float Value { get; set; }
 
-        public ModelSetFloatParam(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ModelSetFloatParam(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            MaterialName = bdspCommand.Macro.GetValue("materialName")?.ParseString() ?? string.Empty;
-            ParamName = bdspCommand.Macro.GetValue("paramName")?.ParseString() ?? string.Empty;
-            Value = bdspCommand.Macro.GetValue("value")?.ParseFloat() ?? 0.0f;
+            MaterialName = values.GetValueOrDefault("materialName")?.ParseString() ?? string.Empty;
+            ParamName = values.GetValueOrDefault("paramName")?.ParseString() ?? string.Empty;
+            Value = values.GetValueOrDefault("value")?.ParseFloat() ?? 0.0f;
         }
     }
 }

@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("camFileValue")]
 		public string CamFileValue { get; set; }
 
-        public DprCameraAnimation(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public DprCameraAnimation(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            CamFileValue = bdspCommand.Macro.GetValue("camFile")?.ParseString() ?? string.Empty;
+            CamFileValue = values.GetValueOrDefault("camFile")?.ParseString() ?? string.Empty;
         }
     }
 }

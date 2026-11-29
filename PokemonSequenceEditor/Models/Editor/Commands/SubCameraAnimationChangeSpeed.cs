@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("speed")]
 		public float Speed { get; set; }
 
-        public SubCameraAnimationChangeSpeed(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SubCameraAnimationChangeSpeed(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Speed = bdspCommand.Macro.GetValue("speed")?.ParseFloat() ?? 0.0f;
+            Speed = values.GetValueOrDefault("speed")?.ParseFloat() ?? 0.0f;
         }
     }
 }

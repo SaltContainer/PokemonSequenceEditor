@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("enable")]
 		public bool Enable { get; set; }
 
-        public EffCharaLightFile(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffCharaLightFile(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_TRAINER?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? 0;
-            Envfile = bdspCommand.Macro.GetValue("envfile")?.ParseString() ?? string.Empty;
-            Enable = bdspCommand.Macro.GetValue("enable")?.ParseBool() ?? true;
+            Trg = (SEQ_DEF_TRAINER?)values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
+            Envfile = values.GetValueOrDefault("envfile")?.ParseString() ?? string.Empty;
+            Enable = values.GetValueOrDefault("enable")?.ParseBool() ?? true;
         }
     }
 }

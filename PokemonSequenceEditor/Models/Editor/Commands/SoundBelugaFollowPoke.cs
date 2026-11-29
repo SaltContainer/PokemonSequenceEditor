@@ -22,12 +22,12 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("ofs")]
 		public Vector3 Ofs { get; set; }
 
-        public SoundBelugaFollowPoke(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SoundBelugaFollowPoke(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            IsEnable = bdspCommand.Macro.GetValue("isEnable")?.ParseBool() ?? true;
-            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Node = (SEQ_DEF_NODE?)bdspCommand.Macro.GetValue("node")?.ParseInt() ?? 0;
-            Ofs = bdspCommand.Macro.GetValue("ofs")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            IsEnable = values.GetValueOrDefault("isEnable")?.ParseBool() ?? true;
+            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            Node = (SEQ_DEF_NODE?)values.GetValueOrDefault("node")?.ParseInt() ?? 0;
+            Ofs = values.GetValueOrDefault("ofs")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
         }
     }
 }

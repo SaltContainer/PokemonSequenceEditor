@@ -18,10 +18,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("ofs")]
 		public Vector3 Ofs { get; set; }
 
-        public SoundBelugaAutoCameraRotate(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SoundBelugaAutoCameraRotate(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Length = bdspCommand.Macro.GetValue("length")?.ParseFloat() ?? 0.0f;
-            Ofs = bdspCommand.Macro.GetValue("ofs")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Length = values.GetValueOrDefault("length")?.ParseFloat() ?? 0.0f;
+            Ofs = values.GetValueOrDefault("ofs")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
         }
     }
 }

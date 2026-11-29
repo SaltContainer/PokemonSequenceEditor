@@ -20,11 +20,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("value")]
 		public Vector3 Value { get; set; }
 
-        public ModelSetVectorParam(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ModelSetVectorParam(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            MaterialName = bdspCommand.Macro.GetValue("materialName")?.ParseString() ?? string.Empty;
-            ParamName = bdspCommand.Macro.GetValue("paramName")?.ParseString() ?? string.Empty;
-            Value = bdspCommand.Macro.GetValue("value")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            MaterialName = values.GetValueOrDefault("materialName")?.ParseString() ?? string.Empty;
+            ParamName = values.GetValueOrDefault("paramName")?.ParseString() ?? string.Empty;
+            Value = values.GetValueOrDefault("value")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
         }
     }
 }

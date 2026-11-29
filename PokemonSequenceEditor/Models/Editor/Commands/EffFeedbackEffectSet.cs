@@ -31,17 +31,17 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
-        public EffFeedbackEffectSet(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffFeedbackEffectSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Weight = bdspCommand.Macro.GetValue("weight")?.ParseFloat() ?? 0.0f;
-            Rotation = bdspCommand.Macro.GetValue("Rotation")?.ParseFloat() ?? 0.0f;
-            Scale = bdspCommand.Macro.GetValue("Scale")?.ParseFloat() ?? 0.0f;
-            Hue = bdspCommand.Macro.GetValue("Hue")?.ParseFloat() ?? 0.0f;
-            Saturation = bdspCommand.Macro.GetValue("Saturation")?.ParseFloat() ?? 0.0f;
-            Brightness = bdspCommand.Macro.GetValue("Brightness")?.ParseFloat() ?? 0.0f;
-            Contrast = bdspCommand.Macro.GetValue("Contrast")?.ParseFloat() ?? 0.0f;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
+            Weight = values.GetValueOrDefault("weight")?.ParseFloat() ?? 0.0f;
+            Rotation = values.GetValueOrDefault("Rotation")?.ParseFloat() ?? 0.0f;
+            Scale = values.GetValueOrDefault("Scale")?.ParseFloat() ?? 0.0f;
+            Hue = values.GetValueOrDefault("Hue")?.ParseFloat() ?? 0.0f;
+            Saturation = values.GetValueOrDefault("Saturation")?.ParseFloat() ?? 0.0f;
+            Brightness = values.GetValueOrDefault("Brightness")?.ParseFloat() ?? 0.0f;
+            Contrast = values.GetValueOrDefault("Contrast")?.ParseFloat() ?? 0.0f;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
         }
     }
 }

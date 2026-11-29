@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("state")]
 		public string State { get; set; }
 
-        public EffBackGroundTrgChangeAnimState(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffBackGroundTrgChangeAnimState(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Target = bdspCommand.Macro.GetValue("target")?.ParseString() ?? string.Empty;
-            State = bdspCommand.Macro.GetValue("state")?.ParseString() ?? string.Empty;
+            Target = values.GetValueOrDefault("target")?.ParseString() ?? string.Empty;
+            State = values.GetValueOrDefault("state")?.ParseString() ?? string.Empty;
         }
     }
 }

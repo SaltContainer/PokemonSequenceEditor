@@ -21,12 +21,12 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("voiceName")]
 		public string VoiceName { get; set; }
 
-        public Sound3DPlayPokeVoiceObject(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public Sound3DPlayPokeVoiceObject(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Node = bdspCommand.Macro.GetValue("node")?.ParseString() ?? string.Empty;
-            PlayType = (VOICE_TYPE?)bdspCommand.Macro.GetValue("playType")?.ParseInt() ?? 0;
-            VoiceName = bdspCommand.Macro.GetValue("voiceName")?.ParseString() ?? string.Empty;
+            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            Node = values.GetValueOrDefault("node")?.ParseString() ?? string.Empty;
+            PlayType = (VOICE_TYPE?)values.GetValueOrDefault("playType")?.ParseInt() ?? 0;
+            VoiceName = values.GetValueOrDefault("voiceName")?.ParseString() ?? string.Empty;
         }
     }
 }

@@ -46,24 +46,24 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isMulti")]
 		public bool IsMulti { get; set; }
 
-        public ClusterCreateEffect(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ClusterCreateEffect(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            File = bdspCommand.Macro.GetValue("file")?.ParseString() ?? string.Empty;
-            DrawType = (SEQ_DEF_EFF_DRAWTYPE?)bdspCommand.Macro.GetValue("drawType")?.ParseInt() ?? 0;
-            RotOrder = (SEQ_DEF_ROTATE_ORDER?)bdspCommand.Macro.GetValue("rotOrder")?.ParseInt() ?? 0;
-            SpawnMax = bdspCommand.Macro.GetValue("spawnMax")?.ParseInt() ?? 8;
-            SpawnTime = bdspCommand.Macro.GetValue("spawnTime")?.ParseInt() ?? -1;
-            SpawnInterval = bdspCommand.Macro.GetValue("spawnInterval")?.ParseInt() ?? 1;
-            SpawnNum = bdspCommand.Macro.GetValue("spawnNum")?.ParseInt() ?? 1;
-            SpawnRate = bdspCommand.Macro.GetValue("spawnRate")?.ParseInt() ?? 100;
-            SpawnLife = bdspCommand.Macro.GetValue("spawnLife")?.ParseInt() ?? -1;
-            SpawnType = (CLUSTER_SPAWN?)bdspCommand.Macro.GetValue("spawnType")?.ParseInt() ?? 0;
-            SpawnAxis = (CLUSTER_POS_AXIS?)bdspCommand.Macro.GetValue("spawnAxis")?.ParseInt() ?? 0;
-            SpawnSize = bdspCommand.Macro.GetValue("spawnSize")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            SpawnDegS = bdspCommand.Macro.GetValue("spawnDegS")?.ParseInt() ?? -1;
-            SpawnDegE = bdspCommand.Macro.GetValue("spawnDegE")?.ParseInt() ?? 360;
-            SpawnLen = bdspCommand.Macro.GetValue("spawnLen")?.ParseInt() ?? 0;
-            IsMulti = bdspCommand.Macro.GetValue("isMulti")?.ParseBool() ?? false;
+            File = values.GetValueOrDefault("file")?.ParseString() ?? string.Empty;
+            DrawType = (SEQ_DEF_EFF_DRAWTYPE?)values.GetValueOrDefault("drawType")?.ParseInt() ?? 0;
+            RotOrder = (SEQ_DEF_ROTATE_ORDER?)values.GetValueOrDefault("rotOrder")?.ParseInt() ?? 0;
+            SpawnMax = values.GetValueOrDefault("spawnMax")?.ParseInt() ?? 8;
+            SpawnTime = values.GetValueOrDefault("spawnTime")?.ParseInt() ?? -1;
+            SpawnInterval = values.GetValueOrDefault("spawnInterval")?.ParseInt() ?? 1;
+            SpawnNum = values.GetValueOrDefault("spawnNum")?.ParseInt() ?? 1;
+            SpawnRate = values.GetValueOrDefault("spawnRate")?.ParseInt() ?? 100;
+            SpawnLife = values.GetValueOrDefault("spawnLife")?.ParseInt() ?? -1;
+            SpawnType = (CLUSTER_SPAWN?)values.GetValueOrDefault("spawnType")?.ParseInt() ?? 0;
+            SpawnAxis = (CLUSTER_POS_AXIS?)values.GetValueOrDefault("spawnAxis")?.ParseInt() ?? 0;
+            SpawnSize = values.GetValueOrDefault("spawnSize")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            SpawnDegS = values.GetValueOrDefault("spawnDegS")?.ParseInt() ?? -1;
+            SpawnDegE = values.GetValueOrDefault("spawnDegE")?.ParseInt() ?? 360;
+            SpawnLen = values.GetValueOrDefault("spawnLen")?.ParseInt() ?? 0;
+            IsMulti = values.GetValueOrDefault("isMulti")?.ParseBool() ?? false;
         }
     }
 }

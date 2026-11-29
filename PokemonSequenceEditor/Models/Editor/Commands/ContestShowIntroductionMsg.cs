@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("index")]
 		public int Index { get; set; }
 
-        public ContestShowIntroductionMsg(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ContestShowIntroductionMsg(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Label = bdspCommand.Macro.GetValue("label")?.ParseString() ?? string.Empty;
-            Index = bdspCommand.Macro.GetValue("index")?.ParseInt() ?? 0;
+            Label = values.GetValueOrDefault("label")?.ParseString() ?? string.Empty;
+            Index = values.GetValueOrDefault("index")?.ParseInt() ?? 0;
         }
     }
 }

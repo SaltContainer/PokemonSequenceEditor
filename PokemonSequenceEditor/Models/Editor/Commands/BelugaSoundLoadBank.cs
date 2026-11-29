@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("bankName")]
 		public string BankName { get; set; }
 
-        public BelugaSoundLoadBank(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public BelugaSoundLoadBank(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            BankName = bdspCommand.Macro.GetValue("name")?.ParseString() ?? string.Empty;
+            BankName = values.GetValueOrDefault("name")?.ParseString() ?? string.Empty;
         }
     }
 }

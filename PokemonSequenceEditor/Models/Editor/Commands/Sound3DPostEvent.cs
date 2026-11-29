@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("event")]
 		public string Event { get; set; }
 
-        public Sound3DPostEvent(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public Sound3DPostEvent(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Event = bdspCommand.Macro.GetValue("event")?.ParseString() ?? string.Empty;
+            Event = values.GetValueOrDefault("event")?.ParseString() ?? string.Empty;
         }
     }
 }

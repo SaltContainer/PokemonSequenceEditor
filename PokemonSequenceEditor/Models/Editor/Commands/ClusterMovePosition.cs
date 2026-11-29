@@ -18,10 +18,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("relative")]
 		public bool Relative { get; set; }
 
-        public ClusterMovePosition(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ClusterMovePosition(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Pos = bdspCommand.Macro.GetValue("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Relative = bdspCommand.Macro.GetValue("relative")?.ParseBool() ?? false;
+            Pos = values.GetValueOrDefault("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Relative = values.GetValueOrDefault("relative")?.ParseBool() ?? false;
         }
     }
 }

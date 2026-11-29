@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("maskLink")]
 		public bool MaskLink { get; set; }
 
-        public EffDispBg(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffDispBg(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            IsDisp = bdspCommand.Macro.GetValue("isDisp")?.ParseBool() ?? false;
-            MaskLink = bdspCommand.Macro.GetValue("maskLink")?.ParseBool() ?? true;
+            IsDisp = values.GetValueOrDefault("isDisp")?.ParseBool() ?? false;
+            MaskLink = values.GetValueOrDefault("maskLink")?.ParseBool() ?? true;
         }
     }
 }

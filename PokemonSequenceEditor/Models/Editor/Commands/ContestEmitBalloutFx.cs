@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("index")]
 		public int Index { get; set; }
 
-        public ContestEmitBalloutFx(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ContestEmitBalloutFx(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Index = bdspCommand.Macro.GetValue("index")?.ParseInt() ?? 0;
+            Index = values.GetValueOrDefault("index")?.ParseInt() ?? 0;
         }
     }
 }

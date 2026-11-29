@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("is3d")]
 		public bool Is3d { get; set; }
 
-        public BelugaSoundPlaySe(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public BelugaSoundPlaySe(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Event = bdspCommand.Macro.GetValue("event")?.ParseString() ?? string.Empty;
-			Is3d = bdspCommand.Macro.GetValue("is3d")?.ParseBool() ?? true;
+            Event = values.GetValueOrDefault("event")?.ParseString() ?? string.Empty;
+			Is3d = values.GetValueOrDefault("is3d")?.ParseBool() ?? true;
         }
     }
 }

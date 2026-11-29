@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isFreeze")]
 		public bool IsFreeze { get; set; }
 
-        public DprCameraGroundCheckFlg(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public DprCameraGroundCheckFlg(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            IsEnable = bdspCommand.Macro.GetValue("isEnable")?.ParseBool() ?? false;
-            Height = bdspCommand.Macro.GetValue("height")?.ParseFloat() ?? 0.1f;
-            IsFreeze = bdspCommand.Macro.GetValue("isFreeze")?.ParseBool() ?? false;
+            IsEnable = values.GetValueOrDefault("isEnable")?.ParseBool() ?? false;
+            Height = values.GetValueOrDefault("height")?.ParseFloat() ?? 0.1f;
+            IsFreeze = values.GetValueOrDefault("isFreeze")?.ParseBool() ?? false;
         }
     }
 }

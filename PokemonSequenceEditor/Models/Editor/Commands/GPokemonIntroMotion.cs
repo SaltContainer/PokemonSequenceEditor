@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("roraEffCnt")]
 		public int RoraEffCnt { get; set; }
 
-        public GPokemonIntroMotion(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public GPokemonIntroMotion(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            LandSpeed = bdspCommand.Macro.GetValue("landSpeed")?.ParseInt() ?? 5;
-            RoraEffCnt = bdspCommand.Macro.GetValue("roraEffCnt")?.ParseInt() ?? 36;
+            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            LandSpeed = values.GetValueOrDefault("landSpeed")?.ParseInt() ?? 5;
+            RoraEffCnt = values.GetValueOrDefault("roraEffCnt")?.ParseInt() ?? 36;
         }
     }
 }

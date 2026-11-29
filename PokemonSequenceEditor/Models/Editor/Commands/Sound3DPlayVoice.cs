@@ -23,13 +23,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isGPoke")]
 		public bool IsGPoke { get; set; }
 
-        public Sound3DPlayVoice(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public Sound3DPlayVoice(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            VoiceType = bdspCommand.Macro.GetValue("voiceType")?.ParseString() ?? string.Empty;
-            Is2DSound = bdspCommand.Macro.GetValue("is2DSound")?.ParseBool() ?? false;
-            IsPinch = bdspCommand.Macro.GetValue("IsPinch")?.ParseBool() ?? false;
-            IsGPoke = bdspCommand.Macro.GetValue("isGPoke")?.ParseBool() ?? false;
+            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            VoiceType = values.GetValueOrDefault("voiceType")?.ParseString() ?? string.Empty;
+            Is2DSound = values.GetValueOrDefault("is2DSound")?.ParseBool() ?? false;
+            IsPinch = values.GetValueOrDefault("IsPinch")?.ParseBool() ?? false;
+            IsGPoke = values.GetValueOrDefault("isGPoke")?.ParseBool() ?? false;
         }
     }
 }

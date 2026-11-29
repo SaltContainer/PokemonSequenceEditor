@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("follow")]
 		public bool Follow { get; set; }
 
-        public ClusterSetChild(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ClusterSetChild(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Parent = bdspCommand.Macro.GetValue("parent")?.ParseInt() ?? -1;
-            ClusterType = (CLUSTER_CHILD?)bdspCommand.Macro.GetValue("type")?.ParseInt() ?? 0;
-            Follow = bdspCommand.Macro.GetValue("follow")?.ParseBool() ?? false;
+            Parent = values.GetValueOrDefault("parent")?.ParseInt() ?? -1;
+            ClusterType = (CLUSTER_CHILD?)values.GetValueOrDefault("type")?.ParseInt() ?? 0;
+            Follow = values.GetValueOrDefault("follow")?.ParseBool() ?? false;
         }
     }
 }

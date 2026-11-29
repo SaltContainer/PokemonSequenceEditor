@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isDisp")]
 		public bool IsDisp { get; set; }
 
-        public TrainerDispShadow(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public TrainerDispShadow(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_TRAINER?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? 0;
-            IsDisp = bdspCommand.Macro.GetValue("isDisp")?.ParseBool() ?? false;
+            Trg = (SEQ_DEF_TRAINER?)values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
+            IsDisp = values.GetValueOrDefault("isDisp")?.ParseBool() ?? false;
         }
     }
 }

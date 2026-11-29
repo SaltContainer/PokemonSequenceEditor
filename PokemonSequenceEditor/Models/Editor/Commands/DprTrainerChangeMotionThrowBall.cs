@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("ballThrowType")]
 		public SEQ_DEF_TRAINER_MOTION_THROW_BALL BallThrowType { get; set; }
 
-        public DprTrainerChangeMotionThrowBall(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public DprTrainerChangeMotionThrowBall(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_TRAINER_ADD?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? 0;
-            Duration = bdspCommand.Macro.GetValue("duration")?.ParseFloat() ?? 0.0f;
-            BallThrowType = (SEQ_DEF_TRAINER_MOTION_THROW_BALL?)bdspCommand.Macro.GetValue("ballThrowType")?.ParseInt() ?? (SEQ_DEF_TRAINER_MOTION_THROW_BALL)(-1);
+            Trg = (SEQ_DEF_TRAINER_ADD?)values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
+            Duration = values.GetValueOrDefault("duration")?.ParseFloat() ?? 0.0f;
+            BallThrowType = (SEQ_DEF_TRAINER_MOTION_THROW_BALL?)values.GetValueOrDefault("ballThrowType")?.ParseInt() ?? (SEQ_DEF_TRAINER_MOTION_THROW_BALL)(-1);
         }
     }
 }

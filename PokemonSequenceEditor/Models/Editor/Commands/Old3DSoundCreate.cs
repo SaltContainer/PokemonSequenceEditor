@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("regist")]
 		public string Regist { get; set; }
 
-        public Old3DSoundCreate(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public Old3DSoundCreate(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Regist = bdspCommand.Macro.GetValue("regist")?.ParseString() ?? string.Empty;
+            Regist = values.GetValueOrDefault("regist")?.ParseString() ?? string.Empty;
         }
     }
 }

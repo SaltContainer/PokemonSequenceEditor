@@ -13,7 +13,7 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string PreFunc => "";
 
 
-        public LabelOld3DSound(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public LabelOld3DSound(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
         }
     }

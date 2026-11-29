@@ -28,15 +28,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
-        public PokemonMoveRelativeTrainer(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public PokemonMoveRelativeTrainer(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            MoveTrg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("moveTrg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Trg = (SEQ_DEF_TRAINER?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? 0;
-            Node = bdspCommand.Macro.GetValue("node")?.ParseString() ?? string.Empty;
-            Pos = bdspCommand.Macro.GetValue("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            IsRot = bdspCommand.Macro.GetValue("isRot")?.ParseBool() ?? false;
-            ForceUpdate = bdspCommand.Macro.GetValue("forceUpdate")?.ParseBool() ?? false;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
+            MoveTrg = (SEQ_DEF_POS?)values.GetValueOrDefault("moveTrg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            Trg = (SEQ_DEF_TRAINER?)values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
+            Node = values.GetValueOrDefault("node")?.ParseString() ?? string.Empty;
+            Pos = values.GetValueOrDefault("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            IsRot = values.GetValueOrDefault("isRot")?.ParseBool() ?? false;
+            ForceUpdate = values.GetValueOrDefault("forceUpdate")?.ParseBool() ?? false;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
         }
     }
 }

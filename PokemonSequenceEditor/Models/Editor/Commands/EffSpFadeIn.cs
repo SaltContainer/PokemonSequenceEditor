@@ -20,11 +20,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("fadeType")]
 		public FADE_TYPE FadeType { get; set; }
 
-        public EffSpFadeIn(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffSpFadeIn(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Col = bdspCommand.Macro.GetValue("col")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Alpha = bdspCommand.Macro.GetValue("alpha")?.ParseFloat() ?? 255.0f;
-            FadeType = (FADE_TYPE?)bdspCommand.Macro.GetValue("type")?.ParseInt() ?? 0;
+            Col = values.GetValueOrDefault("col")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Alpha = values.GetValueOrDefault("alpha")?.ParseFloat() ?? 255.0f;
+            FadeType = (FADE_TYPE?)values.GetValueOrDefault("type")?.ParseInt() ?? 0;
         }
     }
 }

@@ -21,12 +21,12 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
-        public DispEffectSpEnvironmentLightDir(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public DispEffectSpEnvironmentLightDir(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            IsReset = bdspCommand.Macro.GetValue("isReset")?.ParseBool() ?? false;
-            Pitch = bdspCommand.Macro.GetValue("pitch")?.ParseFloat() ?? 0.0f;
-            Yaw = bdspCommand.Macro.GetValue("yaw")?.ParseFloat() ?? 0.0f;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
+            IsReset = values.GetValueOrDefault("isReset")?.ParseBool() ?? false;
+            Pitch = values.GetValueOrDefault("pitch")?.ParseFloat() ?? 0.0f;
+            Yaw = values.GetValueOrDefault("yaw")?.ParseFloat() ?? 0.0f;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
         }
     }
 }

@@ -22,12 +22,12 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("acc")]
 		public float Acc { get; set; }
 
-        public ClusterSpeedDir(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ClusterSpeedDir(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Rot = bdspCommand.Macro.GetValue("rot")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            RotRand = bdspCommand.Macro.GetValue("rotRand")?.ParseInt() ?? -1;
-            Spd = bdspCommand.Macro.GetValue("spd")?.ParseFloat() ?? 0.0f;
-            Acc = bdspCommand.Macro.GetValue("acc")?.ParseFloat() ?? 1.0f;
+            Rot = values.GetValueOrDefault("rot")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            RotRand = values.GetValueOrDefault("rotRand")?.ParseInt() ?? -1;
+            Spd = values.GetValueOrDefault("spd")?.ParseFloat() ?? 0.0f;
+            Acc = values.GetValueOrDefault("acc")?.ParseFloat() ?? 1.0f;
         }
     }
 }

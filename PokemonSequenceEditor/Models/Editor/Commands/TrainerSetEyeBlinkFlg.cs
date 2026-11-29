@@ -21,12 +21,12 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("loseCheck")]
 		public bool LoseCheck { get; set; }
 
-        public TrainerSetEyeBlinkFlg(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public TrainerSetEyeBlinkFlg(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_TRAINER_ADD?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? 0;
-            Enable = bdspCommand.Macro.GetValue("enable")?.ParseBool() ?? true;
-            Check = bdspCommand.Macro.GetValue("check")?.ParseBool() ?? false;
-            LoseCheck = bdspCommand.Macro.GetValue("loseCheck")?.ParseBool() ?? false;
+            Trg = (SEQ_DEF_TRAINER_ADD?)values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
+            Enable = values.GetValueOrDefault("enable")?.ParseBool() ?? true;
+            Check = values.GetValueOrDefault("check")?.ParseBool() ?? false;
+            LoseCheck = values.GetValueOrDefault("loseCheck")?.ParseBool() ?? false;
         }
     }
 }

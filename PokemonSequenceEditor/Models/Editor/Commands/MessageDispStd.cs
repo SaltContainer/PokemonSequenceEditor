@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("autoHide")]
 		public bool AutoHide { get; set; }
 
-        public MessageDispStd(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public MessageDispStd(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            MsgId = bdspCommand.Macro.GetValue("MsgId")?.ParseInt() ?? -1;
-            Option = bdspCommand.Macro.GetValue("option")?.ParseInt() ?? -1;
-            AutoHide = bdspCommand.Macro.GetValue("autoHide")?.ParseBool() ?? false;
+            MsgId = values.GetValueOrDefault("MsgId")?.ParseInt() ?? -1;
+            Option = values.GetValueOrDefault("option")?.ParseInt() ?? -1;
+            AutoHide = values.GetValueOrDefault("autoHide")?.ParseBool() ?? false;
         }
     }
 }

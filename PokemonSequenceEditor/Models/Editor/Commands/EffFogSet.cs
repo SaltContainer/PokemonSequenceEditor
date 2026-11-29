@@ -28,15 +28,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
-        public EffFogSet(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffFogSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Mode = (SEQ_DEF_FOG_MODE?)bdspCommand.Macro.GetValue("mode")?.ParseInt() ?? 0;
-            NearLen = bdspCommand.Macro.GetValue("nearLen")?.ParseFloat() ?? 32.0f;
-            MaxLen = bdspCommand.Macro.GetValue("maxLen")?.ParseFloat() ?? 6000.0f;
-            Strength = bdspCommand.Macro.GetValue("strength")?.ParseFloat() ?? 1.0f;
-            ColorScale = bdspCommand.Macro.GetValue("colorScale")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
+            Mode = (SEQ_DEF_FOG_MODE?)values.GetValueOrDefault("mode")?.ParseInt() ?? 0;
+            NearLen = values.GetValueOrDefault("nearLen")?.ParseFloat() ?? 32.0f;
+            MaxLen = values.GetValueOrDefault("maxLen")?.ParseFloat() ?? 6000.0f;
+            Strength = values.GetValueOrDefault("strength")?.ParseFloat() ?? 1.0f;
+            ColorScale = values.GetValueOrDefault("colorScale")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
         }
     }
 }

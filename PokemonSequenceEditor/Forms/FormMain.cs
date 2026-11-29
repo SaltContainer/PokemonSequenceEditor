@@ -36,7 +36,7 @@ namespace PokemonSequenceEditor.Forms
 
         private void ReadFile(string path)
         {
-            loadedFile = engine.ReadBDSPSequenceFileFromJSON(path);
+            loadedFile = engine.ReadBDSPArraySequenceFileFromJSON(path);
             timelineControl.SequenceFile = loadedFile;
             label1.Text = $"{loadedFile.Commands.Count} commands total, in {loadedFile.Groups.Count} groups";
         }
@@ -67,7 +67,7 @@ namespace PokemonSequenceEditor.Forms
             {
                 try
                 {
-                    engine.SaveToBDSPSequenceFile(loadedFile, saveFileDialog.FileName);
+                    engine.SaveToBDSPArraySequenceFile(loadedFile, saveFileDialog.FileName);
                     MessageBox.Show("Successfully saved the sequence file!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 catch (Exception ex)

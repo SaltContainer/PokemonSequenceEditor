@@ -20,11 +20,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("rerative")]
 		public bool Rerative { get; set; }
 
-        public EffShadowBox(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffShadowBox(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            MinVec = bdspCommand.Macro.GetValue("minVec")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            MaxVec = bdspCommand.Macro.GetValue("maxVec")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Rerative = bdspCommand.Macro.GetValue("rerative")?.ParseBool() ?? true;
+            MinVec = values.GetValueOrDefault("minVec")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            MaxVec = values.GetValueOrDefault("maxVec")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Rerative = values.GetValueOrDefault("rerative")?.ParseBool() ?? true;
         }
     }
 }

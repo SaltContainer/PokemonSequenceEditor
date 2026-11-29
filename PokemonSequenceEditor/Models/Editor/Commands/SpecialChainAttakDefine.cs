@@ -37,20 +37,20 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("end6")]
 		public int End6 { get; set; }
 
-        public SpecialChainAttakDefine(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SpecialChainAttakDefine(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Start1 = bdspCommand.Macro.GetValue("start1")?.ParseInt() ?? -1;
-            End1 = bdspCommand.Macro.GetValue("end1")?.ParseInt() ?? -1;
-            Start2 = bdspCommand.Macro.GetValue("start2")?.ParseInt() ?? -1;
-            End2 = bdspCommand.Macro.GetValue("end2")?.ParseInt() ?? -1;
-            Start3 = bdspCommand.Macro.GetValue("start3")?.ParseInt() ?? -1;
-            End3 = bdspCommand.Macro.GetValue("end3")?.ParseInt() ?? -1;
-            Start4 = bdspCommand.Macro.GetValue("start4")?.ParseInt() ?? -1;
-            End4 = bdspCommand.Macro.GetValue("end4")?.ParseInt() ?? -1;
-            Start5 = bdspCommand.Macro.GetValue("start5")?.ParseInt() ?? -1;
-            End5 = bdspCommand.Macro.GetValue("end5")?.ParseInt() ?? -1;
-            Start6 = bdspCommand.Macro.GetValue("start6")?.ParseInt() ?? -1;
-            End6 = bdspCommand.Macro.GetValue("end6")?.ParseInt() ?? -1;
+            Start1 = values.GetValueOrDefault("start1")?.ParseInt() ?? -1;
+            End1 = values.GetValueOrDefault("end1")?.ParseInt() ?? -1;
+            Start2 = values.GetValueOrDefault("start2")?.ParseInt() ?? -1;
+            End2 = values.GetValueOrDefault("end2")?.ParseInt() ?? -1;
+            Start3 = values.GetValueOrDefault("start3")?.ParseInt() ?? -1;
+            End3 = values.GetValueOrDefault("end3")?.ParseInt() ?? -1;
+            Start4 = values.GetValueOrDefault("start4")?.ParseInt() ?? -1;
+            End4 = values.GetValueOrDefault("end4")?.ParseInt() ?? -1;
+            Start5 = values.GetValueOrDefault("start5")?.ParseInt() ?? -1;
+            End5 = values.GetValueOrDefault("end5")?.ParseInt() ?? -1;
+            Start6 = values.GetValueOrDefault("start6")?.ParseInt() ?? -1;
+            End6 = values.GetValueOrDefault("end6")?.ParseInt() ?? -1;
         }
     }
 }

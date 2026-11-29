@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("value")]
 		public int Value { get; set; }
 
-        public TrainerNameUI(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public TrainerNameUI(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Visible = bdspCommand.Macro.GetValue("visible")?.ParseBool() ?? true;
-            Value = bdspCommand.Macro.GetValue("value")?.ParseInt() ?? 0;
+            Visible = values.GetValueOrDefault("visible")?.ParseBool() ?? true;
+            Value = values.GetValueOrDefault("value")?.ParseInt() ?? 0;
         }
     }
 }

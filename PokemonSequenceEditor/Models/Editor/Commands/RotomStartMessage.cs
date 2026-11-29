@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("opt")]
 		public int Opt { get; set; }
 
-        public RotomStartMessage(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public RotomStartMessage(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            EffType = (ROTOM_EFFECT?)bdspCommand.Macro.GetValue("type")?.ParseInt() ?? 0;
-            Opt = bdspCommand.Macro.GetValue("opt")?.ParseInt() ?? -1;
+            EffType = (ROTOM_EFFECT?)values.GetValueOrDefault("type")?.ParseInt() ?? 0;
+            Opt = values.GetValueOrDefault("opt")?.ParseInt() ?? -1;
         }
     }
 }

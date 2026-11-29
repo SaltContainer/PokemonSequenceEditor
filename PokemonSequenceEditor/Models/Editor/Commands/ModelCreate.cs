@@ -25,14 +25,14 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
-        public ModelCreate(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ModelCreate(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            File = bdspCommand.Macro.GetValue("file")?.ParseString() ?? string.Empty;
-            IsMulti = bdspCommand.Macro.GetValue("isMulti")?.ParseBool() ?? false;
-            DrawType = (SEQ_DEF_DRAWTYPE?)bdspCommand.Macro.GetValue("drawType")?.ParseInt() ?? 0;
-            RotOrder = (SEQ_DEF_ROTATE_ORDER?)bdspCommand.Macro.GetValue("rotOrder")?.ParseInt() ?? 0;
-            CastShadow = bdspCommand.Macro.GetValue("castShadow")?.ParseBool() ?? false;
-            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
+            File = values.GetValueOrDefault("file")?.ParseString() ?? string.Empty;
+            IsMulti = values.GetValueOrDefault("isMulti")?.ParseBool() ?? false;
+            DrawType = (SEQ_DEF_DRAWTYPE?)values.GetValueOrDefault("drawType")?.ParseInt() ?? 0;
+            RotOrder = (SEQ_DEF_ROTATE_ORDER?)values.GetValueOrDefault("rotOrder")?.ParseInt() ?? 0;
+            CastShadow = values.GetValueOrDefault("castShadow")?.ParseBool() ?? false;
+            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
         }
     }
 }

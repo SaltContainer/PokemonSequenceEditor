@@ -24,13 +24,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("rerative")]
 		public bool Rerative { get; set; }
 
-        public EffShadowBoxSet(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffShadowBoxSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            MinVec = bdspCommand.Macro.GetValue("minVec")?.ParseVector3() ?? new Vector3(-5000.0f, -1000.0f, -5000.0f);
-            MaxVec = bdspCommand.Macro.GetValue("maxVec")?.ParseVector3() ?? new Vector3(5000.0f, 1000.0f, 5000.0f);
-            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
-            IsReset = bdspCommand.Macro.GetValue("isReset")?.ParseBool() ?? false;
-            Rerative = bdspCommand.Macro.GetValue("rerative")?.ParseBool() ?? false;
+            MinVec = values.GetValueOrDefault("minVec")?.ParseVector3() ?? new Vector3(-5000.0f, -1000.0f, -5000.0f);
+            MaxVec = values.GetValueOrDefault("maxVec")?.ParseVector3() ?? new Vector3(5000.0f, 1000.0f, 5000.0f);
+            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
+            IsReset = values.GetValueOrDefault("isReset")?.ParseBool() ?? false;
+            Rerative = values.GetValueOrDefault("rerative")?.ParseBool() ?? false;
         }
     }
 }

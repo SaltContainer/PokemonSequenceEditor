@@ -23,13 +23,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("brake")]
 		public float Brake { get; set; }
 
-        public ClusterSetRefrect(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ClusterSetRefrect(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Pos = bdspCommand.Macro.GetValue("pos")?.ParseFloat() ?? 0.0f;
-            Relative = bdspCommand.Macro.GetValue("relative")?.ParseBool() ?? false;
-            RefDir = (CLUSTER_POS_PLANE?)bdspCommand.Macro.GetValue("refDir")?.ParseInt() ?? 0;
-            RefAct = (CLUSTER_REFRECT?)bdspCommand.Macro.GetValue("refAct")?.ParseInt() ?? 0;
-            Brake = bdspCommand.Macro.GetValue("brake")?.ParseFloat() ?? 1.0f;
+            Pos = values.GetValueOrDefault("pos")?.ParseFloat() ?? 0.0f;
+            Relative = values.GetValueOrDefault("relative")?.ParseBool() ?? false;
+            RefDir = (CLUSTER_POS_PLANE?)values.GetValueOrDefault("refDir")?.ParseInt() ?? 0;
+            RefAct = (CLUSTER_REFRECT?)values.GetValueOrDefault("refAct")?.ParseInt() ?? 0;
+            Brake = values.GetValueOrDefault("brake")?.ParseFloat() ?? 1.0f;
         }
     }
 }

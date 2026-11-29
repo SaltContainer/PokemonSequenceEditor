@@ -37,20 +37,20 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("grpNo4End")]
 		public int GrpNo4End { get; set; }
 
-        public EffStencilBufferEnable(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffStencilBufferEnable(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            TrgNo1 = (SEQ_STENCIL_TARGET?)bdspCommand.Macro.GetValue("trgNo1")?.ParseInt() ?? 0;
-            GrpNo1Start = bdspCommand.Macro.GetValue("grpNo1Start")?.ParseInt() ?? 0;
-            GrpNo1End = bdspCommand.Macro.GetValue("grpNo1End")?.ParseInt() ?? 0;
-            TrgNo2 = (SEQ_STENCIL_TARGET?)bdspCommand.Macro.GetValue("trgNo2")?.ParseInt() ?? 0;
-            GrpNo2Start = bdspCommand.Macro.GetValue("grpNo2Start")?.ParseInt() ?? 0;
-            GrpNo2End = bdspCommand.Macro.GetValue("grpNo2End")?.ParseInt() ?? 0;
-            TrgNo3 = (SEQ_STENCIL_TARGET?)bdspCommand.Macro.GetValue("trgNo3")?.ParseInt() ?? 0;
-            GrpNo3Start = bdspCommand.Macro.GetValue("grpNo3Start")?.ParseInt() ?? 0;
-            GrpNo3End = bdspCommand.Macro.GetValue("grpNo3End")?.ParseInt() ?? 0;
-            TrgNo4 = (SEQ_STENCIL_TARGET?)bdspCommand.Macro.GetValue("trgNo4")?.ParseInt() ?? 0;
-            GrpNo4Start = bdspCommand.Macro.GetValue("grpNo4Start")?.ParseInt() ?? 0;
-            GrpNo4End = bdspCommand.Macro.GetValue("grpNo4End")?.ParseInt() ?? 0;
+            TrgNo1 = (SEQ_STENCIL_TARGET?)values.GetValueOrDefault("trgNo1")?.ParseInt() ?? 0;
+            GrpNo1Start = values.GetValueOrDefault("grpNo1Start")?.ParseInt() ?? 0;
+            GrpNo1End = values.GetValueOrDefault("grpNo1End")?.ParseInt() ?? 0;
+            TrgNo2 = (SEQ_STENCIL_TARGET?)values.GetValueOrDefault("trgNo2")?.ParseInt() ?? 0;
+            GrpNo2Start = values.GetValueOrDefault("grpNo2Start")?.ParseInt() ?? 0;
+            GrpNo2End = values.GetValueOrDefault("grpNo2End")?.ParseInt() ?? 0;
+            TrgNo3 = (SEQ_STENCIL_TARGET?)values.GetValueOrDefault("trgNo3")?.ParseInt() ?? 0;
+            GrpNo3Start = values.GetValueOrDefault("grpNo3Start")?.ParseInt() ?? 0;
+            GrpNo3End = values.GetValueOrDefault("grpNo3End")?.ParseInt() ?? 0;
+            TrgNo4 = (SEQ_STENCIL_TARGET?)values.GetValueOrDefault("trgNo4")?.ParseInt() ?? 0;
+            GrpNo4Start = values.GetValueOrDefault("grpNo4Start")?.ParseInt() ?? 0;
+            GrpNo4End = values.GetValueOrDefault("grpNo4End")?.ParseInt() ?? 0;
         }
     }
 }

@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         [CommandValueName("enable")]
 		public bool Enable { get; set; }
 
-        public SpecialDynamicResolution(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SpecialDynamicResolution(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Enable = bdspCommand.Macro.GetValue("enable")?.ParseBool() ?? true;
+            Enable = values.GetValueOrDefault("enable")?.ParseBool() ?? true;
         }
     }
 }

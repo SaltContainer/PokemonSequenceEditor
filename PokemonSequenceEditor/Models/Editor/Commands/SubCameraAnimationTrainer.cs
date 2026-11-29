@@ -36,19 +36,19 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isLoseCam")]
 		public bool IsLoseCam { get; set; }
 
-        public SubCameraAnimationTrainer(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SubCameraAnimationTrainer(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            CamType = (SEQ_DEF_TR_CAM?)bdspCommand.Macro.GetValue("camType")?.ParseInt() ?? 0;
-            CamFileValue = bdspCommand.Macro.GetValue("camFile")?.ParseString() ?? string.Empty;
-            AnmFile = bdspCommand.Macro.GetValue("anmFile")?.ParseString() ?? string.Empty;
-            Trg = (SEQ_DEF_TRAINER?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? 0;
-            Node = bdspCommand.Macro.GetValue("node")?.ParseString() ?? string.Empty;
-            Pos = bdspCommand.Macro.GetValue("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            IsFlip = bdspCommand.Macro.GetValue("isFlip")?.ParseBool() ?? false;
-            IsScale = bdspCommand.Macro.GetValue("isScale")?.ParseBool() ?? false;
-            IsRot = bdspCommand.Macro.GetValue("isRot")?.ParseBool() ?? false;
-            ForceUpdate = bdspCommand.Macro.GetValue("forceUpdate")?.ParseBool() ?? false;
-            IsLoseCam = bdspCommand.Macro.GetValue("isLoseCam")?.ParseBool() ?? false;
+            CamType = (SEQ_DEF_TR_CAM?)values.GetValueOrDefault("camType")?.ParseInt() ?? 0;
+            CamFileValue = values.GetValueOrDefault("camFile")?.ParseString() ?? string.Empty;
+            AnmFile = values.GetValueOrDefault("anmFile")?.ParseString() ?? string.Empty;
+            Trg = (SEQ_DEF_TRAINER?)values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
+            Node = values.GetValueOrDefault("node")?.ParseString() ?? string.Empty;
+            Pos = values.GetValueOrDefault("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            IsFlip = values.GetValueOrDefault("isFlip")?.ParseBool() ?? false;
+            IsScale = values.GetValueOrDefault("isScale")?.ParseBool() ?? false;
+            IsRot = values.GetValueOrDefault("isRot")?.ParseBool() ?? false;
+            ForceUpdate = values.GetValueOrDefault("forceUpdate")?.ParseBool() ?? false;
+            IsLoseCam = values.GetValueOrDefault("isLoseCam")?.ParseBool() ?? false;
         }
     }
 }

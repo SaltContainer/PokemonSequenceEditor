@@ -30,16 +30,16 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("calc")]
 		public SEQ_DEF_FIXPARAM_CALC Calc { get; set; }
 
-        public EffFixParamSetVector(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffFixParamSetVector(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            TrgPoke = bdspCommand.Macro.GetValue("trgPoke")?.ParseBool() ?? true;
-            TrgTra = bdspCommand.Macro.GetValue("trgTra")?.ParseBool() ?? false;
-            EffName = bdspCommand.Macro.GetValue("name")?.ParseString() ?? string.Empty;
-            StartVec = bdspCommand.Macro.GetValue("startParam")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            EndVec = bdspCommand.Macro.GetValue("endParam")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            Calc = (SEQ_DEF_FIXPARAM_CALC?)bdspCommand.Macro.GetValue("calc")?.ParseInt() ?? 0;
+            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            TrgPoke = values.GetValueOrDefault("trgPoke")?.ParseBool() ?? true;
+            TrgTra = values.GetValueOrDefault("trgTra")?.ParseBool() ?? false;
+            EffName = values.GetValueOrDefault("name")?.ParseString() ?? string.Empty;
+            StartVec = values.GetValueOrDefault("startParam")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            EndVec = values.GetValueOrDefault("endParam")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            Calc = (SEQ_DEF_FIXPARAM_CALC?)values.GetValueOrDefault("calc")?.ParseInt() ?? 0;
         }
     }
 }

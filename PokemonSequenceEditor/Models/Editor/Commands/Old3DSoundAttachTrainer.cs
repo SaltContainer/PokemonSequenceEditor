@@ -23,13 +23,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isLocalScl")]
 		public bool IsLocalScl { get; set; }
 
-        public Old3DSoundAttachTrainer(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public Old3DSoundAttachTrainer(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            IsEnable = bdspCommand.Macro.GetValue("isEnable")?.ParseBool() ?? true;
-            Trg = (SEQ_DEF_TRAINER?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? 0;
-            Node = bdspCommand.Macro.GetValue("node")?.ParseString() ?? string.Empty;
-            IsAnimScl = bdspCommand.Macro.GetValue("isAnimScl")?.ParseBool() ?? false;
-            IsLocalScl = bdspCommand.Macro.GetValue("isLocalScl")?.ParseBool() ?? false;
+            IsEnable = values.GetValueOrDefault("isEnable")?.ParseBool() ?? true;
+            Trg = (SEQ_DEF_TRAINER?)values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
+            Node = values.GetValueOrDefault("node")?.ParseString() ?? string.Empty;
+            IsAnimScl = values.GetValueOrDefault("isAnimScl")?.ParseBool() ?? false;
+            IsLocalScl = values.GetValueOrDefault("isLocalScl")?.ParseBool() ?? false;
         }
     }
 }

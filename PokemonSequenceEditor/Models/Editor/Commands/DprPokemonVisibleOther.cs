@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("visible")]
 		public bool Visible { get; set; }
 
-        public DprPokemonVisibleOther(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public DprPokemonVisibleOther(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? 0;
-            Visible = bdspCommand.Macro.GetValue("visible")?.ParseBool() ?? false;
+            Trg = values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
+            Visible = values.GetValueOrDefault("visible")?.ParseBool() ?? false;
         }
     }
 }

@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("seID")]
 		public int SeID { get; set; }
 
-        public ContestPlaySE(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ContestPlaySE(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            SeID = bdspCommand.Macro.GetValue("seID")?.ParseInt() ?? 0;
+            SeID = values.GetValueOrDefault("seID")?.ParseInt() ?? 0;
         }
     }
 }

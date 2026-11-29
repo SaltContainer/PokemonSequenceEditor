@@ -24,13 +24,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("end_pow")]
 		public float End_pow { get; set; }
 
-        public PokemonShaderCol(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public PokemonShaderCol(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Start_col = bdspCommand.Macro.GetValue("start_col")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            Start_pow = bdspCommand.Macro.GetValue("start_pow")?.ParseFloat() ?? 0.0f;
-            End_col = bdspCommand.Macro.GetValue("end_col")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            End_pow = bdspCommand.Macro.GetValue("end_pow")?.ParseFloat() ?? 0.0f;
+            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            Start_col = values.GetValueOrDefault("start_col")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            Start_pow = values.GetValueOrDefault("start_pow")?.ParseFloat() ?? 0.0f;
+            End_col = values.GetValueOrDefault("end_col")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            End_pow = values.GetValueOrDefault("end_pow")?.ParseFloat() ?? 0.0f;
         }
     }
 }

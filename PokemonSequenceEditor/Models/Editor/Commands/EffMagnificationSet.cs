@@ -21,12 +21,12 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
-        public EffMagnificationSet(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffMagnificationSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            DisperX = bdspCommand.Macro.GetValue("disperX")?.ParseFloat() ?? 0.0f;
-            DisperY = bdspCommand.Macro.GetValue("disperY")?.ParseFloat() ?? 0.0f;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
+            DisperX = values.GetValueOrDefault("disperX")?.ParseFloat() ?? 0.0f;
+            DisperY = values.GetValueOrDefault("disperY")?.ParseFloat() ?? 0.0f;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
         }
     }
 }

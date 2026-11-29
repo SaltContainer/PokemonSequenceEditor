@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("motfile")]
 		public string Motfile { get; set; }
 
-        public SpecialDeleteCamera(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SpecialDeleteCamera(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Envfile = bdspCommand.Macro.GetValue("envfile")?.ParseString() ?? string.Empty;
-            Motfile = bdspCommand.Macro.GetValue("motfile")?.ParseString() ?? string.Empty;
+            Envfile = values.GetValueOrDefault("envfile")?.ParseString() ?? string.Empty;
+            Motfile = values.GetValueOrDefault("motfile")?.ParseString() ?? string.Empty;
         }
     }
 }

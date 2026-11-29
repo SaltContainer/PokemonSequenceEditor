@@ -23,13 +23,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("axis")]
 		public SEQ_DEF_AXIS Axis { get; set; }
 
-        public ModelSpMoveShake(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ModelSpMoveShake(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Srate = bdspCommand.Macro.GetValue("srate")?.ParseFloat() ?? 0.0f;
-            Erate = bdspCommand.Macro.GetValue("erate")?.ParseFloat() ?? 0.0f;
-            Sdec = bdspCommand.Macro.GetValue("sdec")?.ParseFloat() ?? 0.0f;
-            Edec = bdspCommand.Macro.GetValue("edec")?.ParseFloat() ?? 0.0f;
-            Axis = (SEQ_DEF_AXIS?)bdspCommand.Macro.GetValue("axis")?.ParseInt() ?? 0;
+            Srate = values.GetValueOrDefault("srate")?.ParseFloat() ?? 0.0f;
+            Erate = values.GetValueOrDefault("erate")?.ParseFloat() ?? 0.0f;
+            Sdec = values.GetValueOrDefault("sdec")?.ParseFloat() ?? 0.0f;
+            Edec = values.GetValueOrDefault("edec")?.ParseFloat() ?? 0.0f;
+            Axis = (SEQ_DEF_AXIS?)values.GetValueOrDefault("axis")?.ParseInt() ?? 0;
         }
     }
 }

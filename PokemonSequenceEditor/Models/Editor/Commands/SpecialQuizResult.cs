@@ -25,14 +25,14 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("result3")]
 		public SEQ_DEF_FAIRY_QUIZ_RESULT Result3 { get; set; }
 
-        public SpecialQuizResult(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SpecialQuizResult(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Type1 = (SEQ_DEF_FAIRY_QUIZ_TYPE?)bdspCommand.Macro.GetValue("type1")?.ParseInt() ?? 0;
-            Result1 = (SEQ_DEF_FAIRY_QUIZ_RESULT?)bdspCommand.Macro.GetValue("result1")?.ParseInt() ?? 0;
-            Type2 = (SEQ_DEF_FAIRY_QUIZ_TYPE?)bdspCommand.Macro.GetValue("type2")?.ParseInt() ?? 0;
-            Result2 = (SEQ_DEF_FAIRY_QUIZ_RESULT?)bdspCommand.Macro.GetValue("result2")?.ParseInt() ?? 0;
-            Type3 = (SEQ_DEF_FAIRY_QUIZ_TYPE?)bdspCommand.Macro.GetValue("type3")?.ParseInt() ?? 0;
-            Result3 = (SEQ_DEF_FAIRY_QUIZ_RESULT?)bdspCommand.Macro.GetValue("result3")?.ParseInt() ?? 0;
+            Type1 = (SEQ_DEF_FAIRY_QUIZ_TYPE?)values.GetValueOrDefault("type1")?.ParseInt() ?? 0;
+            Result1 = (SEQ_DEF_FAIRY_QUIZ_RESULT?)values.GetValueOrDefault("result1")?.ParseInt() ?? 0;
+            Type2 = (SEQ_DEF_FAIRY_QUIZ_TYPE?)values.GetValueOrDefault("type2")?.ParseInt() ?? 0;
+            Result2 = (SEQ_DEF_FAIRY_QUIZ_RESULT?)values.GetValueOrDefault("result2")?.ParseInt() ?? 0;
+            Type3 = (SEQ_DEF_FAIRY_QUIZ_TYPE?)values.GetValueOrDefault("type3")?.ParseInt() ?? 0;
+            Result3 = (SEQ_DEF_FAIRY_QUIZ_RESULT?)values.GetValueOrDefault("result3")?.ParseInt() ?? 0;
         }
     }
 }

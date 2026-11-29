@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("frame")]
 		public int Frame { get; set; }
 
-        public RaidWallGaugeUpdate(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public RaidWallGaugeUpdate(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Frame = bdspCommand.Macro.GetValue("isEnable")?.ParseInt() ?? 0;
+            Frame = values.GetValueOrDefault("isEnable")?.ParseInt() ?? 0;
         }
     }
 }

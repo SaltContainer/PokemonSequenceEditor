@@ -22,12 +22,12 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isRot")]
 		public bool IsRot { get; set; }
 
-        public ClusterMoveSpecialPos(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ClusterMoveSpecialPos(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Pos = (SEQ_DEF_SPPOS?)bdspCommand.Macro.GetValue("pos")?.ParseInt() ?? 0;
-            Ofs = bdspCommand.Macro.GetValue("ofs")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            IsFlip = bdspCommand.Macro.GetValue("isFlip")?.ParseBool() ?? true;
-            IsRot = bdspCommand.Macro.GetValue("isRot")?.ParseBool() ?? true;
+            Pos = (SEQ_DEF_SPPOS?)values.GetValueOrDefault("pos")?.ParseInt() ?? 0;
+            Ofs = values.GetValueOrDefault("ofs")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            IsFlip = values.GetValueOrDefault("isFlip")?.ParseBool() ?? true;
+            IsRot = values.GetValueOrDefault("isRot")?.ParseBool() ?? true;
         }
     }
 }

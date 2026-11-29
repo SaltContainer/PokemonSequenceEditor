@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("tra")]
 		public bool Tra { get; set; }
 
-        public SpecialCheckHitCameraAABBFlg(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SpecialCheckHitCameraAABBFlg(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Poke = bdspCommand.Macro.GetValue("poke")?.ParseBool() ?? true;
-            Tra = bdspCommand.Macro.GetValue("tra")?.ParseBool() ?? true;
+            Poke = values.GetValueOrDefault("poke")?.ParseBool() ?? true;
+            Tra = values.GetValueOrDefault("tra")?.ParseBool() ?? true;
         }
     }
 }

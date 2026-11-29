@@ -27,15 +27,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
-        public EffRadialBlurSet(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffRadialBlurSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Posx = bdspCommand.Macro.GetValue("posx")?.ParseFloat() ?? 0.0f;
-            Posy = bdspCommand.Macro.GetValue("posy")?.ParseFloat() ?? 0.0f;
-            Scale = bdspCommand.Macro.GetValue("Scale")?.ParseFloat() ?? 0.0f;
-            Intensity = bdspCommand.Macro.GetValue("Intensity")?.ParseFloat() ?? 0.0f;
-            NumSamples = bdspCommand.Macro.GetValue("NumSamples")?.ParseInt() ?? -1;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
+            Posx = values.GetValueOrDefault("posx")?.ParseFloat() ?? 0.0f;
+            Posy = values.GetValueOrDefault("posy")?.ParseFloat() ?? 0.0f;
+            Scale = values.GetValueOrDefault("Scale")?.ParseFloat() ?? 0.0f;
+            Intensity = values.GetValueOrDefault("Intensity")?.ParseFloat() ?? 0.0f;
+            NumSamples = values.GetValueOrDefault("NumSamples")?.ParseInt() ?? -1;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
         }
     }
 }

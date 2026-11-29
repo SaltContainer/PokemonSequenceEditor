@@ -22,12 +22,12 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isFlip")]
 		public bool IsFlip { get; set; }
 
-        public SubCameraAnimationPosition(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SubCameraAnimationPosition(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            CamFileValue = bdspCommand.Macro.GetValue("camFile")?.ParseString() ?? string.Empty;
-            AnmFile = bdspCommand.Macro.GetValue("anmFile")?.ParseString() ?? string.Empty;
-            Pos = bdspCommand.Macro.GetValue("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            IsFlip = bdspCommand.Macro.GetValue("isFlip")?.ParseBool() ?? false;
+            CamFileValue = values.GetValueOrDefault("camFile")?.ParseString() ?? string.Empty;
+            AnmFile = values.GetValueOrDefault("anmFile")?.ParseString() ?? string.Empty;
+            Pos = values.GetValueOrDefault("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            IsFlip = values.GetValueOrDefault("isFlip")?.ParseBool() ?? false;
         }
     }
 }

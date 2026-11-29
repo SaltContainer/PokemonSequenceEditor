@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("soundName")]
 		public string SoundName { get; set; }
 
-        public SoundSetSwitch(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SoundSetSwitch(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            SoundGroup = bdspCommand.Macro.GetValue("group")?.ParseString() ?? string.Empty;
-            SoundName = bdspCommand.Macro.GetValue("name")?.ParseString() ?? string.Empty;
+            SoundGroup = values.GetValueOrDefault("group")?.ParseString() ?? string.Empty;
+            SoundName = values.GetValueOrDefault("name")?.ParseString() ?? string.Empty;
         }
     }
 }

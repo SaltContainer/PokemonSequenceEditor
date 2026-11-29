@@ -20,11 +20,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("ofs")]
 		public Vector3 Ofs { get; set; }
 
-        public SoundBelugaFollowObj(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SoundBelugaFollowObj(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            FollowType = (SEQ_DEF_FOLLOW?)bdspCommand.Macro.GetValue("type")?.ParseInt() ?? 0;
-            Trg = bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? -1;
-            Ofs = bdspCommand.Macro.GetValue("ofs")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            FollowType = (SEQ_DEF_FOLLOW?)values.GetValueOrDefault("type")?.ParseInt() ?? 0;
+            Trg = values.GetValueOrDefault("trg")?.ParseInt() ?? -1;
+            Ofs = values.GetValueOrDefault("ofs")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
         }
     }
 }

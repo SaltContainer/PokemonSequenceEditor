@@ -21,12 +21,12 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("deleteType")]
 		public SEQ_DEF_PARTICLE_DELETE DeleteType { get; set; }
 
-        public DprParticleCreateSeal(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public DprParticleCreateSeal(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Index = bdspCommand.Macro.GetValue("index")?.ParseInt() ?? -1;
-            GrpNo = bdspCommand.Macro.GetValue("grpNo")?.ParseInt() ?? -1;
-            DeleteType = (SEQ_DEF_PARTICLE_DELETE?)bdspCommand.Macro.GetValue("deleteType")?.ParseInt() ?? 0;
+            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            Index = values.GetValueOrDefault("index")?.ParseInt() ?? -1;
+            GrpNo = values.GetValueOrDefault("grpNo")?.ParseInt() ?? -1;
+            DeleteType = (SEQ_DEF_PARTICLE_DELETE?)values.GetValueOrDefault("deleteType")?.ParseInt() ?? 0;
         }
     }
 }

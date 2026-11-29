@@ -21,12 +21,12 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("zprePath")]
 		public bool ZprePath { get; set; }
 
-        public SpecialRenderPathVisible(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SpecialRenderPathVisible(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            TrgRender = (SEQ_DEF_RENDERER_TYPE?)bdspCommand.Macro.GetValue("trgRender")?.ParseInt() ?? 0;
-            ShadowPath = bdspCommand.Macro.GetValue("shadowPath")?.ParseBool() ?? false;
-            Yedis = bdspCommand.Macro.GetValue("yedis")?.ParseBool() ?? false;
-            ZprePath = bdspCommand.Macro.GetValue("zprePath")?.ParseBool() ?? false;
+            TrgRender = (SEQ_DEF_RENDERER_TYPE?)values.GetValueOrDefault("trgRender")?.ParseInt() ?? 0;
+            ShadowPath = values.GetValueOrDefault("shadowPath")?.ParseBool() ?? false;
+            Yedis = values.GetValueOrDefault("yedis")?.ParseBool() ?? false;
+            ZprePath = values.GetValueOrDefault("zprePath")?.ParseBool() ?? false;
         }
     }
 }

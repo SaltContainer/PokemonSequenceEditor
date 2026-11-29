@@ -21,12 +21,12 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("effName")]
 		public string EffName { get; set; }
 
-        public EffFixParamRemoveBool(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffFixParamRemoveBool(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            TrgPoke = bdspCommand.Macro.GetValue("trgPoke")?.ParseBool() ?? true;
-            TrgTra = bdspCommand.Macro.GetValue("trgTra")?.ParseBool() ?? false;
-            EffName = bdspCommand.Macro.GetValue("name")?.ParseString() ?? string.Empty;
+            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            TrgPoke = values.GetValueOrDefault("trgPoke")?.ParseBool() ?? true;
+            TrgTra = values.GetValueOrDefault("trgTra")?.ParseBool() ?? false;
+            EffName = values.GetValueOrDefault("name")?.ParseString() ?? string.Empty;
         }
     }
 }

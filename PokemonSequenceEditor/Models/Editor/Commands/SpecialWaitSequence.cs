@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("waitType")]
 		public SEQ_DEF_WAIT WaitType { get; set; }
 
-        public SpecialWaitSequence(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SpecialWaitSequence(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            WaitType = (SEQ_DEF_WAIT?)bdspCommand.Macro.GetValue("waitType")?.ParseInt() ?? 0;
+            WaitType = (SEQ_DEF_WAIT?)values.GetValueOrDefault("waitType")?.ParseInt() ?? 0;
         }
     }
 }

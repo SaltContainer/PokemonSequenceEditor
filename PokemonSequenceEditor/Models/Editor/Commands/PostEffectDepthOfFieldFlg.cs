@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isEnable")]
 		public bool IsEnable { get; set; }
 
-        public PostEffectDepthOfFieldFlg(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public PostEffectDepthOfFieldFlg(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            IsEnable = bdspCommand.Macro.GetValue("isEnable")?.ParseBool() ?? true;
+            IsEnable = values.GetValueOrDefault("isEnable")?.ParseBool() ?? true;
         }
     }
 }

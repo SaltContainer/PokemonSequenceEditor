@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("windowType")]
 		public SEQ_DEF_WINDOW_TYPE WindowType { get; set; }
 
-        public MessageDispTalk(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public MessageDispTalk(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            MsgId = bdspCommand.Macro.GetValue("MsgId")?.ParseString() ?? string.Empty;
-            IsKeyWait = bdspCommand.Macro.GetValue("isKeyWait")?.ParseBool() ?? false;
-            WindowType = (SEQ_DEF_WINDOW_TYPE?)bdspCommand.Macro.GetValue("type")?.ParseInt() ?? 0;
+            MsgId = values.GetValueOrDefault("MsgId")?.ParseString() ?? string.Empty;
+            IsKeyWait = values.GetValueOrDefault("isKeyWait")?.ParseBool() ?? false;
+            WindowType = (SEQ_DEF_WINDOW_TYPE?)values.GetValueOrDefault("type")?.ParseInt() ?? 0;
         }
     }
 }

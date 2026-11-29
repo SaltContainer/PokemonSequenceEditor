@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("shadowNearPlaneOffset")]
 		public float ShadowNearPlaneOffset { get; set; }
 
-        public UniQualitySettingsShadow(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public UniQualitySettingsShadow(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            IsReset = bdspCommand.Macro.GetValue("isReset")?.ParseBool() ?? false;
-            ShadowDistance = bdspCommand.Macro.GetValue("shadowDistance")?.ParseFloat() ?? 20.0f;
-            ShadowNearPlaneOffset = bdspCommand.Macro.GetValue("shadowNearPlaneOffset")?.ParseFloat() ?? 3.0f;
+            IsReset = values.GetValueOrDefault("isReset")?.ParseBool() ?? false;
+            ShadowDistance = values.GetValueOrDefault("shadowDistance")?.ParseFloat() ?? 20.0f;
+            ShadowNearPlaneOffset = values.GetValueOrDefault("shadowNearPlaneOffset")?.ParseFloat() ?? 3.0f;
         }
     }
 }

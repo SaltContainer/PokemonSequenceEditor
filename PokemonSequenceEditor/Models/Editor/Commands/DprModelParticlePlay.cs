@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("particleIndex")]
 		public int ParticleIndex { get; set; }
 
-        public DprModelParticlePlay(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public DprModelParticlePlay(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            ParticleIndex = bdspCommand.Macro.GetValue("particleIndex")?.ParseInt() ?? 0;
+            ParticleIndex = values.GetValueOrDefault("particleIndex")?.ParseInt() ?? 0;
         }
     }
 }

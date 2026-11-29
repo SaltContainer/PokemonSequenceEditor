@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("timeZone")]
 		public SEQ_DEF_TIME_ZONE TimeZone { get; set; }
 
-        public SpecialSetTimeZone(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SpecialSetTimeZone(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            TimeZone = (SEQ_DEF_TIME_ZONE?)bdspCommand.Macro.GetValue("timeZone")?.ParseInt() ?? 0;
+            TimeZone = (SEQ_DEF_TIME_ZONE?)values.GetValueOrDefault("timeZone")?.ParseInt() ?? 0;
         }
     }
 }

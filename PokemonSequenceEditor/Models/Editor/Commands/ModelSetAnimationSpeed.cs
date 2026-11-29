@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("slot")]
 		public int Slot { get; set; }
 
-        public ModelSetAnimationSpeed(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ModelSetAnimationSpeed(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Speed = bdspCommand.Macro.GetValue("speed")?.ParseFloat() ?? 0.0f;
-            Slot = bdspCommand.Macro.GetValue("slot")?.ParseInt() ?? 0;
+            Speed = values.GetValueOrDefault("speed")?.ParseFloat() ?? 0.0f;
+            Slot = values.GetValueOrDefault("slot")?.ParseInt() ?? 0;
         }
     }
 }

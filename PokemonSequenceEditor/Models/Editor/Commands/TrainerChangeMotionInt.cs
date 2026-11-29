@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("number")]
 		public int Number { get; set; }
 
-        public TrainerChangeMotionInt(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public TrainerChangeMotionInt(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_TRAINER_ADD?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? 0;
-            State = bdspCommand.Macro.GetValue("state")?.ParseString() ?? string.Empty;
-            Number = bdspCommand.Macro.GetValue("number")?.ParseInt() ?? 0;
+            Trg = (SEQ_DEF_TRAINER_ADD?)values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
+            State = values.GetValueOrDefault("state")?.ParseString() ?? string.Empty;
+            Number = values.GetValueOrDefault("number")?.ParseInt() ?? 0;
         }
     }
 }

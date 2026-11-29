@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("option")]
 		public int Option { get; set; }
 
-        public MessageDispSFes(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public MessageDispSFes(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Option = bdspCommand.Macro.GetValue("option")?.ParseInt() ?? -1;
+            Option = values.GetValueOrDefault("option")?.ParseInt() ?? -1;
         }
     }
 }

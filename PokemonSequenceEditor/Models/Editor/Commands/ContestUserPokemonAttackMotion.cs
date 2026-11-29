@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("motion")]
 		public SEQ_DEF_ATK_MOT Motion { get; set; }
 
-        public ContestUserPokemonAttackMotion(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ContestUserPokemonAttackMotion(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Motion = (SEQ_DEF_ATK_MOT?)bdspCommand.Macro.GetValue("motion")?.ParseInt() ?? 0;
+            Motion = (SEQ_DEF_ATK_MOT?)values.GetValueOrDefault("motion")?.ParseInt() ?? 0;
         }
     }
 }

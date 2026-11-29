@@ -30,16 +30,16 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("enableElem")]
 		public bool[] EnableElem { get; set; }
 
-        public DprCameraLookAtPath(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public DprCameraLookAtPath(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Relative = bdspCommand.Macro.GetValue("relative")?.ParseBool() ?? false;
-            PathType = (SEQ_DEF_PATHTYPE?)bdspCommand.Macro.GetValue("pathType")?.ParseInt() ?? (SEQ_DEF_PATHTYPE)(-1);
-            P0 = bdspCommand.Macro.GetValue("p0")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            P1 = bdspCommand.Macro.GetValue("p1")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            P2 = bdspCommand.Macro.GetValue("p2")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            P3 = bdspCommand.Macro.GetValue("p3")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            EnableElem = bdspCommand.Macro.GetValue("enableElem")?.ParseBoolArray() ?? [true, true, true];
+            Relative = values.GetValueOrDefault("relative")?.ParseBool() ?? false;
+            PathType = (SEQ_DEF_PATHTYPE?)values.GetValueOrDefault("pathType")?.ParseInt() ?? (SEQ_DEF_PATHTYPE)(-1);
+            P0 = values.GetValueOrDefault("p0")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            P1 = values.GetValueOrDefault("p1")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            P2 = values.GetValueOrDefault("p2")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            P3 = values.GetValueOrDefault("p3")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            EnableElem = values.GetValueOrDefault("enableElem")?.ParseBoolArray() ?? [true, true, true];
         }
     }
 }

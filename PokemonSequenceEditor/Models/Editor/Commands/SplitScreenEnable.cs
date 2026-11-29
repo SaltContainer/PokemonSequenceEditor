@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("maskPatt")]
 		public SEQ_DEF_MASK_TEX_PATTERN MaskPatt { get; set; }
 
-        public SplitScreenEnable(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SplitScreenEnable(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            IsEnable = bdspCommand.Macro.GetValue("isEnable")?.ParseBool() ?? false;
-            MaskPatt = (SEQ_DEF_MASK_TEX_PATTERN?)bdspCommand.Macro.GetValue("maskPatt")?.ParseInt() ?? 0;
+            IsEnable = values.GetValueOrDefault("isEnable")?.ParseBool() ?? false;
+            MaskPatt = (SEQ_DEF_MASK_TEX_PATTERN?)values.GetValueOrDefault("maskPatt")?.ParseInt() ?? 0;
         }
     }
 }

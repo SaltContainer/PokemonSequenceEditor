@@ -27,15 +27,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("gType")]
 		public SEQ_DEF_POKE_G GType { get; set; }
 
-        public OtherModelCreate(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public OtherModelCreate(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Monsno = bdspCommand.Macro.GetValue("Monsno")?.ParseInt() ?? -1;
-            Form = bdspCommand.Macro.GetValue("Form")?.ParseInt() ?? -1;
-            Sex = (SEQ_DEF_MONS_SEX?)bdspCommand.Macro.GetValue("Sex")?.ParseInt() ?? 0;
-            IsRare = bdspCommand.Macro.GetValue("IsRare")?.ParseBool() ?? false;
-            IsEgg = bdspCommand.Macro.GetValue("IsEgg")?.ParseBool() ?? false;
-            GType = (SEQ_DEF_POKE_G?)bdspCommand.Macro.GetValue("gType")?.ParseInt() ?? 0;
+            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            Monsno = values.GetValueOrDefault("Monsno")?.ParseInt() ?? -1;
+            Form = values.GetValueOrDefault("Form")?.ParseInt() ?? -1;
+            Sex = (SEQ_DEF_MONS_SEX?)values.GetValueOrDefault("Sex")?.ParseInt() ?? 0;
+            IsRare = values.GetValueOrDefault("IsRare")?.ParseBool() ?? false;
+            IsEgg = values.GetValueOrDefault("IsEgg")?.ParseBool() ?? false;
+            GType = (SEQ_DEF_POKE_G?)values.GetValueOrDefault("gType")?.ParseInt() ?? 0;
         }
     }
 }

@@ -22,12 +22,12 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("enableElemRot")]
 		public bool[] EnableElemRot { get; set; }
 
-        public DprCameraRotate(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public DprCameraRotate(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Rot = bdspCommand.Macro.GetValue("rot")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            Relative = bdspCommand.Macro.GetValue("relative")?.ParseBool() ?? false;
-            EnableElemRot = bdspCommand.Macro.GetValue("enableElemRot")?.ParseBoolArray() ?? [true, true, true];
+            Rot = values.GetValueOrDefault("rot")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            Relative = values.GetValueOrDefault("relative")?.ParseBool() ?? false;
+            EnableElemRot = values.GetValueOrDefault("enableElemRot")?.ParseBoolArray() ?? [true, true, true];
         }
     }
 }

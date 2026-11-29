@@ -36,19 +36,19 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
-        public EffLightGhostSet(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffLightGhostSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            LumFactor = (SEQ_DEF_LG_LUM?)bdspCommand.Macro.GetValue("lumFactor")?.ParseInt() ?? 0;
-            LightGhostShape = (SEQ_DEF_LG_SHAPE?)bdspCommand.Macro.GetValue("lightGhostShape")?.ParseInt() ?? 0;
-            SrcPos = bdspCommand.Macro.GetValue("srcPos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            LgColor = bdspCommand.Macro.GetValue("lgColor")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            Intensity = bdspCommand.Macro.GetValue("intensity")?.ParseFloat() ?? 1.0f;
-            SizeScale = bdspCommand.Macro.GetValue("sizeScale")?.ParseFloat() ?? 1.0f;
-            DistScale = bdspCommand.Macro.GetValue("distScale")?.ParseFloat() ?? 1.0f;
-            Vignette = bdspCommand.Macro.GetValue("vignette")?.ParseFloat() ?? 1.0f;
-            Distortion = bdspCommand.Macro.GetValue("distortion")?.ParseFloat() ?? 0.0f;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
+            LumFactor = (SEQ_DEF_LG_LUM?)values.GetValueOrDefault("lumFactor")?.ParseInt() ?? 0;
+            LightGhostShape = (SEQ_DEF_LG_SHAPE?)values.GetValueOrDefault("lightGhostShape")?.ParseInt() ?? 0;
+            SrcPos = values.GetValueOrDefault("srcPos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            LgColor = values.GetValueOrDefault("lgColor")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            Intensity = values.GetValueOrDefault("intensity")?.ParseFloat() ?? 1.0f;
+            SizeScale = values.GetValueOrDefault("sizeScale")?.ParseFloat() ?? 1.0f;
+            DistScale = values.GetValueOrDefault("distScale")?.ParseFloat() ?? 1.0f;
+            Vignette = values.GetValueOrDefault("vignette")?.ParseFloat() ?? 1.0f;
+            Distortion = values.GetValueOrDefault("distortion")?.ParseFloat() ?? 0.0f;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
         }
     }
 }

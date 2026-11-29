@@ -23,13 +23,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
-        public EffGlareControl(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffGlareControl(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Reset = bdspCommand.Macro.GetValue("reset")?.ParseBool() ?? false;
-            Luminance = bdspCommand.Macro.GetValue("luminance")?.ParseFloat() ?? 0.0f;
-            Threshold = bdspCommand.Macro.GetValue("threshold")?.ParseFloat() ?? 0.0f;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
+            Reset = values.GetValueOrDefault("reset")?.ParseBool() ?? false;
+            Luminance = values.GetValueOrDefault("luminance")?.ParseFloat() ?? 0.0f;
+            Threshold = values.GetValueOrDefault("threshold")?.ParseFloat() ?? 0.0f;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
         }
     }
 }

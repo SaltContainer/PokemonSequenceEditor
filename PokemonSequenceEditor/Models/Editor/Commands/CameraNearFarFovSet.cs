@@ -23,13 +23,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("relative")]
 		public bool Relative { get; set; }
 
-        public CameraNearFarFovSet(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public CameraNearFarFovSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Near = bdspCommand.Macro.GetValue("near")?.ParseFloat() ?? 0.0f;
-            Far = bdspCommand.Macro.GetValue("far")?.ParseFloat() ?? 0.0f;
-            Fov = bdspCommand.Macro.GetValue("fov")?.ParseFloat() ?? 0.0f;
-            EnableElem = bdspCommand.Macro.GetValue("enableElem")?.ParseBoolArray() ?? [true, true, true];
-            Relative = bdspCommand.Macro.GetValue("relative")?.ParseBool() ?? false;
+            Near = values.GetValueOrDefault("near")?.ParseFloat() ?? 0.0f;
+            Far = values.GetValueOrDefault("far")?.ParseFloat() ?? 0.0f;
+            Fov = values.GetValueOrDefault("fov")?.ParseFloat() ?? 0.0f;
+            EnableElem = values.GetValueOrDefault("enableElem")?.ParseBoolArray() ?? [true, true, true];
+            Relative = values.GetValueOrDefault("relative")?.ParseBool() ?? false;
         }
     }
 }

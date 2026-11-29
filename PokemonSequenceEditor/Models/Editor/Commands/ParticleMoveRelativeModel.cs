@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
-        public ParticleMoveRelativeModel(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ParticleMoveRelativeModel(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            GrpNo = bdspCommand.Macro.GetValue("grpNo")?.ParseInt() ?? -1;
-            Node = bdspCommand.Macro.GetValue("node")?.ParseString() ?? string.Empty;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
+            GrpNo = values.GetValueOrDefault("grpNo")?.ParseInt() ?? -1;
+            Node = values.GetValueOrDefault("node")?.ParseString() ?? string.Empty;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
         }
     }
 }

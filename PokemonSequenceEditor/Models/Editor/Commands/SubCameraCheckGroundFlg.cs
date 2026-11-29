@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("flg")]
 		public bool Flg { get; set; }
 
-        public SubCameraCheckGroundFlg(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SubCameraCheckGroundFlg(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Flg = bdspCommand.Macro.GetValue("flg")?.ParseBool() ?? true;
+            Flg = values.GetValueOrDefault("flg")?.ParseBool() ?? true;
         }
     }
 }

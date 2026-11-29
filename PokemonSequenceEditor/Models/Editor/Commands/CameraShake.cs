@@ -25,14 +25,14 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("trg")]
 		public bool Trg { get; set; }
 
-        public CameraShake(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public CameraShake(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Srate = bdspCommand.Macro.GetValue("srate")?.ParseFloat() ?? 0.0f;
-            Erate = bdspCommand.Macro.GetValue("erate")?.ParseFloat() ?? 0.0f;
-            Dec = bdspCommand.Macro.GetValue("dec")?.ParseFloat() ?? 0.0f;
-            Axis = (SEQ_DEF_AXIS?)bdspCommand.Macro.GetValue("axis")?.ParseInt() ?? 0;
-            Pos = bdspCommand.Macro.GetValue("pos")?.ParseBool() ?? true;
-            Trg = bdspCommand.Macro.GetValue("trg")?.ParseBool() ?? true;
+            Srate = values.GetValueOrDefault("srate")?.ParseFloat() ?? 0.0f;
+            Erate = values.GetValueOrDefault("erate")?.ParseFloat() ?? 0.0f;
+            Dec = values.GetValueOrDefault("dec")?.ParseFloat() ?? 0.0f;
+            Axis = (SEQ_DEF_AXIS?)values.GetValueOrDefault("axis")?.ParseInt() ?? 0;
+            Pos = values.GetValueOrDefault("pos")?.ParseBool() ?? true;
+            Trg = values.GetValueOrDefault("trg")?.ParseBool() ?? true;
         }
     }
 }

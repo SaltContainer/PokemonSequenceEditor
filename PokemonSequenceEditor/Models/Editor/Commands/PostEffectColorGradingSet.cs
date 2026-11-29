@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("move")]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
-        public PostEffectColorGradingSet(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public PostEffectColorGradingSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Texture = bdspCommand.Macro.GetValue("texture")?.ParseString() ?? string.Empty;
-            Influence = bdspCommand.Macro.GetValue("influence")?.ParseFloat() ?? 1.0f;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
+            Texture = values.GetValueOrDefault("texture")?.ParseString() ?? string.Empty;
+            Influence = values.GetValueOrDefault("influence")?.ParseFloat() ?? 1.0f;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
         }
     }
 }

@@ -26,14 +26,14 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isScl")]
 		public bool IsScl { get; set; }
 
-        public Old3DSoundFollowPoke(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public Old3DSoundFollowPoke(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            IsEnable = bdspCommand.Macro.GetValue("isEnable")?.ParseBool() ?? true;
-            Pos = (SEQ_DEF_POS?)bdspCommand.Macro.GetValue("pos")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Node = (SEQ_DEF_NODE?)bdspCommand.Macro.GetValue("node")?.ParseInt() ?? 0;
-            PosOfs = bdspCommand.Macro.GetValue("posOfs")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            IsRot = bdspCommand.Macro.GetValue("isRot")?.ParseBool() ?? false;
-            IsScl = bdspCommand.Macro.GetValue("isScl")?.ParseBool() ?? false;
+            IsEnable = values.GetValueOrDefault("isEnable")?.ParseBool() ?? true;
+            Pos = (SEQ_DEF_POS?)values.GetValueOrDefault("pos")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
+            Node = (SEQ_DEF_NODE?)values.GetValueOrDefault("node")?.ParseInt() ?? 0;
+            PosOfs = values.GetValueOrDefault("posOfs")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            IsRot = values.GetValueOrDefault("isRot")?.ParseBool() ?? false;
+            IsScl = values.GetValueOrDefault("isScl")?.ParseBool() ?? false;
         }
     }
 }

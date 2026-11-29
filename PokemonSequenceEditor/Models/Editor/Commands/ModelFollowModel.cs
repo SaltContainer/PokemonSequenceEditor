@@ -28,15 +28,15 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("rot")]
 		public Vector3 Rot { get; set; }
 
-        public ModelFollowModel(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ModelFollowModel(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            GrpNo = bdspCommand.Macro.GetValue("grpNo")?.ParseInt() ?? -1;
-            Node = bdspCommand.Macro.GetValue("node")?.ParseString() ?? string.Empty;
-            IsPos = bdspCommand.Macro.GetValue("isPos")?.ParseBool() ?? true;
-            IsRot = bdspCommand.Macro.GetValue("isRot")?.ParseBool() ?? true;
-            IsScl = bdspCommand.Macro.GetValue("isScl")?.ParseBool() ?? true;
-            Pos = bdspCommand.Macro.GetValue("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Rot = bdspCommand.Macro.GetValue("rot")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            GrpNo = values.GetValueOrDefault("grpNo")?.ParseInt() ?? -1;
+            Node = values.GetValueOrDefault("node")?.ParseString() ?? string.Empty;
+            IsPos = values.GetValueOrDefault("isPos")?.ParseBool() ?? true;
+            IsRot = values.GetValueOrDefault("isRot")?.ParseBool() ?? true;
+            IsScl = values.GetValueOrDefault("isScl")?.ParseBool() ?? true;
+            Pos = values.GetValueOrDefault("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Rot = values.GetValueOrDefault("rot")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
         }
     }
 }

@@ -23,13 +23,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isLoop")]
 		public bool IsLoop { get; set; }
 
-        public DprTrainerChangeMotionIndex(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public DprTrainerChangeMotionIndex(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Trg = (SEQ_DEF_TRAINER_ADD?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? 0;
-            Index = (SEQ_DEF_TRAINER_MOTION?)bdspCommand.Macro.GetValue("index")?.ParseInt() ?? (SEQ_DEF_TRAINER_MOTION)(-1);
-            Duration = bdspCommand.Macro.GetValue("duration")?.ParseFloat() ?? 0.0f;
-            StartTime = bdspCommand.Macro.GetValue("startTime")?.ParseFloat() ?? 0.0f;
-            IsLoop = bdspCommand.Macro.GetValue("isLoop")?.ParseBool() ?? false;
+            Trg = (SEQ_DEF_TRAINER_ADD?)values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
+            Index = (SEQ_DEF_TRAINER_MOTION?)values.GetValueOrDefault("index")?.ParseInt() ?? (SEQ_DEF_TRAINER_MOTION)(-1);
+            Duration = values.GetValueOrDefault("duration")?.ParseFloat() ?? 0.0f;
+            StartTime = values.GetValueOrDefault("startTime")?.ParseFloat() ?? 0.0f;
+            IsLoop = values.GetValueOrDefault("isLoop")?.ParseBool() ?? false;
         }
     }
 }

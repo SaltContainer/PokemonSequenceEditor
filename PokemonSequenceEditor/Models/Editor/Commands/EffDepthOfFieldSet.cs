@@ -23,13 +23,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
-        public EffDepthOfFieldSet(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffDepthOfFieldSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            AutoFocus = bdspCommand.Macro.GetValue("autoFocus")?.ParseBool() ?? false;
-            FNum = bdspCommand.Macro.GetValue("fNum")?.ParseFloat() ?? 2.0f;
-            FocusDistance = bdspCommand.Macro.GetValue("focusDistance")?.ParseFloat() ?? 100.0f;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
+            AutoFocus = values.GetValueOrDefault("autoFocus")?.ParseBool() ?? false;
+            FNum = values.GetValueOrDefault("fNum")?.ParseFloat() ?? 2.0f;
+            FocusDistance = values.GetValueOrDefault("focusDistance")?.ParseFloat() ?? 100.0f;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
         }
     }
 }

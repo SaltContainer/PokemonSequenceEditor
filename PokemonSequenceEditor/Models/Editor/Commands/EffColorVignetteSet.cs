@@ -36,19 +36,19 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("subCamera")]
 		public bool SubCamera { get; set; }
 
-        public EffColorVignetteSet(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffColorVignetteSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            ViType = (SEQ_DEF_VIGNETTE_TYPE?)bdspCommand.Macro.GetValue("viType")?.ParseInt() ?? 0;
-            ViOffset = bdspCommand.Macro.GetValue("viOffset")?.ParseFloat() ?? 0.0f;
-            ViFovDepe = bdspCommand.Macro.GetValue("viFovDepe")?.ParseFloat() ?? 0.05f;
-            ViScale = bdspCommand.Macro.GetValue("viScale")?.ParseFloat() ?? 1.0f;
-            ViColor = bdspCommand.Macro.GetValue("viColor")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            ImageCircle = bdspCommand.Macro.GetValue("imageCircle")?.ParseFloat() ?? 0.0f;
-            ImageCircleFov = bdspCommand.Macro.GetValue("imageCircleFov")?.ParseFloat() ?? 0.05f;
-            WidthScale = bdspCommand.Macro.GetValue("widthScale")?.ParseFloat() ?? 1.0f;
-            PenumbraFov = bdspCommand.Macro.GetValue("penumbraFov")?.ParseFloat() ?? 0.05f;
-            Move = (SEQ_DEF_MOVETYPE?)bdspCommand.Macro.GetValue("move")?.ParseInt() ?? 0;
-            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
+            ViType = (SEQ_DEF_VIGNETTE_TYPE?)values.GetValueOrDefault("viType")?.ParseInt() ?? 0;
+            ViOffset = values.GetValueOrDefault("viOffset")?.ParseFloat() ?? 0.0f;
+            ViFovDepe = values.GetValueOrDefault("viFovDepe")?.ParseFloat() ?? 0.05f;
+            ViScale = values.GetValueOrDefault("viScale")?.ParseFloat() ?? 1.0f;
+            ViColor = values.GetValueOrDefault("viColor")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
+            ImageCircle = values.GetValueOrDefault("imageCircle")?.ParseFloat() ?? 0.0f;
+            ImageCircleFov = values.GetValueOrDefault("imageCircleFov")?.ParseFloat() ?? 0.05f;
+            WidthScale = values.GetValueOrDefault("widthScale")?.ParseFloat() ?? 1.0f;
+            PenumbraFov = values.GetValueOrDefault("penumbraFov")?.ParseFloat() ?? 0.05f;
+            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
+            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
         }
     }
 }

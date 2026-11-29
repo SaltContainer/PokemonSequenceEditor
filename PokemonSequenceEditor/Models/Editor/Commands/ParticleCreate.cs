@@ -37,20 +37,20 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("deleteType")]
 		public SEQ_DEF_PARTICLE_DELETE DeleteType { get; set; }
 
-        public ParticleCreate(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ParticleCreate(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            File = bdspCommand.Macro.GetValue("file")?.ParseString() ?? string.Empty;
-            IsBallEffect = bdspCommand.Macro.GetValue("isBallEffect")?.ParseBool() ?? false;
-            IsCapture = bdspCommand.Macro.GetValue("isCapture")?.ParseBool() ?? false;
-            IsStreamLineEffect = bdspCommand.Macro.GetValue("isStreamLineEffect")?.ParseBool() ?? false;
-            IsAttrEffect = bdspCommand.Macro.GetValue("isAttrEffect")?.ParseBool() ?? false;
-            Index = bdspCommand.Macro.GetValue("index")?.ParseInt() ?? -1;
-            IsMulti = bdspCommand.Macro.GetValue("isMulti")?.ParseBool() ?? false;
-            DrawType = (SEQ_DEF_EFF_DRAWTYPE?)bdspCommand.Macro.GetValue("drawType")?.ParseInt() ?? 0;
-            RotOrder = (SEQ_DEF_ROTATE_ORDER?)bdspCommand.Macro.GetValue("rotOrder")?.ParseInt() ?? 0;
-            ForceCalc = bdspCommand.Macro.GetValue("forceCalc")?.ParseInt() ?? -1;
-            SubCamera = bdspCommand.Macro.GetValue("subCamera")?.ParseBool() ?? false;
-            DeleteType = (SEQ_DEF_PARTICLE_DELETE?)bdspCommand.Macro.GetValue("deleteType")?.ParseInt() ?? 0;
+            File = values.GetValueOrDefault("file")?.ParseString() ?? string.Empty;
+            IsBallEffect = values.GetValueOrDefault("isBallEffect")?.ParseBool() ?? false;
+            IsCapture = values.GetValueOrDefault("isCapture")?.ParseBool() ?? false;
+            IsStreamLineEffect = values.GetValueOrDefault("isStreamLineEffect")?.ParseBool() ?? false;
+            IsAttrEffect = values.GetValueOrDefault("isAttrEffect")?.ParseBool() ?? false;
+            Index = values.GetValueOrDefault("index")?.ParseInt() ?? -1;
+            IsMulti = values.GetValueOrDefault("isMulti")?.ParseBool() ?? false;
+            DrawType = (SEQ_DEF_EFF_DRAWTYPE?)values.GetValueOrDefault("drawType")?.ParseInt() ?? 0;
+            RotOrder = (SEQ_DEF_ROTATE_ORDER?)values.GetValueOrDefault("rotOrder")?.ParseInt() ?? 0;
+            ForceCalc = values.GetValueOrDefault("forceCalc")?.ParseInt() ?? -1;
+            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
+            DeleteType = (SEQ_DEF_PARTICLE_DELETE?)values.GetValueOrDefault("deleteType")?.ParseInt() ?? 0;
         }
     }
 }

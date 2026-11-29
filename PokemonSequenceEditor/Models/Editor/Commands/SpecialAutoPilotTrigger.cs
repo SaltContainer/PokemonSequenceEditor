@@ -15,9 +15,9 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("button")]
 		public SEQ_DEF_INPUT Button { get; set; }
 
-        public SpecialAutoPilotTrigger(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SpecialAutoPilotTrigger(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Button = (SEQ_DEF_INPUT?)bdspCommand.Macro.GetValue("button")?.ParseInt() ?? 0;
+            Button = (SEQ_DEF_INPUT?)values.GetValueOrDefault("button")?.ParseInt() ?? 0;
         }
     }
 }

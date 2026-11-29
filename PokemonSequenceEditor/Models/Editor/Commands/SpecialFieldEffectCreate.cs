@@ -18,10 +18,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("ofs")]
 		public Vector3 Ofs { get; set; }
 
-        public SpecialFieldEffectCreate(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SpecialFieldEffectCreate(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            WazaType = (SEQ_DEF_FWAZA_TYPE?)bdspCommand.Macro.GetValue("type")?.ParseInt() ?? 0;
-            Ofs = bdspCommand.Macro.GetValue("ofs")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            WazaType = (SEQ_DEF_FWAZA_TYPE?)values.GetValueOrDefault("type")?.ParseInt() ?? 0;
+            Ofs = values.GetValueOrDefault("ofs")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
         }
     }
 }

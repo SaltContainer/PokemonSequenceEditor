@@ -21,12 +21,12 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isLoop")]
 		public bool IsLoop { get; set; }
 
-        public ContestDprModelAnimationPlayIndex(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public ContestDprModelAnimationPlayIndex(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Index = bdspCommand.Macro.GetValue("index")?.ParseInt() ?? 0;
-            Duration = bdspCommand.Macro.GetValue("duration")?.ParseFloat() ?? 0.0f;
-            StartTime = bdspCommand.Macro.GetValue("startTime")?.ParseFloat() ?? 0.0f;
-            IsLoop = bdspCommand.Macro.GetValue("isLoop")?.ParseBool() ?? false;
+            Index = values.GetValueOrDefault("index")?.ParseInt() ?? 0;
+            Duration = values.GetValueOrDefault("duration")?.ParseFloat() ?? 0.0f;
+            StartTime = values.GetValueOrDefault("startTime")?.ParseFloat() ?? 0.0f;
+            IsLoop = values.GetValueOrDefault("isLoop")?.ParseBool() ?? false;
         }
     }
 }

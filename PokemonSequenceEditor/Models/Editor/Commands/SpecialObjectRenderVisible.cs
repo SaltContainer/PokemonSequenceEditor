@@ -21,12 +21,12 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("groundEff")]
 		public bool GroundEff { get; set; }
 
-        public SpecialObjectRenderVisible(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SpecialObjectRenderVisible(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            TrgRender = (SEQ_DEF_RENDERER_TYPE?)bdspCommand.Macro.GetValue("trgRender")?.ParseInt() ?? 0;
-            Background = bdspCommand.Macro.GetValue("background")?.ParseBool() ?? false;
-            FieldEff = bdspCommand.Macro.GetValue("fieldEff")?.ParseBool() ?? false;
-            GroundEff = bdspCommand.Macro.GetValue("groundEff")?.ParseBool() ?? false;
+            TrgRender = (SEQ_DEF_RENDERER_TYPE?)values.GetValueOrDefault("trgRender")?.ParseInt() ?? 0;
+            Background = values.GetValueOrDefault("background")?.ParseBool() ?? false;
+            FieldEff = values.GetValueOrDefault("fieldEff")?.ParseBool() ?? false;
+            GroundEff = values.GetValueOrDefault("groundEff")?.ParseBool() ?? false;
         }
     }
 }

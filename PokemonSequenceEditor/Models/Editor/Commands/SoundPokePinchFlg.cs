@@ -17,10 +17,10 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isPlay")]
 		public bool IsPlay { get; set; }
 
-        public SoundPokePinchFlg(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SoundPokePinchFlg(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            IsRTPC = bdspCommand.Macro.GetValue("isRTPC")?.ParseBool() ?? true;
-            IsPlay = bdspCommand.Macro.GetValue("isPlay")?.ParseBool() ?? true;
+            IsRTPC = values.GetValueOrDefault("isRTPC")?.ParseBool() ?? true;
+            IsPlay = values.GetValueOrDefault("isPlay")?.ParseBool() ?? true;
         }
     }
 }

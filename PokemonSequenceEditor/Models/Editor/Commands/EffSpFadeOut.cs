@@ -24,13 +24,13 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("isCpuBoost")]
 		public bool IsCpuBoost { get; set; }
 
-        public EffSpFadeOut(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public EffSpFadeOut(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Col = bdspCommand.Macro.GetValue("col")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Alpha = bdspCommand.Macro.GetValue("alpha")?.ParseFloat() ?? 255.0f;
-            IsCapthre = bdspCommand.Macro.GetValue("isCapthre")?.ParseBool() ?? false;
-            FadeType = (FADE_TYPE?)bdspCommand.Macro.GetValue("type")?.ParseInt() ?? 0;
-            IsCpuBoost = bdspCommand.Macro.GetValue("isCpuBoost")?.ParseBool() ?? false;
+            Col = values.GetValueOrDefault("col")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
+            Alpha = values.GetValueOrDefault("alpha")?.ParseFloat() ?? 255.0f;
+            IsCapthre = values.GetValueOrDefault("isCapthre")?.ParseBool() ?? false;
+            FadeType = (FADE_TYPE?)values.GetValueOrDefault("type")?.ParseInt() ?? 0;
+            IsCpuBoost = values.GetValueOrDefault("isCpuBoost")?.ParseBool() ?? false;
         }
     }
 }

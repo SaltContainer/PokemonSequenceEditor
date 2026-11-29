@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("index")]
 		public int Index { get; set; }
 
-        public DispEffectDispBackGroundTrg(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public DispEffectDispBackGroundTrg(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            IsDisp = bdspCommand.Macro.GetValue("isDisp")?.ParseBool() ?? false;
-            Trg = (SEQ_DEF_BACKGROUND_TRG?)bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? (SEQ_DEF_BACKGROUND_TRG)(-1);
-            Index = bdspCommand.Macro.GetValue("trg")?.ParseInt() ?? 0;
+            IsDisp = values.GetValueOrDefault("isDisp")?.ParseBool() ?? false;
+            Trg = (SEQ_DEF_BACKGROUND_TRG?)values.GetValueOrDefault("trg")?.ParseInt() ?? (SEQ_DEF_BACKGROUND_TRG)(-1);
+            Index = values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
         }
     }
 }

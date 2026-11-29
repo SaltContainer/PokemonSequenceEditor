@@ -19,11 +19,11 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
 		[CommandValueName("intr")]
 		public int Intr { get; set; }
 
-        public SoundSetRTPC(SequenceFileCommand bdspCommand) : base(bdspCommand)
+        public SoundSetRTPC(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
         {
-            Rtpc = bdspCommand.Macro.GetValue("rtpc")?.ParseString() ?? string.Empty;
-            Value = bdspCommand.Macro.GetValue("value")?.ParseFloat() ?? 0.0f;
-            Intr = bdspCommand.Macro.GetValue("intr")?.ParseInt() ?? 0;
+            Rtpc = values.GetValueOrDefault("rtpc")?.ParseString() ?? string.Empty;
+            Value = values.GetValueOrDefault("value")?.ParseFloat() ?? 0.0f;
+            Intr = values.GetValueOrDefault("intr")?.ParseInt() ?? 0;
         }
     }
 }

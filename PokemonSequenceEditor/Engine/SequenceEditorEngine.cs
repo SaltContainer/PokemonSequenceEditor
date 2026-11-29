@@ -85,6 +85,71 @@ namespace PokemonSequenceEditor.Engine
             return editorFile;
         }
 
+        public EditorSequenceFile ReadBDSPArraySequenceFileFromJSON(string path)
+        {
+            var text = File.ReadAllText(path);
+            var bdspFile = JsonSerializer.Deserialize<ArraySequenceFile>(text, SerializerOptions);
+            return ConvertBDSPArrayFileToEditorFile(bdspFile);
+        }
+
+        private EditorSequenceFile ConvertBDSPArrayFileToEditorFile(ArraySequenceFile bdspFile)
+        {
+            var editorFile = new EditorSequenceFile();
+
+            editorFile.BDSPHeader = new EditorBDSPHeader()
+            {
+                GameObject = new UnityFileReference()
+                {
+                    FileID = bdspFile.GameObject.FileID,
+                    PathID = bdspFile.GameObject.PathID,
+                },
+                Enabled = bdspFile.Enabled,
+                Script = new UnityFileReference()
+                {
+                    FileID = bdspFile.Script.FileID,
+                    PathID = bdspFile.Script.PathID,
+                },
+                Name = bdspFile.Name,
+            };
+
+            foreach (var bdspGroup in bdspFile.Groups.Array)
+            {
+                var editorGroup = new EditorSequenceFileGroup()
+                {
+                    Name = bdspGroup.Name,
+                    GrpNo = bdspGroup.GrpNo,
+                    IsOpen = bdspGroup.IsOpen,
+                    GrpDebug = bdspGroup.GrpDebug,
+                    BgColR = bdspGroup.BgColR,
+                    BgColG = bdspGroup.BgColG,
+                    BgColB = bdspGroup.BgColB,
+                    ColR = bdspGroup.ColR,
+                    ColG = bdspGroup.ColG,
+                    ColB = bdspGroup.ColB,
+                    GrpOption = bdspGroup.GrpOption,
+                    GroupOption = [.. bdspGroup.GroupOption.Array.Select(o =>
+                        new EditorSequenceFileGroupOption()
+                        {
+                            Option = o.Option,
+                            Value = o.Value,
+                        }
+                    )],
+                };
+                editorFile.Groups.Add(editorGroup);
+
+                editorGroup.Commands = [.. bdspGroup.Commands.Array.Select(c =>
+                {
+                    var editorCommand = EditorSequenceFileCommand.ConvertFromBDSPArrayCommand(c);
+                    editorCommand.Group = editorGroup;
+                    return editorCommand;
+                })];
+
+                editorFile.Commands.AddRange(editorGroup.Commands);
+            }
+
+            return editorFile;
+        }
+
         public void SaveToBDSPSequenceFile(EditorSequenceFile editorFile, string path)
         {
             using FileStream fs = File.OpenWrite(path);
@@ -153,6 +218,87 @@ namespace PokemonSequenceEditor.Engine
                 bdspFile.Groups.Add(bdspGroup);
 
                 bdspGroup.Commands = [.. editorGroup.Commands.Select(c => new SequenceFileCommand(c))];
+            }
+
+            return bdspFile;
+        }
+
+        public void SaveToBDSPArraySequenceFile(EditorSequenceFile editorFile, string path)
+        {
+            using FileStream fs = File.OpenWrite(path);
+            var bdspFile = ConvertEditorFileToBDSPArrayFile(editorFile);
+            JsonSerializer.Serialize(fs, bdspFile, SerializerOptions);
+        }
+
+        private ArraySequenceFile ConvertEditorFileToBDSPArrayFile(EditorSequenceFile editorFile)
+        {
+            var bdspFile = new ArraySequenceFile();
+
+            if (editorFile.BDSPHeader != null)
+            {
+                bdspFile.GameObject = new UnityFileReference()
+                {
+                    FileID = editorFile.BDSPHeader.GameObject.FileID,
+                    PathID = editorFile.BDSPHeader.GameObject.PathID,
+                };
+                bdspFile.Enabled = editorFile.BDSPHeader.Enabled;
+                bdspFile.Script = new UnityFileReference()
+                {
+                    FileID = editorFile.BDSPHeader.Script.FileID,
+                    PathID = editorFile.BDSPHeader.Script.PathID,
+                };
+                bdspFile.Name = editorFile.BDSPHeader.Name;
+            }
+            else
+            {
+                bdspFile.GameObject = new UnityFileReference()
+                {
+                    FileID = 0,
+                    PathID = 0,
+                };
+                bdspFile.Enabled = 1;
+                bdspFile.Script = new UnityFileReference()
+                {
+                    FileID = 0,
+                    PathID = 0,
+                };
+                bdspFile.Name = string.Empty;
+            }
+
+            bdspFile.Groups = new ArrayContainer<ArraySequenceFileGroup>() { Array = [] };
+            foreach (var editorGroup in editorFile.Groups)
+            {
+                var bdspGroup = new ArraySequenceFileGroup()
+                {
+                    Name = editorGroup.Name,
+                    GrpNo = editorGroup.GrpNo,
+                    IsOpen = editorGroup.IsOpen,
+                    GrpDebug = editorGroup.GrpDebug,
+                    BgColR = editorGroup.BgColR,
+                    BgColG = editorGroup.BgColG,
+                    BgColB = editorGroup.BgColB,
+                    ColR = editorGroup.ColR,
+                    ColG = editorGroup.ColG,
+                    ColB = editorGroup.ColB,
+                    GrpOption = editorGroup.GrpOption,
+                    GroupOption = new ArrayContainer<SequenceFileGroupOption>()
+                    {
+                        Array = [.. editorGroup.GroupOption.Select(o =>
+                            new SequenceFileGroupOption()
+                            {
+                                Option = o.Option,
+                                Value = o.Value,
+                            }
+                        )],
+                    },
+                };
+                
+                bdspFile.Groups.Array.Add(bdspGroup);
+
+                bdspGroup.Commands = new ArrayContainer<ArraySequenceFileCommand>()
+                {
+                    Array = [.. editorGroup.Commands.Select(c => new ArraySequenceFileCommand(c))],
+                };
             }
 
             return bdspFile;
