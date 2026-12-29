@@ -43,6 +43,7 @@
             lbColor = new Label();
             lbIsOpen = new Label();
             btnSave = new Button();
+            panelGroupOptions = new TableLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)numGroupDebug).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numGroupNo).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numIsOpen).BeginInit();
@@ -69,7 +70,7 @@
             // 
             txtGroupOption.Location = new Point(109, 198);
             txtGroupOption.Name = "txtGroupOption";
-            txtGroupOption.Size = new Size(263, 23);
+            txtGroupOption.Size = new Size(463, 23);
             txtGroupOption.TabIndex = 13;
             // 
             // lbGroupOption
@@ -138,7 +139,7 @@
             // 
             txtName.Location = new Point(109, 23);
             txtName.Name = "txtName";
-            txtName.Size = new Size(263, 23);
+            txtName.Size = new Size(463, 23);
             txtName.TabIndex = 1;
             // 
             // btnColor
@@ -173,18 +174,31 @@
             // 
             btnSave.Location = new Point(12, 404);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(360, 34);
+            btnSave.Size = new Size(560, 34);
             btnSave.TabIndex = 15;
             btnSave.Text = "Save";
             btnSave.UseVisualStyleBackColor = true;
             btnSave.Click += btnSave_Click;
+            // 
+            // panelGroupOptions
+            // 
+            panelGroupOptions.AutoScroll = true;
+            panelGroupOptions.ColumnCount = 1;
+            panelGroupOptions.ColumnStyles.Add(new ColumnStyle());
+            panelGroupOptions.Location = new Point(12, 227);
+            panelGroupOptions.Name = "panelGroupOptions";
+            panelGroupOptions.RowCount = 1;
+            panelGroupOptions.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            panelGroupOptions.Size = new Size(560, 171);
+            panelGroupOptions.TabIndex = 14;
             // 
             // FormGroupEditor
             // 
             AcceptButton = btnSave;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(384, 450);
+            ClientSize = new Size(584, 450);
+            Controls.Add(panelGroupOptions);
             Controls.Add(btnSave);
             Controls.Add(txtGroupOption);
             Controls.Add(lbGroupOption);
@@ -202,8 +216,8 @@
             Controls.Add(lbName);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
-            MaximumSize = new Size(400, 489);
-            MinimumSize = new Size(400, 489);
+            MaximumSize = new Size(600, 489);
+            MinimumSize = new Size(600, 489);
             Name = "FormGroupEditor";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Group Editor";
@@ -230,5 +244,6 @@
         private Label lbColor;
         private Label lbIsOpen;
         private Button btnSave;
+        private TableLayoutPanel panelGroupOptions;
     }
 }

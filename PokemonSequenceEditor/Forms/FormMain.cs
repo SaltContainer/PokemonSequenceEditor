@@ -1,6 +1,8 @@
 using PokemonSequenceEditor.Controls;
 using PokemonSequenceEditor.Engine;
 using PokemonSequenceEditor.Models.Editor;
+using PokemonSequenceEditor.Models.Enums;
+using PokemonSequenceEditor.Utils;
 
 namespace PokemonSequenceEditor.Forms
 {
@@ -12,11 +14,17 @@ namespace PokemonSequenceEditor.Forms
 
         private TimelineControl timelineControl;
 
+        private SequenceFileType[] fileTypes = (SequenceFileType[])Enum.GetValues(typeof(SequenceFileType));
+
+        private SequenceFileType FileType => fileTypes[comboFileType.SelectedIndex];
+
         public FormMain()
         {
             InitializeComponent();
 
             engine = new SequenceEditorEngine();
+
+            comboFileType.DataSource = fileTypes.Select(x => x.GetDescription()).ToList();
 
             CreateTimeline();
         }
@@ -36,18 +44,33 @@ namespace PokemonSequenceEditor.Forms
 
         private void ReadFile(string path)
         {
-            loadedFile = engine.ReadBDSPArraySequenceFileFromJSON(path);
-            timelineControl.SequenceFile = loadedFile;
-            label1.Text = $"{loadedFile.Commands.Count} commands total, in {loadedFile.Groups.Count} groups";
+            try
+            {
+                loadedFile = engine.ReadSequenceFileOfType(path, FileType);
+                timelineControl.SequenceFile = loadedFile;
+                lbTotal.Text = $"{loadedFile.Commands.Count} commands total, in {loadedFile.Groups.Count} groups";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"There was an error while reading the sequence file. Full Exception: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            UpdateEnabledButtons();
         }
 
-        private void button1_DragEnter(object sender, DragEventArgs e)
+        private void UpdateEnabledButtons()
+        {
+            btnLoad.Enabled = loadedFile == null;
+            btnSave.Enabled = loadedFile != null;
+        }
+
+        private void btnLoad_DragEnter(object sender, DragEventArgs e)
         {
             if (e.Data.GetDataPresent(DataFormats.FileDrop))
                 e.Effect = DragDropEffects.Copy;
         }
 
-        private void button1_DragDrop(object sender, DragEventArgs e)
+        private void btnLoad_DragDrop(object sender, DragEventArgs e)
         {
             var files = (string[])e.Data.GetData(DataFormats.FileDrop);
 
@@ -57,7 +80,15 @@ namespace PokemonSequenceEditor.Forms
                 ReadFile(files[0]);
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void btnLoad_Click(object sender, EventArgs e)
+        {
+            using OpenFileDialog openFileDialog = new OpenFileDialog();
+
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+                ReadFile(openFileDialog.FileName);
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
         {
             if (loadedFile == null)
                 return;
@@ -67,12 +98,12 @@ namespace PokemonSequenceEditor.Forms
             {
                 try
                 {
-                    engine.SaveToBDSPArraySequenceFile(loadedFile, saveFileDialog.FileName);
+                    engine.SaveToSequenceFileOfType(loadedFile, saveFileDialog.FileName, FileType);
                     MessageBox.Show("Successfully saved the sequence file!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("There was an error while saving the sequence file. Full exception: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show($"There was an error while saving the sequence file. Full exception: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

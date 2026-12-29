@@ -1,4 +1,6 @@
-﻿namespace PokemonSequenceEditor.Models.Editor
+﻿using PokemonSequenceEditor.Models.Enums;
+
+namespace PokemonSequenceEditor.Models.Editor
 {
     public class EditorSequenceFileGroup
     {
@@ -20,6 +22,11 @@
 
         public int MinimumStartFrame => Commands.Min(c => c.StartFrame);
         public int MaximumEndFrame => Commands.Max(c => c.EndFrame);
+
+        public int GetValueOfGroupOption(GRP_OPT opt)
+        {
+            return GroupOption.FirstOrDefault(o => o.Option == opt)?.Value ?? 0;
+        }
 
         public void AddCommand(EditorSequenceFileCommand command)
         {

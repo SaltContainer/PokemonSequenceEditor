@@ -28,51 +28,73 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button1 = new Button();
-            label1 = new Label();
-            button2 = new Button();
+            btnLoad = new Button();
+            lbTotal = new Label();
+            btnSave = new Button();
+            comboFileType = new ComboBox();
+            lbFileType = new Label();
             SuspendLayout();
             // 
-            // button1
+            // btnLoad
             // 
-            button1.AllowDrop = true;
-            button1.Location = new Point(12, 12);
-            button1.Name = "button1";
-            button1.Size = new Size(110, 55);
-            button1.TabIndex = 0;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
-            button1.DragDrop += button1_DragDrop;
-            button1.DragEnter += button1_DragEnter;
+            btnLoad.AllowDrop = true;
+            btnLoad.Location = new Point(12, 12);
+            btnLoad.Name = "btnLoad";
+            btnLoad.Size = new Size(110, 55);
+            btnLoad.TabIndex = 0;
+            btnLoad.Text = "Load Sequence";
+            btnLoad.UseVisualStyleBackColor = true;
+            btnLoad.Click += btnLoad_Click;
+            btnLoad.DragDrop += btnLoad_DragDrop;
+            btnLoad.DragEnter += btnLoad_DragEnter;
             // 
-            // label1
+            // lbTotal
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(244, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(168, 15);
-            label1.TabIndex = 1;
-            label1.Text = "0 commands total, in 0 groups";
+            lbTotal.AutoSize = true;
+            lbTotal.Location = new Point(244, 43);
+            lbTotal.Name = "lbTotal";
+            lbTotal.Size = new Size(168, 15);
+            lbTotal.TabIndex = 4;
+            lbTotal.Text = "0 commands total, in 0 groups";
             // 
-            // button2
+            // btnSave
             // 
-            button2.AllowDrop = true;
-            button2.Location = new Point(128, 12);
-            button2.Name = "button2";
-            button2.Size = new Size(110, 55);
-            button2.TabIndex = 2;
-            button2.Text = "button2";
-            button2.UseVisualStyleBackColor = true;
-            button2.Click += button2_Click;
+            btnSave.AllowDrop = true;
+            btnSave.Location = new Point(128, 12);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(110, 55);
+            btnSave.TabIndex = 1;
+            btnSave.Text = "Save Sequence";
+            btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
+            // 
+            // comboFileType
+            // 
+            comboFileType.FormattingEnabled = true;
+            comboFileType.Location = new Point(305, 12);
+            comboFileType.Name = "comboFileType";
+            comboFileType.Size = new Size(209, 23);
+            comboFileType.TabIndex = 3;
+            // 
+            // lbFileType
+            // 
+            lbFileType.AutoSize = true;
+            lbFileType.Location = new Point(244, 15);
+            lbFileType.Name = "lbFileType";
+            lbFileType.Size = new Size(55, 15);
+            lbFileType.TabIndex = 2;
+            lbFileType.Text = "File Type:";
             // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(button2);
-            Controls.Add(label1);
-            Controls.Add(button1);
+            Controls.Add(lbFileType);
+            Controls.Add(comboFileType);
+            Controls.Add(btnSave);
+            Controls.Add(lbTotal);
+            Controls.Add(btnLoad);
             MinimumSize = new Size(816, 489);
             Name = "FormMain";
             Text = "Pokémon Sequence Editor";
@@ -82,8 +104,10 @@
 
         #endregion
 
-        private Button button1;
-        private Label label1;
-        private Button button2;
+        private Button btnLoad;
+        private Label lbTotal;
+        private Button btnSave;
+        private ComboBox comboFileType;
+        private Label lbFileType;
     }
 }

@@ -30,6 +30,11 @@
             public static Size PropertiesEnumNumFieldSize => new Size(102, 23);
         }
 
+        public static class GroupEditor
+        {
+            public static Size OptionFullSize => new Size(530, 29);
+        }
+
         public static class Layout
         {
             public static Padding GroupPadding => new Padding(3, 3, 3, 3);

@@ -1,5 +1,6 @@
 ﻿using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Editor;
+using PokemonSequenceEditor.Models.Enums;
 using PokemonSequenceEditor.Models.Unity;
 using System.Text.Json;
 
@@ -17,6 +18,26 @@ namespace PokemonSequenceEditor.Engine
                     WriteIndented = true,
                 };
                 return serializerOptions;
+            }
+        }
+
+        public EditorSequenceFile ReadSequenceFileOfType(string path, SequenceFileType type)
+        {
+            return type switch
+            {
+                SequenceFileType.BDSP_WITH_ARRAY => ReadBDSPArraySequenceFileFromJSON(path),
+                SequenceFileType.BDSP_NO_ARRAY => ReadBDSPSequenceFileFromJSON(path),
+                _ => throw new NotImplementedException("This loading method is not implemented yet."),
+            };
+        }
+
+        public void SaveToSequenceFileOfType(EditorSequenceFile editorFile, string path, SequenceFileType type)
+        {
+            switch (type)
+            {
+                case SequenceFileType.BDSP_WITH_ARRAY: SaveToBDSPArraySequenceFile(editorFile, path); break;
+                case SequenceFileType.BDSP_NO_ARRAY: SaveToBDSPSequenceFile(editorFile, path); break;
+                default: throw new NotImplementedException("This saving method is not implemented yet.");
             }
         }
 

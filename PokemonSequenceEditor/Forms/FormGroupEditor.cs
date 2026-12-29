@@ -1,5 +1,6 @@
-﻿using PokemonSequenceEditor.Models.Editor;
-using System.Xml.Linq;
+﻿using PokemonSequenceEditor.Controls;
+using PokemonSequenceEditor.Models.Editor;
+using PokemonSequenceEditor.Models.Enums;
 
 namespace PokemonSequenceEditor.Forms
 {
@@ -9,14 +10,20 @@ namespace PokemonSequenceEditor.Forms
         private Color _bgcolor;
         private Color _color;
 
+        private List<GroupOptionControl> _optControls = [];
+
         public FormGroupEditor(EditorSequenceFileGroup group)
         {
             InitializeComponent();
 
             _group = group;
 
+            SetStyle(ControlStyles.ResizeRedraw, true);
+
             InitializeFormFields(group);
             InitializeGroupFields(group);
+
+            InitializeGroupOption(group);
         }
 
         private void InitializeFormFields(EditorSequenceFileGroup group)
@@ -34,6 +41,28 @@ namespace PokemonSequenceEditor.Forms
             _bgcolor = Color.FromArgb(group.BgColR, group.BgColG, group.BgColB);
             _color = Color.FromArgb(group.ColR, group.ColG, group.ColB);
             txtGroupOption.Text = group.GrpOption;
+        }
+
+        private void InitializeGroupOption(EditorSequenceFileGroup group)
+        {
+            SuspendLayout();
+            panelGroupOptions.RowCount = 0;
+            panelGroupOptions.ColumnCount = 1;
+            panelGroupOptions.GrowStyle = TableLayoutPanelGrowStyle.AddRows;
+            panelGroupOptions.AutoScroll = true;
+            panelGroupOptions.Padding = new Padding(Padding.Left, Padding.Top, 1, Padding.Bottom);
+            panelGroupOptions.RowStyles.Clear();
+            panelGroupOptions.ColumnStyles.Clear();
+
+            var opts = typeof(GRP_OPT).GetEnumValues().Cast<GRP_OPT>();
+            foreach (var opt in opts)
+            {
+                var control = new GroupOptionControl(opt, group.GetValueOfGroupOption(opt));
+                _optControls.Add(control);
+                panelGroupOptions.Controls.Add(control);
+            }
+
+            ResumeLayout(false);
         }
 
         private void btnBgColor_Click(object sender, EventArgs e)
@@ -67,6 +96,12 @@ namespace PokemonSequenceEditor.Forms
             _group.ColG = _color.G;
             _group.ColB = _color.B;
             _group.GrpOption = txtGroupOption.Text;
+
+            _group.GroupOption = _optControls.Select(o => new EditorSequenceFileGroupOption()
+            {
+                Option = o.Opt,
+                Value = o.GetEnumValue()
+            }).ToList();
 
             DialogResult = DialogResult.OK;
         }
