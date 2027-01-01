@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.UniQualitySettingsShadow)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.UniQualitySettingsShadow)]
     public class UniQualitySettingsShadow : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.UniQualitySettingsShadow;
@@ -12,18 +15,21 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[CommandValueName("isReset")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isReset")]
+        [DefaultValue(false)]
 		public bool IsReset { get; set; }
-		[CommandValueName("shadowDistance")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("shadowDistance")]
+        [DefaultValue(20.0f)]
 		public float ShadowDistance { get; set; }
-		[CommandValueName("shadowNearPlaneOffset")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("shadowNearPlaneOffset")]
+        [DefaultValue(3.0f)]
 		public float ShadowNearPlaneOffset { get; set; }
 
-        public UniQualitySettingsShadow(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            IsReset = values.GetValueOrDefault("isReset")?.ParseBool() ?? false;
-            ShadowDistance = values.GetValueOrDefault("shadowDistance")?.ParseFloat() ?? 20.0f;
-            ShadowNearPlaneOffset = values.GetValueOrDefault("shadowNearPlaneOffset")?.ParseFloat() ?? 3.0f;
-        }
+        public UniQualitySettingsShadow(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

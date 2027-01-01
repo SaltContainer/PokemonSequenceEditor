@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.DprTrainerChangeMotionThrowBall)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.DprTrainerChangeMotionThrowBall)]
     public class DprTrainerChangeMotionThrowBall : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.DprTrainerChangeMotionThrowBall;
@@ -12,18 +15,21 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[CommandValueName("trg")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trg")]
+        [DefaultValue(0)]
 		public SEQ_DEF_TRAINER_ADD Trg { get; set; }
-		[CommandValueName("duration")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("duration")]
+        [DefaultValue(0.0f)]
 		public float Duration { get; set; }
-		[CommandValueName("ballThrowType")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("ballThrowType")]
+        [DefaultValue((SEQ_DEF_TRAINER_MOTION_THROW_BALL)(-1))]
 		public SEQ_DEF_TRAINER_MOTION_THROW_BALL BallThrowType { get; set; }
 
-        public DprTrainerChangeMotionThrowBall(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Trg = (SEQ_DEF_TRAINER_ADD?)values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
-            Duration = values.GetValueOrDefault("duration")?.ParseFloat() ?? 0.0f;
-            BallThrowType = (SEQ_DEF_TRAINER_MOTION_THROW_BALL?)values.GetValueOrDefault("ballThrowType")?.ParseInt() ?? (SEQ_DEF_TRAINER_MOTION_THROW_BALL)(-1);
-        }
+        public DprTrainerChangeMotionThrowBall(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

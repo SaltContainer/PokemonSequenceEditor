@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.CameraRotatePosPoke)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.CameraRotatePosPoke)]
     public class CameraRotatePosPoke : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.CameraRotatePosPoke;
@@ -12,15 +15,16 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("posTrg")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("posTrg")]
+        [DefaultValue(SEQ_DEF_POS.SEQ_DEF_POS_DEF)]
 		public SEQ_DEF_POS PosTrg { get; set; }
-		[CommandValueName("move")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("move")]
+        [DefaultValue(0)]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
-        public CameraRotatePosPoke(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            PosTrg = (SEQ_DEF_POS?)values.GetValueOrDefault("posTrg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
-        }
+        public CameraRotatePosPoke(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

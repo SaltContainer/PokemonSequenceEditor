@@ -1,10 +1,13 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ModelSetVectorParam)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ModelSetVectorParam)]
     public class ModelSetVectorParam : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.ModelSetVectorParam;
@@ -13,18 +16,21 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("materialName")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("materialName")]
+        [DefaultValue("")]
 		public string MaterialName { get; set; }
-		[CommandValueName("paramName")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("paramName")]
+        [DefaultValue("")]
 		public string ParamName { get; set; }
-		[CommandValueName("value")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("value")]
+        [DefaultValue(new float[] {0.0f, 0.0f, 0.0f})]
 		public Vector3 Value { get; set; }
 
-        public ModelSetVectorParam(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            MaterialName = values.GetValueOrDefault("materialName")?.ParseString() ?? string.Empty;
-            ParamName = values.GetValueOrDefault("paramName")?.ParseString() ?? string.Empty;
-            Value = values.GetValueOrDefault("value")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-        }
+        public ModelSetVectorParam(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

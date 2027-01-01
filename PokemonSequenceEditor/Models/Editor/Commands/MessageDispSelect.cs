@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.MessageDispSelect)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.MessageDispSelect)]
     public class MessageDispSelect : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.MessageDispSelect;
@@ -12,18 +15,21 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[CommandValueName("msgId1")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("msgId1")]
+        [DefaultValue("")]
 		public string MsgId1 { get; set; }
-		[CommandValueName("msgId2")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("msgId2")]
+        [DefaultValue("")]
 		public string MsgId2 { get; set; }
-		[CommandValueName("msgId3")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("msgId3")]
+        [DefaultValue("")]
 		public string MsgId3 { get; set; }
 
-        public MessageDispSelect(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            MsgId1 = values.GetValueOrDefault("MsgId1")?.ParseString() ?? string.Empty;
-            MsgId2 = values.GetValueOrDefault("MsgId2")?.ParseString() ?? string.Empty;
-            MsgId3 = values.GetValueOrDefault("MsgId3")?.ParseString() ?? string.Empty;
-        }
+        public MessageDispSelect(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.EffRadialBlurSet)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.EffRadialBlurSet)]
     public class EffRadialBlurSet : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.EffRadialBlurSet;
@@ -12,30 +15,41 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("posx")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("posx")]
+        [DefaultValue(0.0f)]
 		public float Posx { get; set; }
-		[CommandValueName("posy")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("posy")]
+        [DefaultValue(0.0f)]
 		public float Posy { get; set; }
-		[CommandValueName("scale")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("Scale")]
+        [DefaultValue(0.0f)]
 		public float Scale { get; set; }
-		[CommandValueName("intensity")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("Intensity")]
+        [DefaultValue(0.0f)]
 		public float Intensity { get; set; }
-		[CommandValueName("numSamples")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("NumSamples")]
+        [DefaultValue(-1)]
 		public int NumSamples { get; set; }
-		[CommandValueName("move")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("move")]
+        [DefaultValue(0)]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
-		[CommandValueName("subCamera")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("subCamera")]
+        [DefaultValue(false)]
 		public bool SubCamera { get; set; }
 
-        public EffRadialBlurSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Posx = values.GetValueOrDefault("posx")?.ParseFloat() ?? 0.0f;
-            Posy = values.GetValueOrDefault("posy")?.ParseFloat() ?? 0.0f;
-            Scale = values.GetValueOrDefault("Scale")?.ParseFloat() ?? 0.0f;
-            Intensity = values.GetValueOrDefault("Intensity")?.ParseFloat() ?? 0.0f;
-            NumSamples = values.GetValueOrDefault("NumSamples")?.ParseInt() ?? -1;
-            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
-            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
-        }
+        public EffRadialBlurSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

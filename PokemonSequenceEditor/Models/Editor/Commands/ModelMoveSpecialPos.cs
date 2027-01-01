@@ -1,10 +1,13 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ModelMoveSpecialPos)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ModelMoveSpecialPos)]
     public class ModelMoveSpecialPos : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.ModelMoveSpecialPos;
@@ -13,24 +16,31 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("pos")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("pos")]
+        [DefaultValue(0)]
 		public SEQ_DEF_SPPOS Pos { get; set; }
-		[CommandValueName("ofs")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("ofs")]
+        [DefaultValue(new float[] {0.0f, 0.0f, 0.0f})]
 		public Vector3 Ofs { get; set; }
-		[CommandValueName("isFlip")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isFlip")]
+        [DefaultValue(true)]
 		public bool IsFlip { get; set; }
-		[CommandValueName("isRot")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isRot")]
+        [DefaultValue(true)]
 		public bool IsRot { get; set; }
-		[CommandValueName("move")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("move")]
+        [DefaultValue(0)]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
-        public ModelMoveSpecialPos(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Pos = (SEQ_DEF_SPPOS?)values.GetValueOrDefault("pos")?.ParseInt() ?? 0;
-            Ofs = values.GetValueOrDefault("ofs")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            IsFlip = values.GetValueOrDefault("isFlip")?.ParseBool() ?? true;
-            IsRot = values.GetValueOrDefault("isRot")?.ParseBool() ?? true;
-            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
-        }
+        public ModelMoveSpecialPos(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

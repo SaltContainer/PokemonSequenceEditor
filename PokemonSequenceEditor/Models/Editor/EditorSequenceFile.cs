@@ -6,5 +6,6 @@
         public List<EditorSequenceFileCommand> Commands { get; set; } = [];
 
         public EditorBDSPHeader BDSPHeader { get; set; }
+        public EditorSESDHeader SESDHeader { get; set; }
     }
 }

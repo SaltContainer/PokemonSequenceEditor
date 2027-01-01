@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.PostEffectDepthOfFieldSet)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.PostEffectDepthOfFieldSet)]
     public class PostEffectDepthOfFieldSet : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.PostEffectDepthOfFieldSet;
@@ -12,27 +15,36 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("farDepth")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("farDepth")]
+        [DefaultValue(30.0f)]
 		public float FarDepth { get; set; }
-		[CommandValueName("focalLength")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("focalLength")]
+        [DefaultValue(5.0f)]
 		public float FocalLength { get; set; }
-		[CommandValueName("distance")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("distance")]
+        [DefaultValue(0.0f)]
 		public float Distance { get; set; }
-		[CommandValueName("blurry")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("blurry")]
+        [DefaultValue(0.0f)]
 		public float Blurry { get; set; }
-		[CommandValueName("move")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("move")]
+        [DefaultValue(0)]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
-		[CommandValueName("isReset")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isReset")]
+        [DefaultValue(false)]
 		public bool IsReset { get; set; }
 
-        public PostEffectDepthOfFieldSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            FarDepth = values.GetValueOrDefault("farDepth")?.ParseFloat() ?? 30.0f;
-            FocalLength = values.GetValueOrDefault("focalLength")?.ParseFloat() ?? 5.0f;
-            Distance = values.GetValueOrDefault("distance")?.ParseFloat() ?? 0.0f;
-            Blurry = values.GetValueOrDefault("blurry")?.ParseFloat() ?? 0.0f;
-            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
-            IsReset = values.GetValueOrDefault("isReset")?.ParseBool() ?? false;
-        }
+        public PostEffectDepthOfFieldSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

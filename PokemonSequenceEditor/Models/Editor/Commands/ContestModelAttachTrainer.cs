@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ContestModelAttachTrainer)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ContestModelAttachTrainer)]
     public class ContestModelAttachTrainer : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.ContestModelAttachTrainer;
@@ -12,30 +15,41 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[CommandValueName("isEnable")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isEnable")]
+        [DefaultValue(true)]
 		public bool IsEnable { get; set; }
-		[CommandValueName("trg")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trg")]
+        [DefaultValue(0)]
 		public SEQ_DEF_TRAINER Trg { get; set; }
-		[CommandValueName("node")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("node")]
+        [DefaultValue((SEQ_DEF_NODE_MODEL)(-1))]
 		public SEQ_DEF_NODE_MODEL Node { get; set; }
-		[CommandValueName("ignoreDominantHand")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("ignoreDominantHand")]
+        [DefaultValue(false)]
 		public bool IgnoreDominantHand { get; set; }
-		[CommandValueName("changeLight")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("changeLight")]
+        [DefaultValue(false)]
 		public bool ChangeLight { get; set; }
-		[CommandValueName("isAnimScl")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isAnimScl")]
+        [DefaultValue(false)]
 		public bool IsAnimScl { get; set; }
-		[CommandValueName("isLocalScl")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isLocalScl")]
+        [DefaultValue(false)]
 		public bool IsLocalScl { get; set; }
 
-        public ContestModelAttachTrainer(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            IsEnable = values.GetValueOrDefault("isEnable")?.ParseBool() ?? true;
-            Trg = (SEQ_DEF_TRAINER?)values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
-            Node = (SEQ_DEF_NODE_MODEL?)values.GetValueOrDefault("node")?.ParseInt() ?? (SEQ_DEF_NODE_MODEL)(-1);
-            IgnoreDominantHand = values.GetValueOrDefault("ignoreDominantHand")?.ParseBool() ?? false;
-            ChangeLight = values.GetValueOrDefault("changeLight")?.ParseBool() ?? false;
-            IsAnimScl = values.GetValueOrDefault("isAnimScl")?.ParseBool() ?? false;
-            IsLocalScl = values.GetValueOrDefault("isLocalScl")?.ParseBool() ?? false;
-        }
+        public ContestModelAttachTrainer(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

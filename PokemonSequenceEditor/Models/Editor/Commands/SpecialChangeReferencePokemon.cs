@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.SpecialChangeReferencePokemon)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.SpecialChangeReferencePokemon)]
     public class SpecialChangeReferencePokemon : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.SpecialChangeReferencePokemon;
@@ -12,17 +15,21 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("trg")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trg")]
+        [DefaultValue(SEQ_DEF_POS.SEQ_DEF_POS_DEF)]
 		public SEQ_DEF_POS Trg { get; set; }
-		public SEQ_DEF_POS Ref;
-		[CommandValueName("noLoad")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("ref")]
+        [DefaultValue(SEQ_DEF_POS.SEQ_DEF_POS_DEF)]
+		public SEQ_DEF_POS Ref { get; set; }
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("noLoad")]
+        [DefaultValue(false)]
 		public bool NoLoad { get; set; }
 
-        public SpecialChangeReferencePokemon(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Ref = (SEQ_DEF_POS?)values.GetValueOrDefault("ref")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            NoLoad = values.GetValueOrDefault("noLoad")?.ParseBool() ?? false;
-        }
+        public SpecialChangeReferencePokemon(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

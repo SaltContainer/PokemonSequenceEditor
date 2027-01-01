@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.SpecialChangePokemonFromSimpleParam)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.SpecialChangePokemonFromSimpleParam)]
     public class SpecialChangePokemonFromSimpleParam : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.SpecialChangePokemonFromSimpleParam;
@@ -12,21 +15,26 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("trg")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trg")]
+        [DefaultValue(SEQ_DEF_POS.SEQ_DEF_POS_DEF)]
 		public SEQ_DEF_POS Trg { get; set; }
-		[CommandValueName("monsno")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("Monsno")]
+        [DefaultValue(-1)]
 		public int Monsno { get; set; }
-		[CommandValueName("form")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("Form")]
+        [DefaultValue(-1)]
 		public int Form { get; set; }
-		[CommandValueName("gType")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("gType")]
+        [DefaultValue(0)]
 		public SEQ_DEF_POKE_G GType { get; set; }
 
-        public SpecialChangePokemonFromSimpleParam(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Monsno = values.GetValueOrDefault("Monsno")?.ParseInt() ?? -1;
-            Form = values.GetValueOrDefault("Form")?.ParseInt() ?? -1;
-            GType = (SEQ_DEF_POKE_G?)values.GetValueOrDefault("gType")?.ParseInt() ?? 0;
-        }
+        public SpecialChangePokemonFromSimpleParam(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

@@ -1,10 +1,13 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.DprParticleMultiplyColorSet)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.DprParticleMultiplyColorSet)]
     public class DprParticleMultiplyColorSet : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.DprParticleMultiplyColorSet;
@@ -13,21 +16,26 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("reset")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("reset")]
+        [DefaultValue(false)]
 		public bool Reset { get; set; }
-		[CommandValueName("col")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("col")]
+        [DefaultValue(new float[] {0.0f, 0.0f, 0.0f})]
 		public Vector3 Col { get; set; }
-		[CommandValueName("alpha")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("alpha")]
+        [DefaultValue(1.0f)]
 		public float Alpha { get; set; }
-		[CommandValueName("move")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("move")]
+        [DefaultValue(0)]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
-        public DprParticleMultiplyColorSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Reset = values.GetValueOrDefault("reset")?.ParseBool() ?? false;
-            Col = values.GetValueOrDefault("col")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Alpha = values.GetValueOrDefault("alpha")?.ParseFloat() ?? 1.0f;
-            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
-        }
+        public DprParticleMultiplyColorSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

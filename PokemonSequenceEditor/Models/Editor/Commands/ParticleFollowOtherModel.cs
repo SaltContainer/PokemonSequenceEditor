@@ -1,10 +1,13 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ParticleFollowOtherModel)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ParticleFollowOtherModel)]
     public class ParticleFollowOtherModel : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.ParticleFollowOtherModel;
@@ -13,27 +16,36 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "PreloadParticle";
 
-		[CommandValueName("isEnable")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isEnable")]
+        [DefaultValue(true)]
 		public bool IsEnable { get; set; }
-		[CommandValueName("pos")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("pos")]
+        [DefaultValue(SEQ_DEF_POS.SEQ_DEF_POS_DEF)]
 		public SEQ_DEF_POS Pos { get; set; }
-		[CommandValueName("node")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("node")]
+        [DefaultValue(0)]
 		public SEQ_DEF_NODE Node { get; set; }
-		[CommandValueName("posOfs")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("posOfs")]
+        [DefaultValue(new float[] {0.0f, 0.0f, 0.0f})]
 		public Vector3 PosOfs { get; set; }
-		[CommandValueName("isRot")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isRot")]
+        [DefaultValue(false)]
 		public bool IsRot { get; set; }
-		[CommandValueName("isScl")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isScl")]
+        [DefaultValue(false)]
 		public bool IsScl { get; set; }
 
-        public ParticleFollowOtherModel(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            IsEnable = values.GetValueOrDefault("isEnable")?.ParseBool() ?? true;
-            Pos = (SEQ_DEF_POS?)values.GetValueOrDefault("pos")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Node = (SEQ_DEF_NODE?)values.GetValueOrDefault("node")?.ParseInt() ?? 0;
-            PosOfs = values.GetValueOrDefault("posOfs")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            IsRot = values.GetValueOrDefault("isRot")?.ParseBool() ?? false;
-            IsScl = values.GetValueOrDefault("isScl")?.ParseBool() ?? false;
-        }
+        public ParticleFollowOtherModel(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

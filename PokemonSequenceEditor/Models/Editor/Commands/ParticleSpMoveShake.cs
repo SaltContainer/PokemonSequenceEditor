@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ParticleSpMoveShake)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ParticleSpMoveShake)]
     public class ParticleSpMoveShake : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.ParticleSpMoveShake;
@@ -12,24 +15,31 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("srate")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("srate")]
+        [DefaultValue(0.0f)]
 		public float Srate { get; set; }
-		[CommandValueName("erate")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("erate")]
+        [DefaultValue(0.0f)]
 		public float Erate { get; set; }
-		[CommandValueName("sdec")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("sdec")]
+        [DefaultValue(0.0f)]
 		public float Sdec { get; set; }
-		[CommandValueName("edec")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("edec")]
+        [DefaultValue(0.0f)]
 		public float Edec { get; set; }
-		[CommandValueName("axis")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("axis")]
+        [DefaultValue(0)]
 		public SEQ_DEF_AXIS Axis { get; set; }
 
-        public ParticleSpMoveShake(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Srate = values.GetValueOrDefault("srate")?.ParseFloat() ?? 0.0f;
-            Erate = values.GetValueOrDefault("erate")?.ParseFloat() ?? 0.0f;
-            Sdec = values.GetValueOrDefault("sdec")?.ParseFloat() ?? 0.0f;
-            Edec = values.GetValueOrDefault("edec")?.ParseFloat() ?? 0.0f;
-            Axis = (SEQ_DEF_AXIS?)values.GetValueOrDefault("axis")?.ParseInt() ?? 0;
-        }
+        public ParticleSpMoveShake(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

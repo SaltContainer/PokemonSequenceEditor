@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ModelCreateGBall)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ModelCreateGBall)]
     public class ModelCreateGBall : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.ModelCreateGBall;
@@ -12,21 +15,26 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "PreloadModelGBall";
 
-		[CommandValueName("drawType")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("drawType")]
+        [DefaultValue(0)]
 		public SEQ_DEF_DRAWTYPE DrawType { get; set; }
-		[CommandValueName("subCamera")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("subCamera")]
+        [DefaultValue(false)]
 		public bool SubCamera { get; set; }
-		[CommandValueName("trgChara")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trgChara")]
+        [DefaultValue(0)]
 		public SEQ_DEF_TRAINER TrgChara { get; set; }
-		[CommandValueName("animeType")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("animeType")]
+        [DefaultValue(0)]
 		public BALL_ANIME AnimeType { get; set; }
 
-        public ModelCreateGBall(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            DrawType = (SEQ_DEF_DRAWTYPE?)values.GetValueOrDefault("drawType")?.ParseInt() ?? 0;
-            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
-            TrgChara = (SEQ_DEF_TRAINER?)values.GetValueOrDefault("trgChara")?.ParseInt() ?? 0;
-            AnimeType = (BALL_ANIME?)values.GetValueOrDefault("animeType")?.ParseInt() ?? 0;
-        }
+        public ModelCreateGBall(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

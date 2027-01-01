@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ModelReplaceTextureTrainer)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ModelReplaceTextureTrainer)]
     public class ModelReplaceTextureTrainer : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.ModelReplaceTextureTrainer;
@@ -12,21 +15,26 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[CommandValueName("trg")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trg")]
+        [DefaultValue(0)]
 		public SEQ_DEF_TRAINER Trg { get; set; }
-		[CommandValueName("trTexType")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("type")]
+        [DefaultValue(0)]
 		public SEQ_DEF_TR_TEX TrTexType { get; set; }
-		[CommandValueName("matName")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("matName")]
+        [DefaultValue("")]
 		public string MatName { get; set; }
-		[CommandValueName("texNo")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("texNo")]
+        [DefaultValue(-1)]
 		public int TexNo { get; set; }
 
-        public ModelReplaceTextureTrainer(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Trg = (SEQ_DEF_TRAINER?)values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
-            TrTexType = (SEQ_DEF_TR_TEX?)values.GetValueOrDefault("type")?.ParseInt() ?? 0;
-            MatName = values.GetValueOrDefault("matName")?.ParseString() ?? string.Empty;
-            TexNo = values.GetValueOrDefault("texNo")?.ParseInt() ?? -1;
-        }
+        public ModelReplaceTextureTrainer(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

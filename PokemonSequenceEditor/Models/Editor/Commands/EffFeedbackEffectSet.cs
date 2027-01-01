@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.EffFeedbackEffectSet)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.EffFeedbackEffectSet)]
     public class EffFeedbackEffectSet : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.EffFeedbackEffectSet;
@@ -12,36 +15,51 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("weight")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("weight")]
+        [DefaultValue(0.0f)]
 		public float Weight { get; set; }
-		[CommandValueName("rotation")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("Rotation")]
+        [DefaultValue(0.0f)]
 		public float Rotation { get; set; }
-		[CommandValueName("scale")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("Scale")]
+        [DefaultValue(0.0f)]
 		public float Scale { get; set; }
-		[CommandValueName("hue")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("Hue")]
+        [DefaultValue(0.0f)]
 		public float Hue { get; set; }
-		[CommandValueName("saturation")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("Saturation")]
+        [DefaultValue(0.0f)]
 		public float Saturation { get; set; }
-		[CommandValueName("brightness")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("Brightness")]
+        [DefaultValue(0.0f)]
 		public float Brightness { get; set; }
-		[CommandValueName("contrast")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("Contrast")]
+        [DefaultValue(0.0f)]
 		public float Contrast { get; set; }
-		[CommandValueName("move")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("move")]
+        [DefaultValue(0)]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
-		[CommandValueName("subCamera")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("subCamera")]
+        [DefaultValue(false)]
 		public bool SubCamera { get; set; }
 
-        public EffFeedbackEffectSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Weight = values.GetValueOrDefault("weight")?.ParseFloat() ?? 0.0f;
-            Rotation = values.GetValueOrDefault("Rotation")?.ParseFloat() ?? 0.0f;
-            Scale = values.GetValueOrDefault("Scale")?.ParseFloat() ?? 0.0f;
-            Hue = values.GetValueOrDefault("Hue")?.ParseFloat() ?? 0.0f;
-            Saturation = values.GetValueOrDefault("Saturation")?.ParseFloat() ?? 0.0f;
-            Brightness = values.GetValueOrDefault("Brightness")?.ParseFloat() ?? 0.0f;
-            Contrast = values.GetValueOrDefault("Contrast")?.ParseFloat() ?? 0.0f;
-            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
-            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
-        }
+        public EffFeedbackEffectSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

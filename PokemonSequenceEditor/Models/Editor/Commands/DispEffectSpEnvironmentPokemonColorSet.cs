@@ -1,10 +1,13 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.DispEffectSpEnvironmentPokemonColorSet)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.DispEffectSpEnvironmentPokemonColorSet)]
     public class DispEffectSpEnvironmentPokemonColorSet : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.DispEffectSpEnvironmentPokemonColorSet;
@@ -13,24 +16,31 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("isReset")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isReset")]
+        [DefaultValue(false)]
 		public bool IsReset { get; set; }
-		[CommandValueName("pokeLightColor")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("pokeLightColor")]
+        [DefaultValue(new float[] {1.0f, 1.0f, 1.0f})]
 		public Vector3 PokeLightColor { get; set; }
-		[CommandValueName("pokeLightIntensity")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("pokeLightIntensity")]
+        [DefaultValue(1.2f)]
 		public float PokeLightIntensity { get; set; }
-		[CommandValueName("pokeReflectorColor")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("pokeReflectorColor")]
+        [DefaultValue(new float[] {1.0f, 1.0f, 1.0f})]
 		public Vector3 PokeReflectorColor { get; set; }
-		[CommandValueName("move")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("move")]
+        [DefaultValue(0)]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
-        public DispEffectSpEnvironmentPokemonColorSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            IsReset = values.GetValueOrDefault("isReset")?.ParseBool() ?? false;
-            PokeLightColor = values.GetValueOrDefault("pokeLightColor")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            PokeLightIntensity = values.GetValueOrDefault("pokeLightIntensity")?.ParseFloat() ?? 1.2f;
-            PokeReflectorColor = values.GetValueOrDefault("pokeReflectorColor")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
-        }
+        public DispEffectSpEnvironmentPokemonColorSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

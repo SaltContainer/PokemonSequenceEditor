@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.EffStencilBufferEnable)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.EffStencilBufferEnable)]
     public class EffStencilBufferEnable : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.EffStencilBufferEnable;
@@ -12,45 +15,66 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[CommandValueName("trgNo1")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trgNo1")]
+        [DefaultValue(0)]
 		public SEQ_STENCIL_TARGET TrgNo1 { get; set; }
-		[CommandValueName("grpNo1Start")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("grpNo1Start")]
+        [DefaultValue(0)]
 		public int GrpNo1Start { get; set; }
-		[CommandValueName("grpNo1End")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("grpNo1End")]
+        [DefaultValue(0)]
 		public int GrpNo1End { get; set; }
-		[CommandValueName("trgNo2")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trgNo2")]
+        [DefaultValue(0)]
 		public SEQ_STENCIL_TARGET TrgNo2 { get; set; }
-		[CommandValueName("grpNo2Start")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("grpNo2Start")]
+        [DefaultValue(0)]
 		public int GrpNo2Start { get; set; }
-		[CommandValueName("grpNo2End")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("grpNo2End")]
+        [DefaultValue(0)]
 		public int GrpNo2End { get; set; }
-		[CommandValueName("trgNo3")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trgNo3")]
+        [DefaultValue(0)]
 		public SEQ_STENCIL_TARGET TrgNo3 { get; set; }
-		[CommandValueName("grpNo3Start")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("grpNo3Start")]
+        [DefaultValue(0)]
 		public int GrpNo3Start { get; set; }
-		[CommandValueName("grpNo3End")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("grpNo3End")]
+        [DefaultValue(0)]
 		public int GrpNo3End { get; set; }
-		[CommandValueName("trgNo4")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trgNo4")]
+        [DefaultValue(0)]
 		public SEQ_STENCIL_TARGET TrgNo4 { get; set; }
-		[CommandValueName("grpNo4Start")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("grpNo4Start")]
+        [DefaultValue(0)]
 		public int GrpNo4Start { get; set; }
-		[CommandValueName("grpNo4End")]
+        
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("grpNo4End")]
+        [DefaultValue(0)]
 		public int GrpNo4End { get; set; }
 
-        public EffStencilBufferEnable(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            TrgNo1 = (SEQ_STENCIL_TARGET?)values.GetValueOrDefault("trgNo1")?.ParseInt() ?? 0;
-            GrpNo1Start = values.GetValueOrDefault("grpNo1Start")?.ParseInt() ?? 0;
-            GrpNo1End = values.GetValueOrDefault("grpNo1End")?.ParseInt() ?? 0;
-            TrgNo2 = (SEQ_STENCIL_TARGET?)values.GetValueOrDefault("trgNo2")?.ParseInt() ?? 0;
-            GrpNo2Start = values.GetValueOrDefault("grpNo2Start")?.ParseInt() ?? 0;
-            GrpNo2End = values.GetValueOrDefault("grpNo2End")?.ParseInt() ?? 0;
-            TrgNo3 = (SEQ_STENCIL_TARGET?)values.GetValueOrDefault("trgNo3")?.ParseInt() ?? 0;
-            GrpNo3Start = values.GetValueOrDefault("grpNo3Start")?.ParseInt() ?? 0;
-            GrpNo3End = values.GetValueOrDefault("grpNo3End")?.ParseInt() ?? 0;
-            TrgNo4 = (SEQ_STENCIL_TARGET?)values.GetValueOrDefault("trgNo4")?.ParseInt() ?? 0;
-            GrpNo4Start = values.GetValueOrDefault("grpNo4Start")?.ParseInt() ?? 0;
-            GrpNo4End = values.GetValueOrDefault("grpNo4End")?.ParseInt() ?? 0;
-        }
+        public EffStencilBufferEnable(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

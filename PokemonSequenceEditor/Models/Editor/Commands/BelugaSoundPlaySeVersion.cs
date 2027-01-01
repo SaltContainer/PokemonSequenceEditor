@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.BelugaSoundPlaySeVersion)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.BelugaSoundPlaySeVersion)]
     public class BelugaSoundPlaySeVersion : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.BelugaSoundPlaySeVersion;
@@ -12,18 +15,21 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[CommandValueName("pikaEvent")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("pikaEvent")]
+        [DefaultValue("")]
 		public string PikaEvent { get; set; }
-		[CommandValueName("eeveEvent")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("eeveEvent")]
+        [DefaultValue("")]
 		public string EeveEvent { get; set; }
-		[CommandValueName("is3d")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("is3d")]
+        [DefaultValue(true)]
 		public bool Is3d { get; set; }
 
-        public BelugaSoundPlaySeVersion(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            PikaEvent = values.GetValueOrDefault("pikaEvent")?.ParseString() ?? string.Empty;
-            EeveEvent = values.GetValueOrDefault("eeveEvent")?.ParseString() ?? string.Empty;
-            Is3d = values.GetValueOrDefault("is3d")?.ParseBool() ?? true;
-        }
+        public BelugaSoundPlaySeVersion(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.Old3DSoundPlayPokeVoice)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.Old3DSoundPlayPokeVoice)]
     public class Old3DSoundPlayPokeVoice : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.Old3DSoundPlayPokeVoice;
@@ -12,24 +15,31 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[CommandValueName("trg")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trg")]
+        [DefaultValue(SEQ_DEF_POS.SEQ_DEF_POS_DEF)]
 		public SEQ_DEF_POS Trg { get; set; }
-		[CommandValueName("playType")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("playType")]
+        [DefaultValue(0)]
 		public VOICE_TYPE PlayType { get; set; }
-		[CommandValueName("voiceName")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("voiceName")]
+        [DefaultValue("")]
 		public string VoiceName { get; set; }
-		[CommandValueName("isPinch")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("IsPinch")]
+        [DefaultValue(false)]
 		public bool IsPinch { get; set; }
-		[CommandValueName("isGPoke")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isGPoke")]
+        [DefaultValue(false)]
 		public bool IsGPoke { get; set; }
 
-        public Old3DSoundPlayPokeVoice(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            PlayType = (VOICE_TYPE?)values.GetValueOrDefault("playType")?.ParseInt() ?? 0;
-            VoiceName = values.GetValueOrDefault("voiceName")?.ParseString() ?? string.Empty;
-            IsPinch = values.GetValueOrDefault("IsPinch")?.ParseBool() ?? false;
-            IsGPoke = values.GetValueOrDefault("isGPoke")?.ParseBool() ?? false;
-        }
+        public Old3DSoundPlayPokeVoice(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

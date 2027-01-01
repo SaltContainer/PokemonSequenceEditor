@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.CameraShake)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.CameraShake)]
     public class CameraShake : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.CameraShake;
@@ -12,27 +15,36 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("srate")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("srate")]
+        [DefaultValue(0.0f)]
 		public float Srate { get; set; }
-		[CommandValueName("erate")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("erate")]
+        [DefaultValue(0.0f)]
 		public float Erate { get; set; }
-		[CommandValueName("dec")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("dec")]
+        [DefaultValue(0.0f)]
 		public float Dec { get; set; }
-		[CommandValueName("axis")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("axis")]
+        [DefaultValue(0)]
 		public SEQ_DEF_AXIS Axis { get; set; }
-		[CommandValueName("pos")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("pos")]
+        [DefaultValue(true)]
 		public bool Pos { get; set; }
-		[CommandValueName("trg")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trg")]
+        [DefaultValue(true)]
 		public bool Trg { get; set; }
 
-        public CameraShake(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Srate = values.GetValueOrDefault("srate")?.ParseFloat() ?? 0.0f;
-            Erate = values.GetValueOrDefault("erate")?.ParseFloat() ?? 0.0f;
-            Dec = values.GetValueOrDefault("dec")?.ParseFloat() ?? 0.0f;
-            Axis = (SEQ_DEF_AXIS?)values.GetValueOrDefault("axis")?.ParseInt() ?? 0;
-            Pos = values.GetValueOrDefault("pos")?.ParseBool() ?? true;
-            Trg = values.GetValueOrDefault("trg")?.ParseBool() ?? true;
-        }
+        public CameraShake(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

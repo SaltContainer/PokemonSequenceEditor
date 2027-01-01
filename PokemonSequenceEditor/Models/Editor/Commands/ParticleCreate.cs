@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ParticleCreate)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ParticleCreate)]
     public class ParticleCreate : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.ParticleCreate;
@@ -12,45 +15,66 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "PreloadParticle";
 
-		[CommandValueName("file")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("file")]
+        [DefaultValue("")]
 		public string File { get; set; }
-		[CommandValueName("isBallEffect")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isBallEffect")]
+        [DefaultValue(false)]
 		public bool IsBallEffect { get; set; }
-		[CommandValueName("isCapture")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isCapture")]
+        [DefaultValue(false)]
 		public bool IsCapture { get; set; }
-		[CommandValueName("isStreamLineEffect")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isStreamLineEffect")]
+        [DefaultValue(false)]
 		public bool IsStreamLineEffect { get; set; }
-		[CommandValueName("isAttrEffect")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isAttrEffect")]
+        [DefaultValue(false)]
 		public bool IsAttrEffect { get; set; }
-		[CommandValueName("index")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("index")]
+        [DefaultValue(-1)]
 		public int Index { get; set; }
-		[CommandValueName("isMulti")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isMulti")]
+        [DefaultValue(false)]
 		public bool IsMulti { get; set; }
-		[CommandValueName("drawType")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("drawType")]
+        [DefaultValue(0)]
 		public SEQ_DEF_EFF_DRAWTYPE DrawType { get; set; }
-		[CommandValueName("rotOrder")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("rotOrder")]
+        [DefaultValue(0)]
 		public SEQ_DEF_ROTATE_ORDER RotOrder { get; set; }
-		[CommandValueName("forceCalc")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("forceCalc")]
+        [DefaultValue(-1)]
 		public int ForceCalc { get; set; }
-		[CommandValueName("subCamera")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("subCamera")]
+        [DefaultValue(false)]
 		public bool SubCamera { get; set; }
-		[CommandValueName("deleteType")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("deleteType")]
+        [DefaultValue(0)]
 		public SEQ_DEF_PARTICLE_DELETE DeleteType { get; set; }
 
-        public ParticleCreate(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            File = values.GetValueOrDefault("file")?.ParseString() ?? string.Empty;
-            IsBallEffect = values.GetValueOrDefault("isBallEffect")?.ParseBool() ?? false;
-            IsCapture = values.GetValueOrDefault("isCapture")?.ParseBool() ?? false;
-            IsStreamLineEffect = values.GetValueOrDefault("isStreamLineEffect")?.ParseBool() ?? false;
-            IsAttrEffect = values.GetValueOrDefault("isAttrEffect")?.ParseBool() ?? false;
-            Index = values.GetValueOrDefault("index")?.ParseInt() ?? -1;
-            IsMulti = values.GetValueOrDefault("isMulti")?.ParseBool() ?? false;
-            DrawType = (SEQ_DEF_EFF_DRAWTYPE?)values.GetValueOrDefault("drawType")?.ParseInt() ?? 0;
-            RotOrder = (SEQ_DEF_ROTATE_ORDER?)values.GetValueOrDefault("rotOrder")?.ParseInt() ?? 0;
-            ForceCalc = values.GetValueOrDefault("forceCalc")?.ParseInt() ?? -1;
-            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
-            DeleteType = (SEQ_DEF_PARTICLE_DELETE?)values.GetValueOrDefault("deleteType")?.ParseInt() ?? 0;
-        }
+        public ParticleCreate(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

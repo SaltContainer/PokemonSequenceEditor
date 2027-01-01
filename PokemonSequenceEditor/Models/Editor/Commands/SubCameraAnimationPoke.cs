@@ -1,10 +1,13 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.SubCameraAnimationPoke)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.SubCameraAnimationPoke)]
     public class SubCameraAnimationPoke : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.SubCameraAnimationPoke;
@@ -13,36 +16,51 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "PreloadCameraAnimation";
 
-		[CommandValueName("camFileValue")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("camFile")]
+        [DefaultValue("")]
 		public string CamFileValue { get; set; }
-		[CommandValueName("anmFile")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("anmFile")]
+        [DefaultValue("")]
 		public string AnmFile { get; set; }
-		[CommandValueName("trg")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trg")]
+        [DefaultValue(SEQ_DEF_POS.SEQ_DEF_POS_DEF)]
 		public SEQ_DEF_POS Trg { get; set; }
-		[CommandValueName("node")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("node")]
+        [DefaultValue(0)]
 		public SEQ_DEF_NODE Node { get; set; }
-		[CommandValueName("pos")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("pos")]
+        [DefaultValue(new float[] {0.0f, 0.0f, 0.0f})]
 		public Vector3 Pos { get; set; }
-		[CommandValueName("isFlip")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isFlip")]
+        [DefaultValue(true)]
 		public bool IsFlip { get; set; }
-		[CommandValueName("isScale")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isScale")]
+        [DefaultValue(true)]
 		public bool IsScale { get; set; }
-		[CommandValueName("isRot")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isRot")]
+        [DefaultValue(true)]
 		public bool IsRot { get; set; }
-		[CommandValueName("forceUpdate")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("forceUpdate")]
+        [DefaultValue(false)]
 		public bool ForceUpdate { get; set; }
 
-        public SubCameraAnimationPoke(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            CamFileValue = values.GetValueOrDefault("camFile")?.ParseString() ?? string.Empty;
-            AnmFile = values.GetValueOrDefault("anmFile")?.ParseString() ?? string.Empty;
-            Trg = (SEQ_DEF_POS?)values.GetValueOrDefault("trg")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Node = (SEQ_DEF_NODE?)values.GetValueOrDefault("node")?.ParseInt() ?? 0;
-            Pos = values.GetValueOrDefault("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            IsFlip = values.GetValueOrDefault("isFlip")?.ParseBool() ?? true;
-            IsScale = values.GetValueOrDefault("isScale")?.ParseBool() ?? true;
-            IsRot = values.GetValueOrDefault("isRot")?.ParseBool() ?? true;
-            ForceUpdate = values.GetValueOrDefault("forceUpdate")?.ParseBool() ?? false;
-        }
+        public SubCameraAnimationPoke(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

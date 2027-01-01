@@ -1,10 +1,13 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.SubCameraAnimationDoubleIntro)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.SubCameraAnimationDoubleIntro)]
     public class SubCameraAnimationDoubleIntro : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.SubCameraAnimationDoubleIntro;
@@ -13,42 +16,61 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[CommandValueName("envfile")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("envfile")]
+        [DefaultValue("")]
 		public string Envfile { get; set; }
-		[CommandValueName("motfileA")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("motfileA")]
+        [DefaultValue("")]
 		public string MotfileA { get; set; }
-		[CommandValueName("motfileB")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("motfileB")]
+        [DefaultValue("")]
 		public string MotfileB { get; set; }
-		[CommandValueName("motfileC")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("motfileC")]
+        [DefaultValue("")]
 		public string MotfileC { get; set; }
-		[CommandValueName("trgA")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trgA")]
+        [DefaultValue(SEQ_DEF_POS.SEQ_DEF_POS_DEF)]
 		public SEQ_DEF_POS TrgA { get; set; }
-		[CommandValueName("trgB")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trgB")]
+        [DefaultValue(SEQ_DEF_POS.SEQ_DEF_POS_DEF)]
 		public SEQ_DEF_POS TrgB { get; set; }
-		[CommandValueName("node")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("node")]
+        [DefaultValue(0)]
 		public SEQ_DEF_NODE Node { get; set; }
-		[CommandValueName("pos")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("pos")]
+        [DefaultValue(new float[] {0.0f, 0.0f, 0.0f})]
 		public Vector3 Pos { get; set; }
-		[CommandValueName("isFlip")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isFlip")]
+        [DefaultValue(true)]
 		public bool IsFlip { get; set; }
-		[CommandValueName("isRot")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isRot")]
+        [DefaultValue(true)]
 		public bool IsRot { get; set; }
-		[CommandValueName("forceUpdate")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("forceUpdate")]
+        [DefaultValue(false)]
 		public bool ForceUpdate { get; set; }
 
-        public SubCameraAnimationDoubleIntro(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Envfile = values.GetValueOrDefault("envfile")?.ParseString() ?? string.Empty;
-            MotfileA = values.GetValueOrDefault("motfileA")?.ParseString() ?? string.Empty;
-            MotfileB = values.GetValueOrDefault("motfileB")?.ParseString() ?? string.Empty;
-            MotfileC = values.GetValueOrDefault("motfileC")?.ParseString() ?? string.Empty;
-            TrgA = (SEQ_DEF_POS?)values.GetValueOrDefault("trgA")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            TrgB = (SEQ_DEF_POS?)values.GetValueOrDefault("trgB")?.ParseInt() ?? SEQ_DEF_POS.SEQ_DEF_POS_DEF;
-            Node = (SEQ_DEF_NODE?)values.GetValueOrDefault("node")?.ParseInt() ?? 0;
-            Pos = values.GetValueOrDefault("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            IsFlip = values.GetValueOrDefault("isFlip")?.ParseBool() ?? true;
-            IsRot = values.GetValueOrDefault("isRot")?.ParseBool() ?? true;
-            ForceUpdate = values.GetValueOrDefault("forceUpdate")?.ParseBool() ?? false;
-        }
+        public SubCameraAnimationDoubleIntro(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

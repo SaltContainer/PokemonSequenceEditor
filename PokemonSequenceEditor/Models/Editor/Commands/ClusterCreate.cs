@@ -1,10 +1,13 @@
 ﻿using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ClusterCreate)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ClusterCreate)]
     public class ClusterCreate : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.ClusterCreate;
@@ -13,63 +16,96 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("file")]
+        [DefaultValue("")]
 		public string File { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("fileAnm")]
+        [DefaultValue("")]
 		public string FileAnm { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("useAnm")]
+        [DefaultValue(false)]
 		public bool UseAnm { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("drawType")]
+        [DefaultValue(0)]
 		public SEQ_DEF_DRAWTYPE DrawType { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("rotOrder")]
+        [DefaultValue(0)]
 		public SEQ_DEF_ROTATE_ORDER RotOrder { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("spawnMax")]
+        [DefaultValue(8)]
 		public int SpawnMax { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("spawnTime")]
+        [DefaultValue(-1)]
 		public int SpawnTime { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("spawnInterval")]
+        [DefaultValue(1)]
 		public int SpawnInterval { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("spawnNum")]
+        [DefaultValue(1)]
 		public int SpawnNum { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("spawnRate")]
+        [DefaultValue(100)]
 		public int SpawnRate { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("spawnLife")]
+        [DefaultValue(-1)]
 		public int SpawnLife { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("spawnType")]
+        [DefaultValue(0)]
 		public CLUSTER_SPAWN SpawnType { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("spawnAxis")]
+        [DefaultValue(0)]
 		public CLUSTER_POS_AXIS SpawnAxis { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("spawnSize")]
+        [DefaultValue(new float[] {1.0f, 1.0f, 1.0f})]
 		public Vector3 SpawnSize { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("spawnDegS")]
+        [DefaultValue(-1)]
 		public int SpawnDegS { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("spawnDegE")]
+        [DefaultValue(360)]
 		public int SpawnDegE { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("spawnLen")]
+        [DefaultValue(0)]
 		public int SpawnLen { get; set; }
+
+        [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
         [CommandValueName("isMulti")]
+        [DefaultValue(false)]
 		public bool IsMulti { get; set; }
 
-        public ClusterCreate(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            File = values.GetValueOrDefault("file")?.ParseString() ?? string.Empty;
-            FileAnm = values.GetValueOrDefault("fileAnm")?.ParseString() ?? string.Empty;
-            UseAnm = values.GetValueOrDefault("useAnm")?.ParseBool() ?? false;
-            DrawType = (SEQ_DEF_DRAWTYPE?)values.GetValueOrDefault("drawType")?.ParseInt() ?? 0;
-            RotOrder = (SEQ_DEF_ROTATE_ORDER?)values.GetValueOrDefault("rotOrder")?.ParseInt() ?? 0;
-            SpawnMax = values.GetValueOrDefault("spawnMax")?.ParseInt() ?? 8;
-            SpawnTime = values.GetValueOrDefault("spawnTime")?.ParseInt() ?? -1;
-            SpawnInterval = values.GetValueOrDefault("spawnInterval")?.ParseInt() ?? 1;
-            SpawnNum = values.GetValueOrDefault("spawnNum")?.ParseInt() ?? 1;
-            SpawnRate = values.GetValueOrDefault("spawnRate")?.ParseInt() ?? 100;
-            SpawnLife = values.GetValueOrDefault("spawnLife")?.ParseInt() ?? -1;
-            SpawnType = (CLUSTER_SPAWN?)values.GetValueOrDefault("spawnType")?.ParseInt() ?? 0;
-            SpawnAxis = (CLUSTER_POS_AXIS?)values.GetValueOrDefault("spawnAxis")?.ParseInt() ?? 0;
-            SpawnSize = values.GetValueOrDefault("spawnSize")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            SpawnDegS = values.GetValueOrDefault("spawnDegS")?.ParseInt() ?? -1;
-            SpawnDegE = values.GetValueOrDefault("spawnDegE")?.ParseInt() ?? 360;
-            SpawnLen = values.GetValueOrDefault("spawnLen")?.ParseInt() ?? 0;
-            IsMulti = values.GetValueOrDefault("isMulti")?.ParseBool() ?? false;
-        }
+        public ClusterCreate(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

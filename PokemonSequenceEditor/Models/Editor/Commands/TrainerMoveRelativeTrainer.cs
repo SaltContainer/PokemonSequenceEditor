@@ -1,10 +1,13 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.TrainerMoveRelativeTrainer)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.TrainerMoveRelativeTrainer)]
     public class TrainerMoveRelativeTrainer : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.TrainerMoveRelativeTrainer;
@@ -13,33 +16,46 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("moveTrg")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("moveTrg")]
+        [DefaultValue(0)]
 		public SEQ_DEF_TRAINER MoveTrg { get; set; }
-		[CommandValueName("moveNode")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("moveNode")]
+        [DefaultValue("")]
 		public string MoveNode { get; set; }
-		[CommandValueName("posTrg")]
+        
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("posTrg")]
+        [DefaultValue(0)]
 		public SEQ_DEF_TRAINER PosTrg { get; set; }
-		[CommandValueName("posNode")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("posNode")]
+        [DefaultValue("")]
 		public string PosNode { get; set; }
-		[CommandValueName("pos")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("pos")]
+        [DefaultValue(new float[] {0.0f, 0.0f, 0.0f})]
 		public Vector3 Pos { get; set; }
-		[CommandValueName("isRot")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isRot")]
+        [DefaultValue(false)]
 		public bool IsRot { get; set; }
-		[CommandValueName("forceUpdate")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("forceUpdate")]
+        [DefaultValue(false)]
 		public bool ForceUpdate { get; set; }
-		[CommandValueName("move")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("move")]
+        [DefaultValue(0)]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
 
-        public TrainerMoveRelativeTrainer(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            MoveTrg = (SEQ_DEF_TRAINER?)values.GetValueOrDefault("moveTrg")?.ParseInt() ?? 0;
-            MoveNode = values.GetValueOrDefault("moveNode")?.ParseString() ?? string.Empty;
-            PosTrg = (SEQ_DEF_TRAINER?)values.GetValueOrDefault("posTrg")?.ParseInt() ?? 0;
-            PosNode = values.GetValueOrDefault("posNode")?.ParseString() ?? string.Empty;
-            Pos = values.GetValueOrDefault("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            IsRot = values.GetValueOrDefault("isRot")?.ParseBool() ?? false;
-            ForceUpdate = values.GetValueOrDefault("forceUpdate")?.ParseBool() ?? false;
-            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
-        }
+        public TrainerMoveRelativeTrainer(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

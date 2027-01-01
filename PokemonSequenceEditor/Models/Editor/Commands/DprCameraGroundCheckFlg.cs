@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.DprCameraGroundCheckFlg)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.DprCameraGroundCheckFlg)]
     public class DprCameraGroundCheckFlg : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.DprCameraGroundCheckFlg;
@@ -12,18 +15,21 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[CommandValueName("isEnable")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isEnable")]
+        [DefaultValue(false)]
 		public bool IsEnable { get; set; }
-		[CommandValueName("height")]
+        
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("height")]
+        [DefaultValue(0.1f)]
 		public float Height { get; set; }
-		[CommandValueName("isFreeze")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isFreeze")]
+        [DefaultValue(false)]
 		public bool IsFreeze { get; set; }
 
-        public DprCameraGroundCheckFlg(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            IsEnable = values.GetValueOrDefault("isEnable")?.ParseBool() ?? false;
-            Height = values.GetValueOrDefault("height")?.ParseFloat() ?? 0.1f;
-            IsFreeze = values.GetValueOrDefault("isFreeze")?.ParseBool() ?? false;
-        }
+        public DprCameraGroundCheckFlg(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

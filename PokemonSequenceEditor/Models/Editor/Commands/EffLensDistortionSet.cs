@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.EffLensDistortionSet)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.EffLensDistortionSet)]
     public class EffLensDistortionSet : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.EffLensDistortionSet;
@@ -12,39 +15,56 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("mode")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("mode")]
+        [DefaultValue(0)]
 		public SEQ_DEF_MODETYPE Mode { get; set; }
-		[CommandValueName("power")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("power")]
+        [DefaultValue(1.0f)]
 		public float Power { get; set; }
-		[CommandValueName("ufov")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("Ufov")]
+        [DefaultValue(30.0f)]
 		public float Ufov { get; set; }
-		[CommandValueName("afov")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("Afov")]
+        [DefaultValue(20.0f)]
 		public float Afov { get; set; }
-		[CommandValueName("scaleW")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("ScaleW")]
+        [DefaultValue(1.0f)]
 		public float ScaleW { get; set; }
-		[CommandValueName("scaleH")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("ScaleH")]
+        [DefaultValue(1.0f)]
 		public float ScaleH { get; set; }
-		[CommandValueName("offsetX")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("OffsetX")]
+        [DefaultValue(0.0f)]
 		public float OffsetX { get; set; }
-		[CommandValueName("offsetY")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("OffsetY")]
+        [DefaultValue(0.0f)]
 		public float OffsetY { get; set; }
-		[CommandValueName("move")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("move")]
+        [DefaultValue(0)]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
-		[CommandValueName("subCamera")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("subCamera")]
+        [DefaultValue(false)]
 		public bool SubCamera { get; set; }
 
-        public EffLensDistortionSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Mode = (SEQ_DEF_MODETYPE?)values.GetValueOrDefault("mode")?.ParseInt() ?? 0;
-            Power = values.GetValueOrDefault("power")?.ParseFloat() ?? 1.0f;
-            Ufov = values.GetValueOrDefault("Ufov")?.ParseFloat() ?? 30.0f;
-            Afov = values.GetValueOrDefault("Afov")?.ParseFloat() ?? 20.0f;
-            ScaleW = values.GetValueOrDefault("ScaleW")?.ParseFloat() ?? 1.0f;
-            ScaleH = values.GetValueOrDefault("ScaleH")?.ParseFloat() ?? 1.0f;
-            OffsetX = values.GetValueOrDefault("OffsetX")?.ParseFloat() ?? 0.0f;
-            OffsetY = values.GetValueOrDefault("OffsetY")?.ParseFloat() ?? 0.0f;
-            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
-            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
-        }
+        public EffLensDistortionSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

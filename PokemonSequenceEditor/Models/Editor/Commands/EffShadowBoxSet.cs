@@ -1,10 +1,13 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.EffShadowBoxSet)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.EffShadowBoxSet)]
     public class EffShadowBoxSet : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.EffShadowBoxSet;
@@ -13,24 +16,31 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("minVec")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("minVec")]
+        [DefaultValue(new float[] {-5000.0f, -1000.0f, -5000.0f})]
 		public Vector3 MinVec { get; set; }
-		[CommandValueName("maxVec")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("maxVec")]
+        [DefaultValue(new float[] {5000.0f, 1000.0f, 5000.0f})]
 		public Vector3 MaxVec { get; set; }
-		[CommandValueName("subCamera")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("subCamera")]
+        [DefaultValue(false)]
 		public bool SubCamera { get; set; }
-		[CommandValueName("isReset")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isReset")]
+        [DefaultValue(false)]
 		public bool IsReset { get; set; }
-		[CommandValueName("rerative")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("rerative")]
+        [DefaultValue(false)]
 		public bool Rerative { get; set; }
 
-        public EffShadowBoxSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            MinVec = values.GetValueOrDefault("minVec")?.ParseVector3() ?? new Vector3(-5000.0f, -1000.0f, -5000.0f);
-            MaxVec = values.GetValueOrDefault("maxVec")?.ParseVector3() ?? new Vector3(5000.0f, 1000.0f, 5000.0f);
-            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
-            IsReset = values.GetValueOrDefault("isReset")?.ParseBool() ?? false;
-            Rerative = values.GetValueOrDefault("rerative")?.ParseBool() ?? false;
-        }
+        public EffShadowBoxSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

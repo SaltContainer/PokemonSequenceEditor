@@ -1,10 +1,13 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.SubCameraAnimationTrainer)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.SubCameraAnimationTrainer)]
     public class SubCameraAnimationTrainer : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.SubCameraAnimationTrainer;
@@ -13,42 +16,61 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "PreloadCameraAnimationTrainer";
 
-		[CommandValueName("camType")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("camType")]
+        [DefaultValue(0)]
 		public SEQ_DEF_TR_CAM CamType { get; set; }
-		[CommandValueName("camFileValue")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("camFile")]
+        [DefaultValue("")]
 		public string CamFileValue { get; set; }
-		[CommandValueName("anmFile")]
+        
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("anmFile")]
+        [DefaultValue("")]
 		public string AnmFile { get; set; }
-		[CommandValueName("trg")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trg")]
+        [DefaultValue(0)]
 		public SEQ_DEF_TRAINER Trg { get; set; }
-		[CommandValueName("node")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("node")]
+        [DefaultValue("")]
 		public string Node { get; set; }
-		[CommandValueName("pos")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("pos")]
+        [DefaultValue(new float[] {0.0f, 0.0f, 0.0f})]
 		public Vector3 Pos { get; set; }
-		[CommandValueName("isFlip")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isFlip")]
+        [DefaultValue(false)]
 		public bool IsFlip { get; set; }
-		[CommandValueName("isScale")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isScale")]
+        [DefaultValue(false)]
 		public bool IsScale { get; set; }
-		[CommandValueName("isRot")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isRot")]
+        [DefaultValue(false)]
 		public bool IsRot { get; set; }
-		[CommandValueName("forceUpdate")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("forceUpdate")]
+        [DefaultValue(false)]
 		public bool ForceUpdate { get; set; }
-		[CommandValueName("isLoseCam")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("isLoseCam")]
+        [DefaultValue(false)]
 		public bool IsLoseCam { get; set; }
 
-        public SubCameraAnimationTrainer(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            CamType = (SEQ_DEF_TR_CAM?)values.GetValueOrDefault("camType")?.ParseInt() ?? 0;
-            CamFileValue = values.GetValueOrDefault("camFile")?.ParseString() ?? string.Empty;
-            AnmFile = values.GetValueOrDefault("anmFile")?.ParseString() ?? string.Empty;
-            Trg = (SEQ_DEF_TRAINER?)values.GetValueOrDefault("trg")?.ParseInt() ?? 0;
-            Node = values.GetValueOrDefault("node")?.ParseString() ?? string.Empty;
-            Pos = values.GetValueOrDefault("pos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            IsFlip = values.GetValueOrDefault("isFlip")?.ParseBool() ?? false;
-            IsScale = values.GetValueOrDefault("isScale")?.ParseBool() ?? false;
-            IsRot = values.GetValueOrDefault("isRot")?.ParseBool() ?? false;
-            ForceUpdate = values.GetValueOrDefault("forceUpdate")?.ParseBool() ?? false;
-            IsLoseCam = values.GetValueOrDefault("isLoseCam")?.ParseBool() ?? false;
-        }
+        public SubCameraAnimationTrainer(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

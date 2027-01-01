@@ -41,7 +41,7 @@ namespace PokemonSequenceEditor.Forms
         private void InitializeSubCommandFields(EditorSequenceFileCommand command)
         {
             SuspendLayout();
-            var properties = command.SubCommandProperties;
+            var properties = command.Metadata.Parameters.Select(p => p.Property).ToList();
 
             int addedProperties = 0;
 

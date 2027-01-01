@@ -8,6 +8,8 @@ namespace PokemonSequenceEditor.Engine
 {
     public class SequenceEditorEngine
     {
+        private SESDEngine sesdEngine;
+
         private JsonSerializerOptions serializerOptions;
         private JsonSerializerOptions SerializerOptions
         {
@@ -21,12 +23,23 @@ namespace PokemonSequenceEditor.Engine
             }
         }
 
+        public SequenceEditorEngine()
+        {
+            sesdEngine = new SESDEngine();
+        }
+
         public EditorSequenceFile ReadSequenceFileOfType(string path, SequenceFileType type)
         {
             return type switch
             {
-                SequenceFileType.BDSP_WITH_ARRAY => ReadBDSPArraySequenceFileFromJSON(path),
-                SequenceFileType.BDSP_NO_ARRAY => ReadBDSPSequenceFileFromJSON(path),
+                SequenceFileType.BDSP_WITH_ARRAY => ReadBDSPArraySequenceFileFromJSON(path, type),
+                SequenceFileType.BDSP_NO_ARRAY => ReadBDSPSequenceFileFromJSON(path, type),
+                SequenceFileType.SESD_XY => ReadSESDSequenceFileFromBinary(path, type),
+                SequenceFileType.SESD_ORAS => ReadSESDSequenceFileFromBinary(path, type),
+                SequenceFileType.SESD_SM => ReadSESDSequenceFileFromBinary(path, type),
+                SequenceFileType.SESD_USUM => ReadSESDSequenceFileFromBinary(path, type),
+                SequenceFileType.SESD_LGPE => ReadSESDSequenceFileFromBinary(path, type),
+                SequenceFileType.SESD_SWSH => ReadSESDSequenceFileFromBinary(path, type),
                 _ => throw new NotImplementedException("This loading method is not implemented yet."),
             };
         }
@@ -35,20 +48,26 @@ namespace PokemonSequenceEditor.Engine
         {
             switch (type)
             {
-                case SequenceFileType.BDSP_WITH_ARRAY: SaveToBDSPArraySequenceFile(editorFile, path); break;
-                case SequenceFileType.BDSP_NO_ARRAY: SaveToBDSPSequenceFile(editorFile, path); break;
+                case SequenceFileType.BDSP_WITH_ARRAY: SaveToBDSPArraySequenceFile(editorFile, path, type); break;
+                case SequenceFileType.BDSP_NO_ARRAY: SaveToBDSPSequenceFile(editorFile, path, type); break;
+                case SequenceFileType.SESD_XY: SaveToSESDSequenceFile(editorFile, path, type); break;
+                case SequenceFileType.SESD_ORAS: SaveToSESDSequenceFile(editorFile, path, type); break;
+                case SequenceFileType.SESD_SM: SaveToSESDSequenceFile(editorFile, path, type); break;
+                case SequenceFileType.SESD_USUM: SaveToSESDSequenceFile(editorFile, path, type); break;
+                case SequenceFileType.SESD_LGPE: SaveToSESDSequenceFile(editorFile, path, type); break;
+                case SequenceFileType.SESD_SWSH: SaveToSESDSequenceFile(editorFile, path, type); break;
                 default: throw new NotImplementedException("This saving method is not implemented yet.");
             }
         }
 
-        public EditorSequenceFile ReadBDSPSequenceFileFromJSON(string path)
+        public EditorSequenceFile ReadBDSPSequenceFileFromJSON(string path, SequenceFileType type)
         {
             var text = File.ReadAllText(path);
             var bdspFile = JsonSerializer.Deserialize<SequenceFile>(text, SerializerOptions);
-            return ConvertBDSPFileToEditorFile(bdspFile);
+            return ConvertBDSPFileToEditorFile(bdspFile, type);
         }
 
-        private EditorSequenceFile ConvertBDSPFileToEditorFile(SequenceFile bdspFile)
+        private EditorSequenceFile ConvertBDSPFileToEditorFile(SequenceFile bdspFile, SequenceFileType type)
         {
             var editorFile = new EditorSequenceFile();
 
@@ -95,7 +114,7 @@ namespace PokemonSequenceEditor.Engine
 
                 editorGroup.Commands = [.. bdspGroup.Commands.Select(c =>
                 {
-                    var editorCommand = EditorSequenceFileCommand.ConvertFromBDSPCommand(c);
+                    var editorCommand = EditorSequenceFileCommand.ConvertFromBDSPCommand(c, type);
                     editorCommand.Group = editorGroup;
                     return editorCommand;
                 })];
@@ -106,14 +125,14 @@ namespace PokemonSequenceEditor.Engine
             return editorFile;
         }
 
-        public EditorSequenceFile ReadBDSPArraySequenceFileFromJSON(string path)
+        public EditorSequenceFile ReadBDSPArraySequenceFileFromJSON(string path, SequenceFileType type)
         {
             var text = File.ReadAllText(path);
             var bdspFile = JsonSerializer.Deserialize<ArraySequenceFile>(text, SerializerOptions);
-            return ConvertBDSPArrayFileToEditorFile(bdspFile);
+            return ConvertBDSPArrayFileToEditorFile(bdspFile, type);
         }
 
-        private EditorSequenceFile ConvertBDSPArrayFileToEditorFile(ArraySequenceFile bdspFile)
+        private EditorSequenceFile ConvertBDSPArrayFileToEditorFile(ArraySequenceFile bdspFile, SequenceFileType type)
         {
             var editorFile = new EditorSequenceFile();
 
@@ -160,7 +179,7 @@ namespace PokemonSequenceEditor.Engine
 
                 editorGroup.Commands = [.. bdspGroup.Commands.Array.Select(c =>
                 {
-                    var editorCommand = EditorSequenceFileCommand.ConvertFromBDSPArrayCommand(c);
+                    var editorCommand = EditorSequenceFileCommand.ConvertFromBDSPArrayCommand(c, type);
                     editorCommand.Group = editorGroup;
                     return editorCommand;
                 })];
@@ -171,14 +190,19 @@ namespace PokemonSequenceEditor.Engine
             return editorFile;
         }
 
-        public void SaveToBDSPSequenceFile(EditorSequenceFile editorFile, string path)
+        public EditorSequenceFile ReadSESDSequenceFileFromBinary(string path, SequenceFileType type)
+        {
+            return sesdEngine.ReadSESDFile(path, type);
+        }
+
+        public void SaveToBDSPSequenceFile(EditorSequenceFile editorFile, string path, SequenceFileType type)
         {
             using FileStream fs = File.OpenWrite(path);
-            var bdspFile = ConvertEditorFileToBDSPFile(editorFile);
+            var bdspFile = ConvertEditorFileToBDSPFile(editorFile, type);
             JsonSerializer.Serialize(fs, bdspFile, SerializerOptions);
         }
 
-        private SequenceFile ConvertEditorFileToBDSPFile(EditorSequenceFile editorFile)
+        private SequenceFile ConvertEditorFileToBDSPFile(EditorSequenceFile editorFile, SequenceFileType type)
         {
             var bdspFile = new SequenceFile();
 
@@ -244,14 +268,14 @@ namespace PokemonSequenceEditor.Engine
             return bdspFile;
         }
 
-        public void SaveToBDSPArraySequenceFile(EditorSequenceFile editorFile, string path)
+        public void SaveToBDSPArraySequenceFile(EditorSequenceFile editorFile, string path, SequenceFileType type)
         {
             using FileStream fs = File.OpenWrite(path);
-            var bdspFile = ConvertEditorFileToBDSPArrayFile(editorFile);
+            var bdspFile = ConvertEditorFileToBDSPArrayFile(editorFile, type);
             JsonSerializer.Serialize(fs, bdspFile, SerializerOptions);
         }
 
-        private ArraySequenceFile ConvertEditorFileToBDSPArrayFile(EditorSequenceFile editorFile)
+        private ArraySequenceFile ConvertEditorFileToBDSPArrayFile(EditorSequenceFile editorFile, SequenceFileType type)
         {
             var bdspFile = new ArraySequenceFile();
 
@@ -323,6 +347,11 @@ namespace PokemonSequenceEditor.Engine
             }
 
             return bdspFile;
+        }
+
+        public void SaveToSESDSequenceFile(EditorSequenceFile editorFile, string path, SequenceFileType type)
+        {
+            sesdEngine.SaveSESDFile(editorFile, path, type);
         }
     }
 }

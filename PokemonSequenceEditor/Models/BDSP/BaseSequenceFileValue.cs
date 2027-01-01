@@ -1,10 +1,11 @@
-﻿using System.Globalization;
+﻿using PokemonSequenceEditor.Models.Editor;
+using System.Globalization;
 using System.Numerics;
 using System.Text.Json.Serialization;
 
 namespace PokemonSequenceEditor.Models.BDSP
 {
-    public abstract class BaseSequenceFileValue
+    public abstract class BaseSequenceFileValue : ISequenceFileValue
     {
         private static CultureInfo culture_us;
         private static CultureInfo Culture_US

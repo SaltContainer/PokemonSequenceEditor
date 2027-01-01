@@ -1,10 +1,13 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.EffLightShaftSet)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.EffLightShaftSet)]
     public class EffLightShaftSet : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.EffLightShaftSet;
@@ -13,51 +16,76 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("intensity")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("intensity")]
+        [DefaultValue(1.0f)]
 		public float Intensity { get; set; }
-		[CommandValueName("lsColor")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("lsColor")]
+        [DefaultValue(new float[] {1.0f, 1.0f, 1.0f})]
 		public Vector3 LsColor { get; set; }
-		[CommandValueName("srcPos")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("srcPos")]
+        [DefaultValue(new float[] {0.0f, 0.0f, 0.0f})]
 		public Vector3 SrcPos { get; set; }
-		[CommandValueName("length")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("length")]
+        [DefaultValue(1.0f)]
 		public float Length { get; set; }
-		[CommandValueName("glareRatio")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("glareRatio")]
+        [DefaultValue(0.25f)]
 		public float GlareRatio { get; set; }
-		[CommandValueName("attenuation")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("attenuation")]
+        [DefaultValue(1.0f)]
 		public float Attenuation { get; set; }
-		[CommandValueName("noiseMask")]
+        
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("noiseMask")]
+        [DefaultValue(1.0f)]
 		public float NoiseMask { get; set; }
-		[CommandValueName("noiseMaskFrequency")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("noiseMaskFrequency")]
+        [DefaultValue(1.0f)]
 		public float NoiseMaskFrequency { get; set; }
-		[CommandValueName("ringIntensity")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("ringIntensity")]
+        [DefaultValue(0.5f)]
 		public float RingIntensity { get; set; }
-		[CommandValueName("ringOutClr")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("ringOutClr")]
+        [DefaultValue(new float[] {1.0f, 1.0f, 1.0f})]
 		public Vector3 RingOutClr { get; set; }
-		[CommandValueName("ringRadius")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("ringRadius")]
+        [DefaultValue(15.0f)]
 		public float RingRadius { get; set; }
-		[CommandValueName("ringAttenua")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("ringAttenua")]
+        [DefaultValue(0.5f)]
 		public float RingAttenua { get; set; }
-		[CommandValueName("move")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("move")]
+        [DefaultValue(0)]
 		public SEQ_DEF_MOVETYPE Move { get; set; }
-		[CommandValueName("subCamera")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("subCamera")]
+        [DefaultValue(false)]
 		public bool SubCamera { get; set; }
 
-        public EffLightShaftSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Intensity = values.GetValueOrDefault("intensity")?.ParseFloat() ?? 1.0f;
-            LsColor = values.GetValueOrDefault("lsColor")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            SrcPos = values.GetValueOrDefault("srcPos")?.ParseVector3() ?? new Vector3(0.0f, 0.0f, 0.0f);
-            Length = values.GetValueOrDefault("length")?.ParseFloat() ?? 1.0f;
-            GlareRatio = values.GetValueOrDefault("glareRatio")?.ParseFloat() ?? 0.25f;
-            Attenuation = values.GetValueOrDefault("attenuation")?.ParseFloat() ?? 1.0f;
-            NoiseMask = values.GetValueOrDefault("noiseMask")?.ParseFloat() ?? 1.0f;
-            NoiseMaskFrequency = values.GetValueOrDefault("noiseMaskFrequency")?.ParseFloat() ?? 1.0f;
-            RingIntensity = values.GetValueOrDefault("ringIntensity")?.ParseFloat() ?? 0.5f;
-            RingOutClr = values.GetValueOrDefault("ringOutClr")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            RingRadius = values.GetValueOrDefault("ringRadius")?.ParseFloat() ?? 15.0f;
-            RingAttenua = values.GetValueOrDefault("ringAttenua")?.ParseFloat() ?? 0.5f;
-            Move = (SEQ_DEF_MOVETYPE?)values.GetValueOrDefault("move")?.ParseInt() ?? 0;
-            SubCamera = values.GetValueOrDefault("subCamera")?.ParseBool() ?? false;
-        }
+        public EffLightShaftSet(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

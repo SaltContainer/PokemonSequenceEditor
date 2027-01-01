@@ -1,8 +1,10 @@
-﻿using PokemonSequenceEditor.Models.BDSP;
-using PokemonSequenceEditor.Models.Editor.Commands;
+﻿using PokemonSequenceEditor.Models.Attributes;
+using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
 using PokemonSequenceEditor.Models.Unity;
 using PokemonSequenceEditor.Utils;
+using System.ComponentModel;
+using System.Numerics;
 using System.Reflection;
 
 namespace PokemonSequenceEditor.Models.Editor
@@ -18,6 +20,7 @@ namespace PokemonSequenceEditor.Models.Editor
         public int IsActive { get; set; }
         public UnityFileReference CamFile { get; set; }
         public EditorSequenceFileGroup Group { get; set; }
+        public SequenceFileType OriginalType { get; set; }
 
         public abstract CommandNo CommandNo { get; }
         public abstract string Name { get; }
@@ -28,24 +31,11 @@ namespace PokemonSequenceEditor.Models.Editor
         public int FrameCount => EndFrame - StartFrame;
 
         public List<PropertyInfo> SubCommandProperties => [.. GetType().GetProperties().Where(p => !p.DeclaringType.Equals(typeof(EditorSequenceFileCommand)) && !Constants.CommandEditor.IgnoredCommonProperties.Contains(p.Name))];
+        public EditorCommandMetadata Metadata => GetMetadataFromType(GetType(), OriginalType);
 
-        public EditorSequenceFileCommand(SequenceFileCommand bdspCommand)
-        {
-            StartFrame = bdspCommand.StartFrame;
-            EndFrame = bdspCommand.EndFrame;
-            ColR = bdspCommand.ColR;
-            ColG = bdspCommand.ColG;
-            ColB = bdspCommand.ColB;
-            Comment = bdspCommand.Comment;
-            IsActive = bdspCommand.IsActive;
-            CamFile = new UnityFileReference()
-            {
-                FileID = bdspCommand.Macro.CamFile.FileID,
-                PathID = bdspCommand.Macro.CamFile.PathID,
-            };
-        }
+        private static List<Type> SubClasses => [.. typeof(EditorSequenceFileCommand).Assembly.GetTypes().Where(t => t.IsSubclassOf(typeof(EditorSequenceFileCommand)))];
 
-        public EditorSequenceFileCommand(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID)
+        public EditorSequenceFileCommand(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type)
         {
             StartFrame = startFrame;
             EndFrame = endFrame;
@@ -59,525 +49,125 @@ namespace PokemonSequenceEditor.Models.Editor
                 FileID = camFileFileID,
                 PathID = camFilePathID,
             };
+            OriginalType = type;
+
+            SetClassSpecificProperties(values, type);
         }
 
-        public static EditorSequenceFileCommand ConvertFromBDSPCommand(SequenceFileCommand c)
+        private void SetClassSpecificProperties(Dictionary<string, ISequenceFileValue> values, SequenceFileType type)
         {
-            return Make(c.StartFrame, c.EndFrame, c.ColR, c.ColG, c.ColB, c.Comment, c.IsActive, c.Macro.CamFile.FileID, c.Macro.CamFile.PathID, c.Macro.CommandNo, c.Macro.Values.ToDictionary(v => v.Name, v => v as BaseSequenceFileValue));
-        }
+            var metadata = GetMetadataFromType(GetType(), type);
 
-        public static EditorSequenceFileCommand ConvertFromBDSPArrayCommand(ArraySequenceFileCommand c)
-        {
-            return Make(c.StartFrame, c.EndFrame, c.ColR, c.ColG, c.ColB, c.Comment, c.IsActive, c.Macro.CamFile.FileID, c.Macro.CamFile.PathID, c.Macro.CommandNo, c.Macro.Values.Array.ToDictionary(v => v.Name, v => v as BaseSequenceFileValue));
-        }
-
-        public static EditorSequenceFileCommand Make(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values)
-        {
-            return commandNo switch
+            foreach (var param in metadata.Parameters)
             {
-                CommandNo.DummyLabel => new DummyLabel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelPokemon => new LabelPokemon(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonMovePosition => new PokemonMovePosition(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonMoveRelativePoke => new PokemonMoveRelativePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonMoveRelativeTrainer => new PokemonMoveRelativeTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonMoveReset => new PokemonMoveReset(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonMoveResetAll => new PokemonMoveResetAll(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonScale => new PokemonScale(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonScaleNode => new PokemonScaleNode(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonRotate => new PokemonRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonRotatePoke => new PokemonRotatePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonRotateSpecialPos => new PokemonRotateSpecialPos(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonRotateOrder => new PokemonRotateOrder(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonRotateNode => new PokemonRotateNode(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonVisible => new PokemonVisible(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonVisibleOther => new PokemonVisibleOther(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonVisibleAll => new PokemonVisibleAll(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonVisibleShadow => new PokemonVisibleShadow(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonMotion => new PokemonMotion(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonMotionState => new PokemonMotionState(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonMotionStateBool => new PokemonMotionStateBool(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonMotionStateInt => new PokemonMotionStateInt(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonMotionStopResource => new PokemonMotionStopResource(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonAttackMotion => new PokemonAttackMotion(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonSetMotionSpeed => new PokemonSetMotionSpeed(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonIntroMotion => new PokemonIntroMotion(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonHappyMotion => new PokemonHappyMotion(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonEdgeEnable => new PokemonEdgeEnable(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonShaderCol => new PokemonShaderCol(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonShaderFullPower => new PokemonShaderFullPower(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonFollowMode => new PokemonFollowMode(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonSpMoveReset => new PokemonSpMoveReset(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonSpMoveShake => new PokemonSpMoveShake(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonSetOriginScale => new PokemonSetOriginScale(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonSetEnableFloat => new PokemonSetEnableFloat(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonRareEffect => new PokemonRareEffect(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonLookAt => new PokemonLookAt(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonSetEye => new PokemonSetEye(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.GPokemonEffectVisible => new GPokemonEffectVisible(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.GPokemonIntroMotion => new GPokemonIntroMotion(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.GPokemonFieldEffect => new GPokemonFieldEffect(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.GPokemonSetLookAtPosition => new GPokemonSetLookAtPosition(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonSetAnimationConfig => new PokemonSetAnimationConfig(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemontRevertAnimationConfige => new PokemontRevertAnimationConfige(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonChangeAnimationConfig => new PokemonChangeAnimationConfig(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonReplaceAnimationConfig => new PokemonReplaceAnimationConfig(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelCamera => new LabelCamera(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraMovePosition => new CameraMovePosition(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraMoveRelativeCameraSp => new CameraMoveRelativeCameraSp(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraMoveRelativeTrainer => new CameraMoveRelativeTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraMoveRelativePoke => new CameraMoveRelativePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraMoveSpecialPos => new CameraMoveSpecialPos(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraReset => new CameraReset(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraResetFieldAll => new CameraResetFieldAll(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraRotateTrg => new CameraRotateTrg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraRotatePos => new CameraRotatePos(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraRotatePosPoke => new CameraRotatePosPoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraShake => new CameraShake(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraTwist => new CameraTwist(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraAnimationPoke => new CameraAnimationPoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraAnimationPosition => new CameraAnimationPosition(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraAnimationTrainer => new CameraAnimationTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraAnimationDoubleIntro => new CameraAnimationDoubleIntro(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraAnimationSpecialPos => new CameraAnimationSpecialPos(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraAnimationEnd => new CameraAnimationEnd(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraAnimationRotate => new CameraAnimationRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraAnimationScale => new CameraAnimationScale(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraAnimationChangeSpeed => new CameraAnimationChangeSpeed(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraCheckGroundFlg => new CameraCheckGroundFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraNearFarFovSet => new CameraNearFarFovSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelSubCamera => new LabelSubCamera(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraMovePosition => new SubCameraMovePosition(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraMoveRelativeCameraSp => new SubCameraMoveRelativeCameraSp(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraMoveRelativeTrainer => new SubCameraMoveRelativeTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraMoveRelativePoke => new SubCameraMoveRelativePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraMoveSpecialPos => new SubCameraMoveSpecialPos(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraReset => new SubCameraReset(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraResetFieldAll => new SubCameraResetFieldAll(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraRotateTrg => new SubCameraRotateTrg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraRotatePos => new SubCameraRotatePos(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraRotatePosPoke => new SubCameraRotatePosPoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraShake => new SubCameraShake(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraTwist => new SubCameraTwist(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraAnimationPoke => new SubCameraAnimationPoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraAnimationPosition => new SubCameraAnimationPosition(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraAnimationTrainer => new SubCameraAnimationTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraAnimationDoubleIntro => new SubCameraAnimationDoubleIntro(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraAnimationSpecialPos => new SubCameraAnimationSpecialPos(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraAnimationEnd => new SubCameraAnimationEnd(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraAnimationRotate => new SubCameraAnimationRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraAnimationScale => new SubCameraAnimationScale(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraAnimationChangeSpeed => new SubCameraAnimationChangeSpeed(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraCheckGroundFlg => new SubCameraCheckGroundFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SubCameraNearFarFovSet => new SubCameraNearFarFovSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelParticle => new LabelParticle(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleCreate => new ParticleCreate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleStop => new ParticleStop(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleDelete => new ParticleDelete(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleMovePosition => new ParticleMovePosition(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleMoveRelativePoke => new ParticleMoveRelativePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleMoveSpecialPos => new ParticleMoveSpecialPos(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleMoveRelativeModel => new ParticleMoveRelativeModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleMoveRelativeTrainer => new ParticleMoveRelativeTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleMoveRelativeParticle => new ParticleMoveRelativeParticle(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleScale => new ParticleScale(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleRotate => new ParticleRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleRotatePoke => new ParticleRotatePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleRotateTrainer => new ParticleRotateTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleRotateOffset => new ParticleRotateOffset(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleLengthScale => new ParticleLengthScale(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleFollowModel => new ParticleFollowModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleFollowPoke => new ParticleFollowPoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleFollowPokeNodeName => new ParticleFollowPokeNodeName(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleFollowTrainer => new ParticleFollowTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleSetAutoRotate => new ParticleSetAutoRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticlCameraAutoRotate => new ParticlCameraAutoRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleLightDir => new ParticleLightDir(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleSpMoveReset => new ParticleSpMoveReset(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleSpMoveShake => new ParticleSpMoveShake(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelModel => new LabelModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelCreate => new ModelCreate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelCreateBall => new ModelCreateBall(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelCreateGBall => new ModelCreateGBall(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelDelete => new ModelDelete(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelMovePosition => new ModelMovePosition(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelMoveRelativePoke => new ModelMoveRelativePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelMoveSpecialPos => new ModelMoveSpecialPos(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelMoveRelativeTrainer => new ModelMoveRelativeTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelScale => new ModelScale(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelRotate => new ModelRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelRotatePoke => new ModelRotatePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelRotateTrainer => new ModelRotateTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelRotateOffset => new ModelRotateOffset(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelLengthScale => new ModelLengthScale(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelVisible => new ModelVisible(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelFollowModel => new ModelFollowModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelFollowPoke => new ModelFollowPoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelFollowPokeNodeName => new ModelFollowPokeNodeName(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelFollowTrainer => new ModelFollowTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelAttachTrainer => new ModelAttachTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelSetAutoRotate => new ModelSetAutoRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelAutoCameraRotate => new ModelAutoCameraRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelSetConstantColor => new ModelSetConstantColor(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelLightDir => new ModelLightDir(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelSetVectorParam => new ModelSetVectorParam(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelSetFloatParam => new ModelSetFloatParam(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelSetBoolParam => new ModelSetBoolParam(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelSetAnimation => new ModelSetAnimation(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelSetAnimationConfig => new ModelSetAnimationConfig(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelAnimationStop => new ModelAnimationStop(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelSetAnimationSpeed => new ModelSetAnimationSpeed(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelCahngeAnimationState => new ModelCahngeAnimationState(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelReplaceTexture => new ModelReplaceTexture(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelReplaceTextureTrainer => new ModelReplaceTextureTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelSpMoveReset => new ModelSpMoveReset(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelSpMoveShake => new ModelSpMoveShake(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelOldSound => new LabelOldSound(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.OldSoundPostEvent => new OldSoundPostEvent(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.OldSoundSetState => new OldSoundSetState(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.OldSoundPostTrigger => new OldSoundPostTrigger(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.OldSoundSetSwitch => new OldSoundSetSwitch(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.OldSoundSetRTPC => new OldSoundSetRTPC(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.OldSoundLoadBank => new OldSoundLoadBank(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.OldSoundFinishCheckInvalid => new OldSoundFinishCheckInvalid(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.OldSoundPokePinchFlg => new OldSoundPokePinchFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelOld3DSound => new LabelOld3DSound(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DSoundCreate => new Old3DSoundCreate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DSoundDelete => new Old3DSoundDelete(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DSoundPostEvent => new Old3DSoundPostEvent(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DSoundPostTrigger => new Old3DSoundPostTrigger(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DSoundSetSwitch => new Old3DSoundSetSwitch(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DSoundSetRTPC => new Old3DSoundSetRTPC(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DSoundMovePosition => new Old3DSoundMovePosition(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DSoundMoveSpecialPos => new Old3DSoundMoveSpecialPos(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DSoundMoveRelativePoke => new Old3DSoundMoveRelativePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DSoundMoveRelativeTrainer => new Old3DSoundMoveRelativeTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DSoundFollowModel => new Old3DSoundFollowModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DSoundFollowPoke => new Old3DSoundFollowPoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DSoundAttachTrainer => new Old3DSoundAttachTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DSoundPlayVoice => new Old3DSoundPlayVoice(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DSoundPlayPokeVoice => new Old3DSoundPlayPokeVoice(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Old3DPokeSoundPlayVoice => new Old3DPokeSoundPlayVoice(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelDisp => new LabelDisp(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.GaugeDisp => new GaugeDisp(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.GaugeDispAll => new GaugeDispAll(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.GaugeDamage => new GaugeDamage(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.BallBarDisp => new BallBarDisp(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.HitBack => new HitBack(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerNameUI => new TrainerNameUI(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.UIFogSet => new UIFogSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelEffectSp => new LabelEffectSp(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffDispBg => new EffDispBg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffBackGroundLightDirection => new EffBackGroundLightDirection(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffBackGroundLightColor => new EffBackGroundLightColor(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffBackGroundChangeAnimState => new EffBackGroundChangeAnimState(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffBackGroundTrgChangeAnimState => new EffBackGroundTrgChangeAnimState(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffSpFadeIn => new EffSpFadeIn(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffSpFadeOut => new EffSpFadeOut(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffLightDirection => new EffLightDirection(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffCharaLightDirection => new EffCharaLightDirection(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffCharaLightEnv => new EffCharaLightEnv(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffCharaLightFile => new EffCharaLightFile(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffPokeLightDirection => new EffPokeLightDirection(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LightDirectionControl => new LightDirectionControl(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffGlareControl => new EffGlareControl(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelCluster => new LabelCluster(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterCreate => new ClusterCreate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterCreateEffect => new ClusterCreateEffect(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterMovePosition => new ClusterMovePosition(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterMoveRelativePoke => new ClusterMoveRelativePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterMoveSpecialPos => new ClusterMoveSpecialPos(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterScale => new ClusterScale(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterRotate => new ClusterRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterRotatePoke => new ClusterRotatePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterSpeedDiffuse => new ClusterSpeedDiffuse(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterSpeedDir => new ClusterSpeedDir(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterAccelGravity => new ClusterAccelGravity(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterStartScale => new ClusterStartScale(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterStartRotate => new ClusterStartRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterAnimeScale => new ClusterAnimeScale(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterAnimeRotate => new ClusterAnimeRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterSetRefrect => new ClusterSetRefrect(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterSetSpawnTime => new ClusterSetSpawnTime(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ClusterSetChild => new ClusterSetChild(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelVibration => new LabelVibration(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.VibrationPlay => new VibrationPlay(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.VibrationLoad => new VibrationLoad(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelTrainer => new LabelTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerMove => new TrainerMove(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerMoveRelativePoke => new TrainerMoveRelativePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerMoveRelativeTrainer => new TrainerMoveRelativeTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerMoveReset => new TrainerMoveReset(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerMoveResetAll => new TrainerMoveResetAll(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerRotate => new TrainerRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerDisp => new TrainerDisp(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerDispAll => new TrainerDispAll(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerDispOther => new TrainerDispOther(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerDispShadow => new TrainerDispShadow(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerChangeMotion => new TrainerChangeMotion(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerChangeMotionInt => new TrainerChangeMotionInt(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerChangeMotionBool => new TrainerChangeMotionBool(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerChangeMotionResource => new TrainerChangeMotionResource(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerChangeMotionKisekae => new TrainerChangeMotionKisekae(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerChangeMotionSpeed => new TrainerChangeMotionSpeed(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerSetMotionFrame => new TrainerSetMotionFrame(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerEdgeEnable => new TrainerEdgeEnable(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerSetAnimationConfig => new TrainerSetAnimationConfig(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerRevertAnimationConfige => new TrainerRevertAnimationConfige(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TrainerSetEyeBlinkFlg => new TrainerSetEyeBlinkFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelSpecial => new LabelSpecial(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialAllReset => new SpecialAllReset(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.MessageDispStd => new MessageDispStd(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.MessageDispSet => new MessageDispSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.MessageDispTalk => new MessageDispTalk(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.MessageDispSelect => new MessageDispSelect(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.MessageHide => new MessageHide(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.MessageWazaStart => new MessageWazaStart(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialQuizResult => new SpecialQuizResult(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialWaitSequence => new SpecialWaitSequence(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialSyncDemoFade => new SpecialSyncDemoFade(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialChangeWeather => new SpecialChangeWeather(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialChangePokemon => new SpecialChangePokemon(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialTameVisible => new SpecialTameVisible(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialMigawariVisible => new SpecialMigawariVisible(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialMigawariVisibleZenryoku => new SpecialMigawariVisibleZenryoku(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialChainAttakDefine => new SpecialChainAttakDefine(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialChangeReferencePokemon => new SpecialChangeReferencePokemon(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialChangePokemonFromSimpleParam => new SpecialChangePokemonFromSimpleParam(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialFieldEffectCreate => new SpecialFieldEffectCreate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialDeleteCamera => new SpecialDeleteCamera(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialDeleteParticle => new SpecialDeleteParticle(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialDeleteModel => new SpecialDeleteModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialDeleteModelAnime => new SpecialDeleteModelAnime(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialDeleteKisekaeAnime => new SpecialDeleteKisekaeAnime(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialFesTrainerSetup => new SpecialFesTrainerSetup(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.MessageDispSFes => new MessageDispSFes(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialLoadTrainer => new SpecialLoadTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialDeleteTrainer => new SpecialDeleteTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialAutoPilotSetEnable => new SpecialAutoPilotSetEnable(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialAutoPilotTrigger => new SpecialAutoPilotTrigger(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialTutorialUISelect => new SpecialTutorialUISelect(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialTutorialUIBag => new SpecialTutorialUIBag(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialCheckHitCameraAABBFlg => new SpecialCheckHitCameraAABBFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialRenderPathVisible => new SpecialRenderPathVisible(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialPokemonRenderVisible => new SpecialPokemonRenderVisible(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialTrainerRenderVisible => new SpecialTrainerRenderVisible(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialObjectRenderVisible => new SpecialObjectRenderVisible(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialSetTimeZone => new SpecialSetTimeZone(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SpecialDynamicResolution => new SpecialDynamicResolution(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelRotom => new LabelRotom(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.RotomStartEvent => new RotomStartEvent(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.RotomStartMessage => new RotomStartMessage(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.RotomDelete => new RotomDelete(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.BugFixLabel => new BugFixLabel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.VsDemoDisp => new VsDemoDisp(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffShadowBox => new EffShadowBox(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PokemonDisableSleepEye => new PokemonDisableSleepEye(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TestLabel => new TestLabel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.TestSpecialCommand => new TestSpecialCommand(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelBelugaSound => new LabelBelugaSound(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.BelugaSoundPlaySe => new BelugaSoundPlaySe(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.BelugaSoundPlaySeVersion => new BelugaSoundPlaySeVersion(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.BelugaSoundAddEvent => new BelugaSoundAddEvent(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.BelugaSoundLoadBank => new BelugaSoundLoadBank(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.BelugaSoundPlayVoice => new BelugaSoundPlayVoice(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SoundBelugaMovePosition => new SoundBelugaMovePosition(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SoundBelugaMoveRelativePoke => new SoundBelugaMoveRelativePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SoundBelugaMoveSpecialPos => new SoundBelugaMoveSpecialPos(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SoundBelugaFollowPoke => new SoundBelugaFollowPoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SoundBelugaFollowObj => new SoundBelugaFollowObj(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SoundBelugaAutoCameraRotate => new SoundBelugaAutoCameraRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelOld => new LabelOld(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffSpBackColFlg => new EffSpBackColFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffSpBackColSet => new EffSpBackColSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffRadialBlurFlg => new EffRadialBlurFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffRadialBlurSet => new EffRadialBlurSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffFeedbackEffectFlg => new EffFeedbackEffectFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffFeedbackEffectSet => new EffFeedbackEffectSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffLensDistortionFlg => new EffLensDistortionFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffLensDistortionSet => new EffLensDistortionSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffStencilBufferEnable => new EffStencilBufferEnable(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffStencilBufferDisable => new EffStencilBufferDisable(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleColorChange => new ParticleColorChange(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleShaderParam => new ParticleShaderParam(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.RaidWallGaugeVisible => new RaidWallGaugeVisible(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.RaidWallGaugeUpdate => new RaidWallGaugeUpdate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SplitScreenEnable => new SplitScreenEnable(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffColorCorrectionFlg => new EffColorCorrectionFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffColorCorrectionSet => new EffColorCorrectionSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffMagnificationFlg => new EffMagnificationFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffMagnificationSet => new EffMagnificationSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffColorVignetteFlg => new EffColorVignetteFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffColorVignetteSet => new EffColorVignetteSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffFogFlg => new EffFogFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffFogSet => new EffFogSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffFixParamSetVector => new EffFixParamSetVector(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffFixParamRemoveVector => new EffFixParamRemoveVector(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffFixParamSetFloat => new EffFixParamSetFloat(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffFixParamRemoveFloat => new EffFixParamRemoveFloat(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffFixParamSetBool => new EffFixParamSetBool(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffFixParamRemoveBool => new EffFixParamRemoveBool(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffFixParamSaveVector => new EffFixParamSaveVector(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffFixParamSaveFloat => new EffFixParamSaveFloat(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffFixParamSaveBool => new EffFixParamSaveBool(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffLightShaftFlg => new EffLightShaftFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffLightShaftSet => new EffLightShaftSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffLightGhostFlg => new EffLightGhostFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffLightGhostSet => new EffLightGhostSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffDepthOfFieldFlg => new EffDepthOfFieldFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffDepthOfFieldSet => new EffDepthOfFieldSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffCascadeLevelSetModel => new EffCascadeLevelSetModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.EffShadowBoxSet => new EffShadowBoxSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelOtherModel => new LabelOtherModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.OtherModelCreate => new OtherModelCreate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.OtherModelMovePosition => new OtherModelMovePosition(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.OtherModelScaleNode => new OtherModelScaleNode(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.OtherModelRotatePoke => new OtherModelRotatePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.OtherModelVisible => new OtherModelVisible(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.OtherModelMotionState => new OtherModelMotionState(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.OtherModelFollowMode => new OtherModelFollowMode(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.CameraMoveRelativeOtherModel => new CameraMoveRelativeOtherModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleMoveRelativeOtherModel => new ParticleMoveRelativeOtherModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ParticleFollowOtherModel => new ParticleFollowOtherModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelMoveRelativeOtherModel => new ModelMoveRelativeOtherModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ModelFollowOtherModelNodeName => new ModelFollowOtherModelNodeName(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprDummyLabel => new DprDummyLabel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelDprPokemon => new LabelDprPokemon(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprPokemonMoveReset => new DprPokemonMoveReset(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprPokemonMoveResetAll => new DprPokemonMoveResetAll(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprPokemonMotionIndex => new DprPokemonMotionIndex(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprPokemonUndiscoveredSet => new DprPokemonUndiscoveredSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprPokemonVisibleOther => new DprPokemonVisibleOther(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprPokemonRateMotion => new DprPokemonRateMotion(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprPokemonWaitBEnable => new DprPokemonWaitBEnable(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelDprTrainer => new LabelDprTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprTrainerMoveReset => new DprTrainerMoveReset(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprTrainerMoveResetAll => new DprTrainerMoveResetAll(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprTrainerChangeMotionIndex => new DprTrainerChangeMotionIndex(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprTrainerChangeMotionThrowBall => new DprTrainerChangeMotionThrowBall(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprTrainerScale => new DprTrainerScale(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelDprCamera => new LabelDprCamera(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprCameraMovePosition => new DprCameraMovePosition(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprCameraRotate => new DprCameraRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprCameraLookAtPokemon => new DprCameraLookAtPokemon(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprCameraLookAtTrainer => new DprCameraLookAtTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprCameraLookAtPath => new DprCameraLookAtPath(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprCameraGroundCheckFlg => new DprCameraGroundCheckFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprCameraRotationFreeze => new DprCameraRotationFreeze(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprCameraMovePositionBezier => new DprCameraMovePositionBezier(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprCameraMoveRelativeTrainer => new DprCameraMoveRelativeTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprCameraMoveRelativeModel => new DprCameraMoveRelativeModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprCameraAnimationTrainer => new DprCameraAnimationTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprCameraAnimation => new DprCameraAnimation(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprSetCameraTargetPos => new DprSetCameraTargetPos(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprSetDOFSensorScale => new DprSetDOFSensorScale(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprDispTrainerReflection => new DprDispTrainerReflection(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelDprParticle => new LabelDprParticle(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprParticleHide => new DprParticleHide(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprParticleMoveRelativeModel => new DprParticleMoveRelativeModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprParticleMoveRelativeTrainer => new DprParticleMoveRelativeTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprParticleFollowTrainer => new DprParticleFollowTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprParticleFollowModel => new DprParticleFollowModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprParticleMultiplyColorSet => new DprParticleMultiplyColorSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprParticleCreateSeal => new DprParticleCreateSeal(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprParticleCreateCutSceneTrainer => new DprParticleCreateCutSceneTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelDprModel => new LabelDprModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprModelAnimationPlayIndex => new DprModelAnimationPlayIndex(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprModelFollowModel => new DprModelFollowModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprModelFollowModelMove => new DprModelFollowModelMove(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprModelAttachTrainer => new DprModelAttachTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprModelParticlePlay => new DprModelParticlePlay(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprModelParticleStop => new DprModelParticleStop(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelSound => new LabelSound(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SoundPostEvent => new SoundPostEvent(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SoundSetState => new SoundSetState(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SoundPostTrigger => new SoundPostTrigger(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SoundSetSwitch => new SoundSetSwitch(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SoundSetRTPC => new SoundSetRTPC(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SoundLoadBank => new SoundLoadBank(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SoundFinishCheckInvalid => new SoundFinishCheckInvalid(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.SoundPokePinchFlg => new SoundPokePinchFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelSound3D => new LabelSound3D(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DCreate => new Sound3DCreate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DDelete => new Sound3DDelete(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DPostEvent => new Sound3DPostEvent(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DPostTrigger => new Sound3DPostTrigger(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DSetSwitch => new Sound3DSetSwitch(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DSetRTPC => new Sound3DSetRTPC(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DMovePosition => new Sound3DMovePosition(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DMoveSpecialPos => new Sound3DMoveSpecialPos(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DMoveRelativePoke => new Sound3DMoveRelativePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DMoveRelativeTrainer => new Sound3DMoveRelativeTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DFollowModel => new Sound3DFollowModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DFollowPoke => new Sound3DFollowPoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DAttachTrainer => new Sound3DAttachTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DPlayVoice => new Sound3DPlayVoice(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DPlayPokeVoice => new Sound3DPlayPokeVoice(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.Sound3DPlayPokeVoiceObject => new Sound3DPlayPokeVoiceObject(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelDispUI => new LabelDispUI(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DispUIBallBar => new DispUIBallBar(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelDprEffectSp => new LabelDprEffectSp(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DispEffectSpBackgroundTranslate => new DispEffectSpBackgroundTranslate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DispEffectDispBackGroundTrg => new DispEffectDispBackGroundTrg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DispEffectDispBackGroundAll => new DispEffectDispBackGroundAll(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DispEffectSpEnvironmentLightDir => new DispEffectSpEnvironmentLightDir(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DispEffectSpEnvironmentCharacterColorSet => new DispEffectSpEnvironmentCharacterColorSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DispEffectSpEnvironmentPokemonColorSet => new DispEffectSpEnvironmentPokemonColorSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DispCloudShadow => new DispCloudShadow(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelPostEffect => new LabelPostEffect(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PostEffectDepthOfFieldFlg => new PostEffectDepthOfFieldFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PostEffectDepthOfFieldSet => new PostEffectDepthOfFieldSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PostEffectColorGradingFlg => new PostEffectColorGradingFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PostEffectColorGradingSet => new PostEffectColorGradingSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PostEffectRadialBlurFlg => new PostEffectRadialBlurFlg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.PostEffectRadialBlurSet => new PostEffectRadialBlurSet(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelDprMessageDisp => new LabelDprMessageDisp(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.DprMessageDispTrainerTalk => new DprMessageDispTrainerTalk(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelUniQualitySettings => new LabelUniQualitySettings(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.UniQualitySettingsShadow => new UniQualitySettingsShadow(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelContestPoke => new LabelContestPoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestPokemonActive => new ContestPokemonActive(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestPokemonMovePosition => new ContestPokemonMovePosition(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestPokemonMoveRelativePoke => new ContestPokemonMoveRelativePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestPokemonIntroMotion => new ContestPokemonIntroMotion(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestPokemonMotionIndex => new ContestPokemonMotionIndex(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestUserPokemonAttackMotion => new ContestUserPokemonAttackMotion(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestPokemonMoveReset => new ContestPokemonMoveReset(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestPokemonRotatePoke => new ContestPokemonRotatePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestPokemonSpMoveReset => new ContestPokemonSpMoveReset(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestPokemonSpMoveShake => new ContestPokemonSpMoveShake(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestPokemonSetMotionSpeed => new ContestPokemonSetMotionSpeed(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestPokemonMovePositionRelativeStage => new ContestPokemonMovePositionRelativeStage(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestPokemonRotate => new ContestPokemonRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestPokemonScale => new ContestPokemonScale(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelContestModel => new LabelContestModel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestDprModelAnimationPlayIndex => new ContestDprModelAnimationPlayIndex(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestModelScale => new ContestModelScale(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestModelCreateBall => new ContestModelCreateBall(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestModelAttachTrainer => new ContestModelAttachTrainer(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestModelChangeAnimationState => new ContestModelChangeAnimationState(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestModelRotate => new ContestModelRotate(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelContestFx => new LabelContestFx(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestSwitchMonitor => new ContestSwitchMonitor(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestEmitBalloutFx => new ContestEmitBalloutFx(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestEmitVisualHeart => new ContestEmitVisualHeart(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelContestMsg => new LabelContestMsg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestShowMsg => new ContestShowMsg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestCloseMsg => new ContestCloseMsg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestShowOpeningMsg => new ContestShowOpeningMsg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestShowIntroductionMsg => new ContestShowIntroductionMsg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestShowWazaAppealMsg => new ContestShowWazaAppealMsg(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelContestCamera => new LabelContestCamera(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestCameraMoveRelativePoke => new ContestCameraMoveRelativePoke(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestCameraMoveRelativeStage => new ContestCameraMoveRelativeStage(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelContestSpEffect => new LabelContestSpEffect(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestLaunchUserWaza => new ContestLaunchUserWaza(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestCaptureScene => new ContestCaptureScene(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestHideDanceUI => new ContestHideDanceUI(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestHensin => new ContestHensin(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.LabelContestSound => new LabelContestSound(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                CommandNo.ContestPlaySE => new ContestPlaySE(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-                _ => new TestLabel(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, commandNo, values),
-            };
+                // Set default value first (Vector3 has to be parsed from a float array)
+                if (param.Property.PropertyType.Equals(typeof(Vector3)))
+                {
+                    var floatArr = (float[])param.DefaultValue;
+                    param.Property.SetValue(this, new Vector3(floatArr[0], floatArr[1], floatArr[2]));
+                }
+                else
+                {
+                    param.Property.SetValue(this, param.DefaultValue);
+                }
+
+                // If value is not in dict, ignore
+                if (!values.TryGetValue(param.ParameterName, out var valObj))
+                    continue;
+
+                // If it's a supported type and can be parsed, set the actual value
+                if (param.Property.PropertyType.Equals(typeof(string)))
+                {
+                    var val = valObj?.ParseString();
+                    if (val != null) param.Property.SetValue(this, val);
+                }
+                else if (param.Property.PropertyType.Equals(typeof(int)))
+                {
+                    var val = valObj?.ParseInt();
+                    if (val != null) param.Property.SetValue(this, val);
+                }
+                else if (param.Property.PropertyType.Equals(typeof(Vector3)))
+                {
+                    var val = valObj?.ParseVector3();
+                    if (val != null) param.Property.SetValue(this, val);
+                }
+                else if (param.Property.PropertyType.Equals(typeof(float)))
+                {
+                    var val = valObj?.ParseFloat();
+                    if (val != null) param.Property.SetValue(this, val);
+                }
+                else if (param.Property.PropertyType.Equals(typeof(bool)))
+                {
+                    var val = valObj?.ParseBool();
+                    if (val != null) param.Property.SetValue(this, val);
+                }
+                else if (param.Property.PropertyType.Equals(typeof(bool[])))
+                {
+                    var val = valObj?.ParseBoolArray();
+                    if (val != null) param.Property.SetValue(this, val);
+                }
+                else if (param.Property.PropertyType.IsEnum)
+                {
+                    var val = valObj?.ParseInt();
+                    if (val != null) param.Property.SetValue(this, val);
+                }
+            }
+        }
+
+        private static List<PropertyInfo> GetClassSpecificProperties(Type klass)
+        {
+            return [.. klass.GetProperties().Where(p => !p.DeclaringType.Equals(typeof(EditorSequenceFileCommand)) && !Constants.CommandEditor.IgnoredCommonProperties.Contains(p.Name))];
+        }
+
+        private static Type GetClassFromID(SequenceFileType type, long id)
+        {
+            var validClasses = SubClasses.Where(c => c.GetCustomAttribute<ValidForFileTypeAttribute>().FileTypes.Contains(type));
+            var foundClass = validClasses.Select(c => (c, c.GetCustomAttributes<CommandMetadataAttribute>().First(a => a.Type == type)))
+                .FirstOrDefault(ca => ca.Item2.ID == id, (null, null));
+
+            if (foundClass.c == null)
+                return null;
+
+            return foundClass.c;
+        }
+
+        public static EditorCommandMetadata GetMetadataFromID(SequenceFileType type, long id)
+        {
+            return GetMetadataFromType(GetClassFromID(type, id), type);
+        }
+
+        public static EditorCommandMetadata GetMetadataFromType(Type klass, SequenceFileType type)
+        {
+            if (klass.GetCustomAttribute<ValidForFileTypeAttribute>().FileTypes.Contains(type))
+                return new EditorCommandMetadata()
+                {
+                    CommandID = klass.GetCustomAttributes<CommandMetadataAttribute>().FirstOrDefault(a => a.Type == type)?.ID ?? 0,
+                    Type = type,
+                    Parameters = [.. GetClassSpecificProperties(klass).Where(p => p.GetCustomAttribute<ValidForFileTypeAttribute>().FileTypes.Contains(type))
+                        .Select(p => new EditorParameterMetadata()
+                        {
+                            ParameterName = p.GetCustomAttribute<CommandValueNameAttribute>().Name,
+                            Property = p,
+                            ByteSize = p.GetCustomAttribute<CommandParameterByteSizeAttribute>()?.ByteSize ?? -1,
+                            DefaultValue = p.GetCustomAttribute<DefaultValueAttribute>()?.Value,
+                        })],
+                };
+            else
+                return null;
+        }
+
+        public static EditorSequenceFileCommand ConvertFromBDSPCommand(SequenceFileCommand c, SequenceFileType type)
+        {
+            var klass = GetClassFromID(type, (long)c.Macro.CommandNo);
+            var obj = Activator.CreateInstance(klass, [c.StartFrame, c.EndFrame, c.ColR, c.ColG, c.ColB, c.Comment, c.IsActive, c.Macro.CamFile.FileID, c.Macro.CamFile.PathID, c.Macro.Values.ToDictionary(v => v.Name, v => v as ISequenceFileValue), type]);
+            return obj as EditorSequenceFileCommand;
+        }
+
+        public static EditorSequenceFileCommand ConvertFromBDSPArrayCommand(ArraySequenceFileCommand c, SequenceFileType type)
+        {
+            var klass = GetClassFromID(type, (long)c.Macro.CommandNo);
+            var obj = Activator.CreateInstance(klass, [c.StartFrame, c.EndFrame, c.ColR, c.ColG, c.ColB, c.Comment, c.IsActive, c.Macro.CamFile.FileID, c.Macro.CamFile.PathID, c.Macro.Values.Array.ToDictionary(v => v.Name, v => v as ISequenceFileValue), type]);
+            return obj as EditorSequenceFileCommand;
         }
     }
 }

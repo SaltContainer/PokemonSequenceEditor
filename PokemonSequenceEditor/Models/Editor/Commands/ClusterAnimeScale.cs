@@ -1,10 +1,13 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ClusterAnimeScale)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ClusterAnimeScale)]
     public class ClusterAnimeScale : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.ClusterAnimeScale;
@@ -13,39 +16,56 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[CommandValueName("frame1")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("frame1")]
+        [DefaultValue(-1)]
 		public int Frame1 { get; set; }
-		[CommandValueName("scale1")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("scale1")]
+        [DefaultValue(new float[] {1.0f, 1.0f, 1.0f})]
 		public Vector3 Scale1 { get; set; }
-		[CommandValueName("frame2")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("frame2")]
+        [DefaultValue(-1)]
 		public int Frame2 { get; set; }
-		[CommandValueName("scale2")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("scale2")]
+        [DefaultValue(new float[] {1.0f, 1.0f, 1.0f})]
 		public Vector3 Scale2 { get; set; }
-		[CommandValueName("frame3")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("frame3")]
+        [DefaultValue(-1)]
 		public int Frame3 { get; set; }
-		[CommandValueName("scale3")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("scale3")]
+        [DefaultValue(new float[] {1.0f, 1.0f, 1.0f})]
 		public Vector3 Scale3 { get; set; }
-		[CommandValueName("frame4")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("frame4")]
+        [DefaultValue(-1)]
 		public int Frame4 { get; set; }
-		[CommandValueName("scale4")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("scale4")]
+        [DefaultValue(new float[] {1.0f, 1.0f, 1.0f})]
 		public Vector3 Scale4 { get; set; }
-		[CommandValueName("frame5")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("frame5")]
+        [DefaultValue(-1)]
 		public int Frame5 { get; set; }
-		[CommandValueName("scale5")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("scale5")]
+        [DefaultValue(new float[] {1.0f, 1.0f, 1.0f})]
 		public Vector3 Scale5 { get; set; }
 
-        public ClusterAnimeScale(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Frame1 = values.GetValueOrDefault("frame1")?.ParseInt() ?? -1;
-            Scale1 = values.GetValueOrDefault("scale1")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            Frame2 = values.GetValueOrDefault("frame2")?.ParseInt() ?? -1;
-            Scale2 = values.GetValueOrDefault("scale2")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            Frame3 = values.GetValueOrDefault("frame3")?.ParseInt() ?? -1;
-            Scale3 = values.GetValueOrDefault("scale3")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            Frame4 = values.GetValueOrDefault("frame4")?.ParseInt() ?? -1;
-            Scale4 = values.GetValueOrDefault("scale4")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-            Frame5 = values.GetValueOrDefault("frame5")?.ParseInt() ?? -1;
-            Scale5 = values.GetValueOrDefault("scale5")?.ParseVector3() ?? new Vector3(1.0f, 1.0f, 1.0f);
-        }
+        public ClusterAnimeScale(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

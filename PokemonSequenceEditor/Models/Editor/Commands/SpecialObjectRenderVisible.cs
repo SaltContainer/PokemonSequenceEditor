@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.SpecialObjectRenderVisible)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.SpecialObjectRenderVisible)]
     public class SpecialObjectRenderVisible : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.SpecialObjectRenderVisible;
@@ -12,21 +15,26 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "";
         public override string PreFunc => "";
 
-		[CommandValueName("trgRender")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("trgRender")]
+        [DefaultValue(0)]
 		public SEQ_DEF_RENDERER_TYPE TrgRender { get; set; }
-		[CommandValueName("background")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("background")]
+        [DefaultValue(false)]
 		public bool Background { get; set; }
-		[CommandValueName("fieldEff")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("fieldEff")]
+        [DefaultValue(false)]
 		public bool FieldEff { get; set; }
-		[CommandValueName("groundEff")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("groundEff")]
+        [DefaultValue(false)]
 		public bool GroundEff { get; set; }
 
-        public SpecialObjectRenderVisible(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            TrgRender = (SEQ_DEF_RENDERER_TYPE?)values.GetValueOrDefault("trgRender")?.ParseInt() ?? 0;
-            Background = values.GetValueOrDefault("background")?.ParseBool() ?? false;
-            FieldEff = values.GetValueOrDefault("fieldEff")?.ParseBool() ?? false;
-            GroundEff = values.GetValueOrDefault("groundEff")?.ParseBool() ?? false;
-        }
+        public SpecialObjectRenderVisible(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }

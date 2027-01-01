@@ -1,9 +1,12 @@
 using PokemonSequenceEditor.Models.Attributes;
-using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ClusterSetRefrect)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ClusterSetRefrect)]
     public class ClusterSetRefrect : EditorSequenceFileCommand
     {
         public override CommandNo CommandNo => CommandNo.ClusterSetRefrect;
@@ -12,24 +15,31 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[CommandValueName("pos")]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("pos")]
+        [DefaultValue(0.0f)]
 		public float Pos { get; set; }
-		[CommandValueName("relative")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("relative")]
+        [DefaultValue(false)]
 		public bool Relative { get; set; }
-		[CommandValueName("refDir")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("refDir")]
+        [DefaultValue(0)]
 		public CLUSTER_POS_PLANE RefDir { get; set; }
-		[CommandValueName("refAct")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("refAct")]
+        [DefaultValue(0)]
 		public CLUSTER_REFRECT RefAct { get; set; }
-		[CommandValueName("brake")]
+
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+        [CommandValueName("brake")]
+        [DefaultValue(1.0f)]
 		public float Brake { get; set; }
 
-        public ClusterSetRefrect(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, CommandNo commandNo, Dictionary<string, BaseSequenceFileValue> values) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID)
-        {
-            Pos = values.GetValueOrDefault("pos")?.ParseFloat() ?? 0.0f;
-            Relative = values.GetValueOrDefault("relative")?.ParseBool() ?? false;
-            RefDir = (CLUSTER_POS_PLANE?)values.GetValueOrDefault("refDir")?.ParseInt() ?? 0;
-            RefAct = (CLUSTER_REFRECT?)values.GetValueOrDefault("refAct")?.ParseInt() ?? 0;
-            Brake = values.GetValueOrDefault("brake")?.ParseFloat() ?? 1.0f;
-        }
+        public ClusterSetRefrect(int startFrame, int endFrame, byte colR, byte colG, byte colB, string comment, int isActive, long camFileFileID, long camFilePathID, Dictionary<string, ISequenceFileValue> values, SequenceFileType type) : base(startFrame, endFrame, colR, colG, colB, comment, isActive, camFileFileID, camFilePathID, values, type) {}
     }
 }
