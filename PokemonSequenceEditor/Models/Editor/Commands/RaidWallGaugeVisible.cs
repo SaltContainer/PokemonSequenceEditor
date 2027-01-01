@@ -4,18 +4,19 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.RaidWallGaugeVisible)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.RaidWallGaugeVisible)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.RaidWallGaugeVisible)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.RaidWallGaugeVisible)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.RaidWallGaugeVisible)]
     public class RaidWallGaugeVisible : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.RaidWallGaugeVisible;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.RaidWallGaugeVisible;
         public override string Name => "RaidWallGaugeVisible";
         public override string Color => "lightblue";
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("visible")]
         [DefaultValue(true)]
 		public bool Visible { get; set; }

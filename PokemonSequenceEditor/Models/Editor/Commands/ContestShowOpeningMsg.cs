@@ -5,11 +5,11 @@ using System.ComponentModel;
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
     [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ContestShowOpeningMsg)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ContestShowOpeningMsg)]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.ContestShowOpeningMsg)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestShowOpeningMsg)]
     public class ContestShowOpeningMsg : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.ContestShowOpeningMsg;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestShowOpeningMsg;
         public override string Name => "ContestShowOpeningMsg";
         public override string Color => "orange";
         public override string Type => "one_frame";

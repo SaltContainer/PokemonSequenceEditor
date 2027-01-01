@@ -5,11 +5,11 @@ using System.ComponentModel;
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
     [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.DispEffectDispBackGroundTrg)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.DispEffectDispBackGroundTrg)]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.DispEffectDispBackGroundTrg)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DispEffectDispBackGroundTrg)]
     public class DispEffectDispBackGroundTrg : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.DispEffectDispBackGroundTrg;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.DispEffectDispBackGroundTrg;
         public override string Name => "DispEffectDispBackGroundTrg";
         public override string Color => "lightgreen";
         public override string Type => "one_frame";

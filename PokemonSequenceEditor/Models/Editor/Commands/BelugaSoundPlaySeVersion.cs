@@ -4,28 +4,29 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.BelugaSoundPlaySeVersion)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.BelugaSoundPlaySeVersion)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.BelugaSoundPlaySeVersion)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.BelugaSoundPlaySeVersion)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.BelugaSoundPlaySeVersion)]
     public class BelugaSoundPlaySeVersion : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.BelugaSoundPlaySeVersion;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.BelugaSoundPlaySeVersion;
         public override string Name => "BelugaSoundPlaySeVersion";
         public override string Color => "blue";
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("pikaEvent")]
         [DefaultValue("")]
 		public string PikaEvent { get; set; }
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("eeveEvent")]
         [DefaultValue("")]
 		public string EeveEvent { get; set; }
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("is3d")]
         [DefaultValue(true)]
 		public bool Is3d { get; set; }

@@ -4,12 +4,13 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.LabelModel)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.LabelModel)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.LabelModel)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.LabelModel)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.LabelModel)]
     public class LabelModel : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.LabelModel;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.LabelModel;
         public override string Name => "LabelModel";
         public override string Color => "pink";
         public override string Type => "";

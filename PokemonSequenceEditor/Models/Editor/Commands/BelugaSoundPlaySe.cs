@@ -4,23 +4,24 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.BelugaSoundPlaySe)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.BelugaSoundPlaySe)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.BelugaSoundPlaySe)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.BelugaSoundPlaySe)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.BelugaSoundPlaySe)]
     public class BelugaSoundPlaySe : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.BelugaSoundPlaySe;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.BelugaSoundPlaySe;
         public override string Name => "BelugaSoundPlaySe";
         public override string Color => "blue";
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("event")]
         [DefaultValue("")]
 		public string Event { get; set; }
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("is3d")]
         [DefaultValue(true)]
 		public bool Is3d { get; set; }

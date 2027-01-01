@@ -4,23 +4,24 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.SpecialCheckHitCameraAABBFlg)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.SpecialCheckHitCameraAABBFlg)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.SpecialCheckHitCameraAABBFlg)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.SpecialCheckHitCameraAABBFlg)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialCheckHitCameraAABBFlg)]
     public class SpecialCheckHitCameraAABBFlg : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.SpecialCheckHitCameraAABBFlg;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialCheckHitCameraAABBFlg;
         public override string Name => "SpecialCheckHitCameraAABBFlg";
         public override string Color => "yellow";
         public override string Type => "";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("poke")]
         [DefaultValue(true)]
 		public bool Poke { get; set; }
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("tra")]
         [DefaultValue(true)]
 		public bool Tra { get; set; }

@@ -4,23 +4,24 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.EffLensDistortionFlg)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.EffLensDistortionFlg)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.EffLensDistortionFlg)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.EffLensDistortionFlg)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffLensDistortionFlg)]
     public class EffLensDistortionFlg : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.EffLensDistortionFlg;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffLensDistortionFlg;
         public override string Name => "EffLensDistortionFlg";
         public override string Color => "lightgreen";
         public override string Type => "";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("enable")]
         [DefaultValue(true)]
 		public bool Enable { get; set; }
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("subCamera")]
         [DefaultValue(false)]
 		public bool SubCamera { get; set; }

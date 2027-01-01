@@ -4,12 +4,13 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ModelDelete)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ModelDelete)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.ModelDelete)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ModelDelete)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelDelete)]
     public class ModelDelete : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.ModelDelete;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelDelete;
         public override string Name => "ModelDelete";
         public override string Color => "pink";
         public override string Type => "";

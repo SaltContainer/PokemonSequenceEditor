@@ -5,11 +5,11 @@ using System.ComponentModel;
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
     [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ContestShowWazaAppealMsg)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ContestShowWazaAppealMsg)]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.ContestShowWazaAppealMsg)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestShowWazaAppealMsg)]
     public class ContestShowWazaAppealMsg : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.ContestShowWazaAppealMsg;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestShowWazaAppealMsg;
         public override string Name => "ContestShowWazaAppealMsg";
         public override string Color => "orange";
         public override string Type => "one_frame";

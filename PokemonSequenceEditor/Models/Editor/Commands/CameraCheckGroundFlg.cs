@@ -4,18 +4,19 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.CameraCheckGroundFlg)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.CameraCheckGroundFlg)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.CameraCheckGroundFlg)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.CameraCheckGroundFlg)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.CameraCheckGroundFlg)]
     public class CameraCheckGroundFlg : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.CameraCheckGroundFlg;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.CameraCheckGroundFlg;
         public override string Name => "CameraCheckGroundFlg";
         public override string Color => "yellow";
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("flg")]
         [DefaultValue(true)]
 		public bool Flg { get; set; }

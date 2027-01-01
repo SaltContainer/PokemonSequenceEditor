@@ -4,18 +4,19 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.PokemonVisibleOther)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.PokemonVisibleOther)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.PokemonVisibleOther)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.PokemonVisibleOther)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonVisibleOther)]
     public class PokemonVisibleOther : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.PokemonVisibleOther;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonVisibleOther;
         public override string Name => "PokemonVisibleOther";
         public override string Color => "red";
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("visible")]
         [DefaultValue(false)]
 		public bool Visible { get; set; }

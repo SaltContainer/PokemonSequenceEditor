@@ -5,23 +5,24 @@ using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.SpecialFieldEffectCreate)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.SpecialFieldEffectCreate)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.SpecialFieldEffectCreate)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.SpecialFieldEffectCreate)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialFieldEffectCreate)]
     public class SpecialFieldEffectCreate : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.SpecialFieldEffectCreate;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialFieldEffectCreate;
         public override string Name => "SpecialFieldEffectCreate";
         public override string Color => "purple";
         public override string Type => "one_frame";
         public override string PreFunc => "PreloadGroundParticle";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("type")]
         [DefaultValue(0)]
 		public SEQ_DEF_FWAZA_TYPE WazaType { get; set; }
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("ofs")]
         [DefaultValue(new float[] {0.0f, 0.0f, 0.0f})]
 		public Vector3 Ofs { get; set; }

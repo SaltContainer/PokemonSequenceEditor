@@ -4,23 +4,24 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.GPokemonFieldEffect)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.GPokemonFieldEffect)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.GPokemonFieldEffect)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.GPokemonFieldEffect)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.GPokemonFieldEffect)]
     public class GPokemonFieldEffect : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.GPokemonFieldEffect;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.GPokemonFieldEffect;
         public override string Name => "GPokemonFieldEffect";
         public override string Color => "red";
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("trg")]
         [DefaultValue(SEQ_DEF_POS.SEQ_DEF_POS_DEF)]
 		public SEQ_DEF_POS Trg { get; set; }
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("enable")]
         [DefaultValue(false)]
 		public bool Enable { get; set; }

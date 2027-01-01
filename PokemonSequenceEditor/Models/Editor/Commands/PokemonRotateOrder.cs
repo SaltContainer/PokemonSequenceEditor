@@ -4,28 +4,29 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.PokemonRotateOrder)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.PokemonRotateOrder)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.PokemonRotateOrder)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.PokemonRotateOrder)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonRotateOrder)]
     public class PokemonRotateOrder : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.PokemonRotateOrder;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonRotateOrder;
         public override string Name => "PokemonRotateOrder";
         public override string Color => "red";
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("trgPoke")]
         [DefaultValue(SEQ_DEF_POS.SEQ_DEF_POS_DEF)]
 		public SEQ_DEF_POS TrgPoke { get; set; }
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("rotOrder")]
         [DefaultValue(0)]
 		public SEQ_DEF_ROTATE_ORDER RotOrder { get; set; }
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("move")]
         [DefaultValue(0)]
 		public SEQ_DEF_MOVETYPE Move { get; set; }

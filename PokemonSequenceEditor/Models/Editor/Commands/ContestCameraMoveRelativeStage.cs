@@ -6,11 +6,11 @@ using System.Numerics;
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
     [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ContestCameraMoveRelativeStage)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ContestCameraMoveRelativeStage)]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.ContestCameraMoveRelativeStage)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestCameraMoveRelativeStage)]
     public class ContestCameraMoveRelativeStage : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.ContestCameraMoveRelativeStage;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestCameraMoveRelativeStage;
         public override string Name => "ContestCameraMoveRelativeStage";
         public override string Color => "orange";
         public override string Type => "";

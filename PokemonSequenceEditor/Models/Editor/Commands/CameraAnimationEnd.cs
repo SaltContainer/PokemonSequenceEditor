@@ -4,18 +4,19 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.CameraAnimationEnd)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.CameraAnimationEnd)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.CameraAnimationEnd)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.CameraAnimationEnd)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.CameraAnimationEnd)]
     public class CameraAnimationEnd : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.CameraAnimationEnd;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.CameraAnimationEnd;
         public override string Name => "CameraAnimationEnd";
         public override string Color => "yellow";
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("isHoldPos")]
         [DefaultValue(true)]
 		public bool IsHoldPos { get; set; }

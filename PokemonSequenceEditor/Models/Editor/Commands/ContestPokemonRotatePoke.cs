@@ -5,11 +5,11 @@ using System.ComponentModel;
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
     [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ContestPokemonRotatePoke)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ContestPokemonRotatePoke)]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.ContestPokemonRotatePoke)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestPokemonRotatePoke)]
     public class ContestPokemonRotatePoke : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.ContestPokemonRotatePoke;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestPokemonRotatePoke;
         public override string Name => "ContestPokemonRotatePoke";
         public override string Color => "orange";
         public override string Type => "";

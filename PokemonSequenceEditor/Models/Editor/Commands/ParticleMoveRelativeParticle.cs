@@ -5,33 +5,34 @@ using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ParticleMoveRelativeParticle)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ParticleMoveRelativeParticle)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.ParticleMoveRelativeParticle)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ParticleMoveRelativeParticle)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ParticleMoveRelativeParticle)]
     public class ParticleMoveRelativeParticle : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.ParticleMoveRelativeParticle;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.ParticleMoveRelativeParticle;
         public override string Name => "ParticleMoveRelativeParticle";
         public override string Color => "green";
         public override string Type => "";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("trg")]
         [DefaultValue(1)]
 		public int Trg { get; set; }
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("pos")]
         [DefaultValue(new float[] {0.0f, 0.0f, 0.0f})]
 		public Vector3 Pos { get; set; }
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("isRotPos")]
         [DefaultValue(false)]
 		public bool IsRotPos { get; set; }
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("move")]
         [DefaultValue(0)]
 		public SEQ_DEF_MOVETYPE Move { get; set; }

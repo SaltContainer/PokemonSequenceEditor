@@ -4,18 +4,19 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.TrainerDispOther)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.TrainerDispOther)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.TrainerDispOther)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.TrainerDispOther)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.TrainerDispOther)]
     public class TrainerDispOther : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.TrainerDispOther;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.TrainerDispOther;
         public override string Name => "TrainerDispOther";
         public override string Color => "lightyellow";
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("isDisp")]
         [DefaultValue(false)]
 		public bool IsDisp { get; set; }

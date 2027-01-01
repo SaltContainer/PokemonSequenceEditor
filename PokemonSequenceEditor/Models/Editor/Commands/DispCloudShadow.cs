@@ -5,11 +5,11 @@ using System.ComponentModel;
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
     [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.DispCloudShadow)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.DispCloudShadow)]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.DispCloudShadow)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DispCloudShadow)]
     public class DispCloudShadow : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.DispCloudShadow;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.DispCloudShadow;
         public override string Name => "DispCloudShadow";
         public override string Color => "lightgreen";
         public override string Type => "one_frame";

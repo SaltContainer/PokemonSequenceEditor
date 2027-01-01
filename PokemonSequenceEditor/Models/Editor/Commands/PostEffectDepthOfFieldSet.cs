@@ -5,11 +5,11 @@ using System.ComponentModel;
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
     [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.PostEffectDepthOfFieldSet)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.PostEffectDepthOfFieldSet)]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.PostEffectDepthOfFieldSet)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.PostEffectDepthOfFieldSet)]
     public class PostEffectDepthOfFieldSet : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.PostEffectDepthOfFieldSet;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.PostEffectDepthOfFieldSet;
         public override string Name => "PostEffectDepthOfFieldSet";
         public override string Color => "lightgreen";
         public override string Type => "";

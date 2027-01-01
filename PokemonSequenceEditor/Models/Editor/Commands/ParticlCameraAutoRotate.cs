@@ -5,28 +5,29 @@ using System.Numerics;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ParticlCameraAutoRotate)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ParticlCameraAutoRotate)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.ParticlCameraAutoRotate)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ParticlCameraAutoRotate)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ParticlCameraAutoRotate)]
     public class ParticlCameraAutoRotate : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.ParticlCameraAutoRotate;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.ParticlCameraAutoRotate;
         public override string Name => "ParticlCameraAutoRotate";
         public override string Color => "green";
         public override string Type => "";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("length")]
         [DefaultValue(0.0f)]
 		public float Length { get; set; }
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("ofs")]
         [DefaultValue(new float[] {0.0f, 0.0f, 0.0f})]
 		public Vector3 Ofs { get; set; }
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("subCamera")]
         [DefaultValue(false)]
 		public bool SubCamera { get; set; }

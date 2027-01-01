@@ -4,12 +4,13 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.EffStencilBufferDisable)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.EffStencilBufferDisable)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.EffStencilBufferDisable)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.EffStencilBufferDisable)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffStencilBufferDisable)]
     public class EffStencilBufferDisable : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.EffStencilBufferDisable;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffStencilBufferDisable;
         public override string Name => "EffStencilBufferDisable";
         public override string Color => "lightgreen";
         public override string Type => "one_frame";

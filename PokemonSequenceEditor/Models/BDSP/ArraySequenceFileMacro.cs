@@ -5,7 +5,7 @@ namespace PokemonSequenceEditor.Models.BDSP
 {
     public class ArraySequenceFileMacro
     {
-        public CommandNo CommandNo { get; set; }
+        public BDSPCommandNo CommandNo { get; set; }
         public string Name { get; set; }
         public ArrayContainer<ArraySequenceFileValue> Values { get; set; }
         public UnityFileReference CamFile { get; set; }

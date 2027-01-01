@@ -4,18 +4,19 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ModelSetAutoRotate)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ModelSetAutoRotate)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.ModelSetAutoRotate)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ModelSetAutoRotate)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelSetAutoRotate)]
     public class ModelSetAutoRotate : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.ModelSetAutoRotate;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelSetAutoRotate;
         public override string Name => "ModelSetAutoRotate";
         public override string Color => "pink";
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("isEnable")]
         [DefaultValue(true)]
 		public bool IsEnable { get; set; }

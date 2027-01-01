@@ -4,18 +4,19 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ClusterSetSpawnTime)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ClusterSetSpawnTime)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.ClusterSetSpawnTime)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ClusterSetSpawnTime)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ClusterSetSpawnTime)]
     public class ClusterSetSpawnTime : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.ClusterSetSpawnTime;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.ClusterSetSpawnTime;
         public override string Name => "ClusterSetSpawnTime";
         public override string Color => "orange";
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("spawnTime")]
         [DefaultValue(-1)]
 		public int SpawnTime { get; set; }

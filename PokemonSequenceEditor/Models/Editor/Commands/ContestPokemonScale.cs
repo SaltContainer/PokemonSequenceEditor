@@ -6,11 +6,11 @@ using System.Numerics;
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
     [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ContestPokemonScale)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ContestPokemonScale)]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.ContestPokemonScale)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestPokemonScale)]
     public class ContestPokemonScale : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.ContestPokemonScale;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestPokemonScale;
         public override string Name => "ContestPokemonScale";
         public override string Color => "orange";
         public override string Type => "";

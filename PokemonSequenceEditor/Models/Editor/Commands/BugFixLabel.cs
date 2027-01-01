@@ -4,12 +4,13 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.BugFixLabel)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.BugFixLabel)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.BugFixLabel)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.BugFixLabel)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.BugFixLabel)]
     public class BugFixLabel : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.BugFixLabel;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.BugFixLabel;
         public override string Name => "BugFixLabel";
         public override string Color => "Black";
         public override string Type => "";

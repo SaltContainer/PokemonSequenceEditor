@@ -6,11 +6,11 @@ using System.Numerics;
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
     [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.DispEffectSpBackgroundTranslate)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.DispEffectSpBackgroundTranslate)]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.DispEffectSpBackgroundTranslate)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DispEffectSpBackgroundTranslate)]
     public class DispEffectSpBackgroundTranslate : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.DispEffectSpBackgroundTranslate;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.DispEffectSpBackgroundTranslate;
         public override string Name => "DispEffectSpBackgroundTranslate";
         public override string Color => "lightgreen";
         public override string Type => "";

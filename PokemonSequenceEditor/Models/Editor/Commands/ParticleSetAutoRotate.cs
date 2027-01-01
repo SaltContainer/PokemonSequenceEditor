@@ -4,18 +4,19 @@ using System.ComponentModel;
 
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
-    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.ParticleSetAutoRotate)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.ParticleSetAutoRotate)]
+    [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.ParticleSetAutoRotate)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ParticleSetAutoRotate)]
+    [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ParticleSetAutoRotate)]
     public class ParticleSetAutoRotate : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.ParticleSetAutoRotate;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.ParticleSetAutoRotate;
         public override string Name => "ParticleSetAutoRotate";
         public override string Color => "green";
         public override string Type => "one_frame";
         public override string PreFunc => "";
 
-		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
+		[ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY, SequenceFileType.SESD_SWSH])]
         [CommandValueName("isEnable")]
         [DefaultValue(true)]
 		public bool IsEnable { get; set; }

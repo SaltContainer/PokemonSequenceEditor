@@ -5,11 +5,11 @@ using System.ComponentModel;
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
     [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.DprPokemonMotionIndex)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.DprPokemonMotionIndex)]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.DprPokemonMotionIndex)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprPokemonMotionIndex)]
     public class DprPokemonMotionIndex : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.DprPokemonMotionIndex;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprPokemonMotionIndex;
         public override string Name => "DprPokemonMotionIndex";
         public override string Color => "red";
         public override string Type => "one_frame";

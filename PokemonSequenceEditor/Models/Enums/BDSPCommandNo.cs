@@ -1,6 +1,6 @@
 ﻿namespace PokemonSequenceEditor.Models.Enums
 {
-    public enum CommandNo : int
+    public enum BDSPCommandNo : int
     {
         DummyLabel = -1572055571,
         LabelPokemon = -1305081251,

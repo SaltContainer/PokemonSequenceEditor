@@ -5,11 +5,11 @@ using System.ComponentModel;
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
     [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.UniQualitySettingsShadow)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.UniQualitySettingsShadow)]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.UniQualitySettingsShadow)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.UniQualitySettingsShadow)]
     public class UniQualitySettingsShadow : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.UniQualitySettingsShadow;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.UniQualitySettingsShadow;
         public override string Name => "UniQualitySettingsShadow";
         public override string Color => "violet";
         public override string Type => "one_frame";

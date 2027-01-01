@@ -5,11 +5,11 @@ using System.ComponentModel;
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
     [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.DprCameraGroundCheckFlg)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.DprCameraGroundCheckFlg)]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.DprCameraGroundCheckFlg)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprCameraGroundCheckFlg)]
     public class DprCameraGroundCheckFlg : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.DprCameraGroundCheckFlg;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprCameraGroundCheckFlg;
         public override string Name => "DprCameraGroundCheckFlg";
         public override string Color => "yellow";
         public override string Type => "one_frame";

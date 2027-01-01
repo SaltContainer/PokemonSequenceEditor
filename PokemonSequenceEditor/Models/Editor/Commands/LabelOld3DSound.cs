@@ -5,11 +5,11 @@ using System.ComponentModel;
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
     [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.LabelOld3DSound)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.LabelOld3DSound)]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.LabelOld3DSound)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.LabelOld3DSound)]
     public class LabelOld3DSound : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.LabelOld3DSound;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.LabelOld3DSound;
         public override string Name => "LabelOld3DSound";
         public override string Color => "blue";
         public override string Type => "";

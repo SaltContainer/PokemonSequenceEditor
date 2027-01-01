@@ -22,7 +22,7 @@ namespace PokemonSequenceEditor.Models.Editor
         public EditorSequenceFileGroup Group { get; set; }
         public SequenceFileType OriginalType { get; set; }
 
-        public abstract CommandNo CommandNo { get; }
+        public abstract BDSPCommandNo CommandNo { get; }
         public abstract string Name { get; }
         public abstract string Color { get; }
         public abstract string Type { get; }

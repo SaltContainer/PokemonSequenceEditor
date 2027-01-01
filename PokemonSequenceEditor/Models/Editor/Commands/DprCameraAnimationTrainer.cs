@@ -6,11 +6,11 @@ using System.Numerics;
 namespace PokemonSequenceEditor.Models.Editor.Commands
 {
     [ValidForFileType([SequenceFileType.BDSP_WITH_ARRAY, SequenceFileType.BDSP_NO_ARRAY])]
-    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)CommandNo.DprCameraAnimationTrainer)]
-    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)CommandNo.DprCameraAnimationTrainer)]
+    [CommandMetadata(SequenceFileType.BDSP_WITH_ARRAY, (long)BDSPCommandNo.DprCameraAnimationTrainer)]
+    [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprCameraAnimationTrainer)]
     public class DprCameraAnimationTrainer : EditorSequenceFileCommand
     {
-        public override CommandNo CommandNo => CommandNo.DprCameraAnimationTrainer;
+        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprCameraAnimationTrainer;
         public override string Name => "DprCameraAnimationTrainer";
         public override string Color => "yellow";
         public override string Type => "one_frame";
