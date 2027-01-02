@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialWaitSequence)]
     public class SpecialWaitSequence : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialWaitSequence;
         public override string Name => "SpecialWaitSequence";
         public override string Color => "purple";
         public override string Type => "one_frame";

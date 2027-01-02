@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ParticleStop)]
     public class ParticleStop : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ParticleStop;
         public override string Name => "ParticleStop";
         public override string Color => "green";
         public override string Type => "one_frame";

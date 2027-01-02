@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialAutoPilotSetEnable)]
     public class SpecialAutoPilotSetEnable : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialAutoPilotSetEnable;
         public override string Name => "SpecialAutoPilotSetEnable";
         public override string Color => "purple";
         public override string Type => "";

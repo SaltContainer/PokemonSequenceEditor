@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonRareEffect)]
     public class PokemonRareEffect : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonRareEffect;
         public override string Name => "PokemonRareEffect";
         public override string Color => "red";
         public override string Type => "one_frame";

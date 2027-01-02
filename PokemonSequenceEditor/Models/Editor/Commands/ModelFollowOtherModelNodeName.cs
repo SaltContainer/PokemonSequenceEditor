@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelFollowOtherModelNodeName)]
     public class ModelFollowOtherModelNodeName : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelFollowOtherModelNodeName;
         public override string Name => "ModelFollowOtherModelNodeName";
         public override string Color => "violet";
         public override string Type => "one_frame";

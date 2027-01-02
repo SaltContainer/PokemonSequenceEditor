@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.LightDirectionControl)]
     public class LightDirectionControl : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.LightDirectionControl;
         public override string Name => "LightDirectionControl";
         public override string Color => "lightgreen";
         public override string Type => "one_frame";

@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonHappyMotion)]
     public class PokemonHappyMotion : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonHappyMotion;
         public override string Name => "PokemonHappyMotion";
         public override string Color => "red";
         public override string Type => "one_frame";

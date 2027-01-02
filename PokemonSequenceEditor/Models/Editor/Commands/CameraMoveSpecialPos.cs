@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.CameraMoveSpecialPos)]
     public class CameraMoveSpecialPos : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.CameraMoveSpecialPos;
         public override string Name => "CameraMoveSpecialPos";
         public override string Color => "yellow";
         public override string Type => "";

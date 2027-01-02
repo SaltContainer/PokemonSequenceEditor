@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprCameraMovePositionBezier)]
     public class DprCameraMovePositionBezier : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprCameraMovePositionBezier;
         public override string Name => "DprCameraMovePositionBezier";
         public override string Color => "yellow";
         public override string Type => "";

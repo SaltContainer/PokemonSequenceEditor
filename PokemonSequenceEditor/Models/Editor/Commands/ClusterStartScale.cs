@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ClusterStartScale)]
     public class ClusterStartScale : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ClusterStartScale;
         public override string Name => "ClusterStartScale";
         public override string Color => "orange";
         public override string Type => "one_frame";

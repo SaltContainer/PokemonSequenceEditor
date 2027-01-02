@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialSetTimeZone)]
     public class SpecialSetTimeZone : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialSetTimeZone;
         public override string Name => "SpecialSetTimeZone";
         public override string Color => "purple";
         public override string Type => "";

@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelSetFloatParam)]
     public class ModelSetFloatParam : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelSetFloatParam;
         public override string Name => "ModelSetFloatParam";
         public override string Color => "pink";
         public override string Type => "";

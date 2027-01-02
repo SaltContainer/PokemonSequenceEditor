@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.PostEffectColorGradingFlg)]
     public class PostEffectColorGradingFlg : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PostEffectColorGradingFlg;
         public override string Name => "PostEffectColorGradingFlg";
         public override string Color => "lightgreen";
         public override string Type => "";

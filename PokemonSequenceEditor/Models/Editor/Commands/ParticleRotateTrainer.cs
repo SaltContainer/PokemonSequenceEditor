@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ParticleRotateTrainer)]
     public class ParticleRotateTrainer : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ParticleRotateTrainer;
         public override string Name => "ParticleRotateTrainer";
         public override string Color => "green";
         public override string Type => "";

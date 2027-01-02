@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprSetDOFSensorScale)]
     public class DprSetDOFSensorScale : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprSetDOFSensorScale;
         public override string Name => "DprSetDOFSensorScale";
         public override string Color => "yellow";
         public override string Type => "";

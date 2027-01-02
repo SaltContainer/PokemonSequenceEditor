@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.UniQualitySettingsShadow)]
     public class UniQualitySettingsShadow : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.UniQualitySettingsShadow;
         public override string Name => "UniQualitySettingsShadow";
         public override string Color => "violet";
         public override string Type => "one_frame";

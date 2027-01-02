@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestLaunchUserWaza)]
     public class ContestLaunchUserWaza : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestLaunchUserWaza;
         public override string Name => "ContestLaunchUserWaza";
         public override string Color => "orange";
         public override string Type => "";

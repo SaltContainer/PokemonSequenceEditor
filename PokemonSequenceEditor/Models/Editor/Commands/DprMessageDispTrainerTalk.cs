@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprMessageDispTrainerTalk)]
     public class DprMessageDispTrainerTalk : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprMessageDispTrainerTalk;
         public override string Name => "DprMessageDispTrainerTalk";
         public override string Color => "purple";
         public override string Type => "one_frame";

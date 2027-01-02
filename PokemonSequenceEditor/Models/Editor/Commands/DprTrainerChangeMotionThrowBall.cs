@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprTrainerChangeMotionThrowBall)]
     public class DprTrainerChangeMotionThrowBall : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprTrainerChangeMotionThrowBall;
         public override string Name => "DprTrainerChangeMotionThrowBall";
         public override string Color => "lightyellow";
         public override string Type => "one_frame";

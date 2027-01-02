@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialDeleteParticle)]
     public class SpecialDeleteParticle : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialDeleteParticle;
         public override string Name => "SpecialDeleteParticle";
         public override string Color => "purple";
         public override string Type => "one_frame";

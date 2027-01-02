@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffMagnificationSet)]
     public class EffMagnificationSet : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffMagnificationSet;
         public override string Name => "EffMagnificationSet";
         public override string Color => "lightgreen";
         public override string Type => "";

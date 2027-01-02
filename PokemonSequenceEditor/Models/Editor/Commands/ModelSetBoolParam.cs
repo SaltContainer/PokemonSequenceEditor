@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelSetBoolParam)]
     public class ModelSetBoolParam : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelSetBoolParam;
         public override string Name => "ModelSetBoolParam";
         public override string Color => "pink";
         public override string Type => "one_frame";

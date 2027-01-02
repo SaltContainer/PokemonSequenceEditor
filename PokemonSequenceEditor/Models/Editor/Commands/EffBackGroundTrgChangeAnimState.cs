@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffBackGroundTrgChangeAnimState)]
     public class EffBackGroundTrgChangeAnimState : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffBackGroundTrgChangeAnimState;
         public override string Name => "EffBackGroundTrgChangeAnimState";
         public override string Color => "pink";
         public override string Type => "one_frame";

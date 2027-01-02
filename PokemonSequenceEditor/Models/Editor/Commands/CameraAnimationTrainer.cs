@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.CameraAnimationTrainer)]
     public class CameraAnimationTrainer : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.CameraAnimationTrainer;
         public override string Name => "CameraAnimationTrainer";
         public override string Color => "yellow";
         public override string Type => "one_frame";

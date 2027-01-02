@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ClusterSpeedDiffuse)]
     public class ClusterSpeedDiffuse : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ClusterSpeedDiffuse;
         public override string Name => "ClusterSpeedDiffuse";
         public override string Color => "orange";
         public override string Type => "one_frame";

@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.MessageWazaStart)]
     public class MessageWazaStart : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.MessageWazaStart;
         public override string Name => "MessageWazaStart";
         public override string Color => "purple";
         public override string Type => "one_frame";

@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DispEffectSpEnvironmentCharacterColorSet)]
     public class DispEffectSpEnvironmentCharacterColorSet : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DispEffectSpEnvironmentCharacterColorSet;
         public override string Name => "DispEffectSpEnvironmentCharacterColorSet";
         public override string Color => "lightgreen";
         public override string Type => "";

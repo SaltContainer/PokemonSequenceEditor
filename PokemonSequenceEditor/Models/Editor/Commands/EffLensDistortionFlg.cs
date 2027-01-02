@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffLensDistortionFlg)]
     public class EffLensDistortionFlg : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffLensDistortionFlg;
         public override string Name => "EffLensDistortionFlg";
         public override string Color => "lightgreen";
         public override string Type => "";

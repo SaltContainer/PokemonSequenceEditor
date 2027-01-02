@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.TestLabel)]
     public class TestLabel : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.TestLabel;
         public override string Name => "TestLabel";
         public override string Color => "Black";
         public override string Type => "";

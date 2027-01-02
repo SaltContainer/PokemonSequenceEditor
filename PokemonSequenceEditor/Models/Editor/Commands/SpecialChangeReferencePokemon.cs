@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialChangeReferencePokemon)]
     public class SpecialChangeReferencePokemon : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialChangeReferencePokemon;
         public override string Name => "SpecialChangeReferencePokemon";
         public override string Color => "purple";
         public override string Type => "";

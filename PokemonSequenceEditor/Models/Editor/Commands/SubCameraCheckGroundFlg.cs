@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SubCameraCheckGroundFlg)]
     public class SubCameraCheckGroundFlg : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SubCameraCheckGroundFlg;
         public override string Name => "SubCameraCheckGroundFlg";
         public override string Color => "yellow";
         public override string Type => "one_frame";

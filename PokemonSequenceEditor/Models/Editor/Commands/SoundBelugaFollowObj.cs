@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SoundBelugaFollowObj)]
     public class SoundBelugaFollowObj : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SoundBelugaFollowObj;
         public override string Name => "SoundBelugaFollowObj";
         public override string Color => "blue";
         public override string Type => "";

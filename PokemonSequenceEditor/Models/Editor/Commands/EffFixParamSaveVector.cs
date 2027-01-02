@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffFixParamSaveVector)]
     public class EffFixParamSaveVector : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffFixParamSaveVector;
         public override string Name => "EffFixParamSaveVector";
         public override string Color => "lightgreen";
         public override string Type => "one_frame";

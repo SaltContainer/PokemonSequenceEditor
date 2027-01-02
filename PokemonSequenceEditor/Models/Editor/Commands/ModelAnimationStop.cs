@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelAnimationStop)]
     public class ModelAnimationStop : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelAnimationStop;
         public override string Name => "ModelAnimationStop";
         public override string Color => "pink";
         public override string Type => "one_frame";

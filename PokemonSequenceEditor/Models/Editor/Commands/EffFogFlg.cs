@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffFogFlg)]
     public class EffFogFlg : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffFogFlg;
         public override string Name => "EffFogFlg";
         public override string Color => "lightgreen";
         public override string Type => "";

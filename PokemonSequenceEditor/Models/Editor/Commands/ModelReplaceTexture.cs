@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelReplaceTexture)]
     public class ModelReplaceTexture : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelReplaceTexture;
         public override string Name => "ModelReplaceTexture";
         public override string Color => "pink";
         public override string Type => "one_frame";

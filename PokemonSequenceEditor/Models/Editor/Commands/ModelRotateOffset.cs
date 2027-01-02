@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelRotateOffset)]
     public class ModelRotateOffset : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelRotateOffset;
         public override string Name => "ModelRotateOffset";
         public override string Color => "pink";
         public override string Type => "";

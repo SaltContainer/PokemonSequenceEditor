@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprParticleCreateSeal)]
     public class DprParticleCreateSeal : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprParticleCreateSeal;
         public override string Name => "DprParticleCreateSeal";
         public override string Color => "green";
         public override string Type => "";

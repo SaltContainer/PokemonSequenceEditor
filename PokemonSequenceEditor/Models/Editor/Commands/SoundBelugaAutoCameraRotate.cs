@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SoundBelugaAutoCameraRotate)]
     public class SoundBelugaAutoCameraRotate : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SoundBelugaAutoCameraRotate;
         public override string Name => "SoundBelugaAutoCameraRotate";
         public override string Color => "blue";
         public override string Type => "";

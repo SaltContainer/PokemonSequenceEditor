@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.GaugeDamage)]
     public class GaugeDamage : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.GaugeDamage;
         public override string Name => "GaugeDamage";
         public override string Color => "lightblue";
         public override string Type => "";

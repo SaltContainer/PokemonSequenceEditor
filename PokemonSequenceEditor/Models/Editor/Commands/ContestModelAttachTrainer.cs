@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestModelAttachTrainer)]
     public class ContestModelAttachTrainer : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestModelAttachTrainer;
         public override string Name => "ContestModelAttachTrainer";
         public override string Color => "orange";
         public override string Type => "one_frame";

@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonEdgeEnable)]
     public class PokemonEdgeEnable : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonEdgeEnable;
         public override string Name => "PokemonEdgeEnable";
         public override string Color => "red";
         public override string Type => "one_frame";

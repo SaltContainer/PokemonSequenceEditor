@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprModelParticlePlay)]
     public class DprModelParticlePlay : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprModelParticlePlay;
         public override string Name => "DprModelParticlePlay";
         public override string Color => "pink";
         public override string Type => "";

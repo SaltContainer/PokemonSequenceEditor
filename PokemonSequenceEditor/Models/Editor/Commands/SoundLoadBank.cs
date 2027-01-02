@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.SoundLoadBank)]
     public class SoundLoadBank : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SoundLoadBank;
         public override string Name => "SoundLoadBank";
         public override string Color => "blue";
         public override string Type => "one_frame";

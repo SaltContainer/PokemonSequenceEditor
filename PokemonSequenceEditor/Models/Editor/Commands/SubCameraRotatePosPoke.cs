@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SubCameraRotatePosPoke)]
     public class SubCameraRotatePosPoke : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SubCameraRotatePosPoke;
         public override string Name => "SubCameraRotatePosPoke";
         public override string Color => "yellow";
         public override string Type => "";

@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.PostEffectDepthOfFieldSet)]
     public class PostEffectDepthOfFieldSet : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PostEffectDepthOfFieldSet;
         public override string Name => "PostEffectDepthOfFieldSet";
         public override string Color => "lightgreen";
         public override string Type => "";

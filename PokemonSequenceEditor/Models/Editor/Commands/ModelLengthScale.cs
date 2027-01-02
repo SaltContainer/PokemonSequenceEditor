@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelLengthScale)]
     public class ModelLengthScale : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelLengthScale;
         public override string Name => "ModelLengthScale";
         public override string Color => "pink";
         public override string Type => "";

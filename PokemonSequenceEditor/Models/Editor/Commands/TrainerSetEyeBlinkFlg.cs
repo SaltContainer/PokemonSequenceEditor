@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.TrainerSetEyeBlinkFlg)]
     public class TrainerSetEyeBlinkFlg : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.TrainerSetEyeBlinkFlg;
         public override string Name => "TrainerSetEyeBlinkFlg";
         public override string Color => "red";
         public override string Type => "";

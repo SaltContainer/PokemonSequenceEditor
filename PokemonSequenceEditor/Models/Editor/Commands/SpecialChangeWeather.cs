@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialChangeWeather)]
     public class SpecialChangeWeather : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialChangeWeather;
         public override string Name => "SpecialChangeWeather";
         public override string Color => "purple";
         public override string Type => "one_frame";

@@ -15,6 +15,24 @@ namespace PokemonSequenceEditor.Models.SESD
         public byte[] ParamBytes { get; set; }
         public int ByteSize { get; set; }
 
+        public SESDSequenceFileCommand() { }
+
+        public SESDSequenceFileCommand(EditorSequenceFileCommand editorCommand)
+        {
+            StartFrame = editorCommand.StartFrame;
+            EndFrame = editorCommand.EndFrame;
+            GrpNo = editorCommand.Group.GrpNo;
+            Options = [.. editorCommand.Group.GroupOption.Select(o => new SESDSequenceFileGroupOption()
+            {
+                Unknown1 = (int)o.Option,
+                Unknown2 = 0,
+                Value = o.Value,
+            })];
+            CommandNo = editorCommand.Metadata.CommandID;
+            ParamBytes = [];
+            ByteSize = 0;
+        }
+
         public void FromBytes(byte[] bytes, SequenceFileType type, SESDVersion version)
         {
             int cursor = 0;

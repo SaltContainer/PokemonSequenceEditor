@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.TrainerChangeMotionSpeed)]
     public class TrainerChangeMotionSpeed : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.TrainerChangeMotionSpeed;
         public override string Name => "TrainerChangeMotionSpeed";
         public override string Color => "lightyellow";
         public override string Type => "one_frame";

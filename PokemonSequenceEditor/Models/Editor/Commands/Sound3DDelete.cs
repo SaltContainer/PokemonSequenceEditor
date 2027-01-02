@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.Sound3DDelete)]
     public class Sound3DDelete : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.Sound3DDelete;
         public override string Name => "Sound3DDelete";
         public override string Color => "blue";
         public override string Type => "one_frame";

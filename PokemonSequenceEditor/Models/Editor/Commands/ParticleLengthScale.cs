@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ParticleLengthScale)]
     public class ParticleLengthScale : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ParticleLengthScale;
         public override string Name => "ParticleLengthScale";
         public override string Color => "green";
         public override string Type => "";

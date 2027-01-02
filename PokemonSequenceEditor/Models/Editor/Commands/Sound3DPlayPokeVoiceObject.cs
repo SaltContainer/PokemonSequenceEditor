@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.Sound3DPlayPokeVoiceObject)]
     public class Sound3DPlayPokeVoiceObject : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.Sound3DPlayPokeVoiceObject;
         public override string Name => "Sound3DPlayPokeVoiceObject";
         public override string Color => "blue";
         public override string Type => "one_frame";

@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ClusterRotatePoke)]
     public class ClusterRotatePoke : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ClusterRotatePoke;
         public override string Name => "ClusterRotatePoke";
         public override string Color => "orange";
         public override string Type => "";

@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelSpMoveReset)]
     public class ModelSpMoveReset : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelSpMoveReset;
         public override string Name => "ModelSpMoveReset";
         public override string Color => "pink";
         public override string Type => "";

@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SubCameraAnimationChangeSpeed)]
     public class SubCameraAnimationChangeSpeed : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SubCameraAnimationChangeSpeed;
         public override string Name => "SubCameraAnimationChangeSpeed";
         public override string Color => "yellow";
         public override string Type => "one_frame";

@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.UIFogSet)]
     public class UIFogSet : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.UIFogSet;
         public override string Name => "UIFogSet";
         public override string Color => "lightgreen";
         public override string Type => "one_frame";

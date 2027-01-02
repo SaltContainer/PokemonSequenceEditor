@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SoundBelugaMovePosition)]
     public class SoundBelugaMovePosition : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SoundBelugaMovePosition;
         public override string Name => "SoundBelugaMovePosition";
         public override string Color => "blue";
         public override string Type => "one_frame";

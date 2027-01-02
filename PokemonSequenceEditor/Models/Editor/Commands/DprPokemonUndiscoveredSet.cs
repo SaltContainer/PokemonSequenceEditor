@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprPokemonUndiscoveredSet)]
     public class DprPokemonUndiscoveredSet : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprPokemonUndiscoveredSet;
         public override string Name => "DprPokemonUndiscoveredSet";
         public override string Color => "red";
         public override string Type => "";

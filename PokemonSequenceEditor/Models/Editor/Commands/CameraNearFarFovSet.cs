@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.CameraNearFarFovSet)]
     public class CameraNearFarFovSet : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.CameraNearFarFovSet;
         public override string Name => "CameraNearFarFovSet";
         public override string Color => "yellow";
         public override string Type => "";

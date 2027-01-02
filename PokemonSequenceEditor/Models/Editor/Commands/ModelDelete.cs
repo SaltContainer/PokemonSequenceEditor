@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelDelete)]
     public class ModelDelete : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelDelete;
         public override string Name => "ModelDelete";
         public override string Color => "pink";
         public override string Type => "";

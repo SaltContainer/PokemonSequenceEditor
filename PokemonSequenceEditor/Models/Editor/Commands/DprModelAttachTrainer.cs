@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprModelAttachTrainer)]
     public class DprModelAttachTrainer : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprModelAttachTrainer;
         public override string Name => "DprModelAttachTrainer";
         public override string Color => "pink";
         public override string Type => "one_frame";

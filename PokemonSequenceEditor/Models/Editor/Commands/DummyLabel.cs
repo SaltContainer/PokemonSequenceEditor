@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.DummyLabel)]
     public class DummyLabel : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DummyLabel;
         public override string Name => "DummyLabel";
         public override string Color => "white";
         public override string Type => "one_frame";

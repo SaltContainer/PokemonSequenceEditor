@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonRotateNode)]
     public class PokemonRotateNode : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonRotateNode;
         public override string Name => "PokemonRotateNode";
         public override string Color => "red";
         public override string Type => "";

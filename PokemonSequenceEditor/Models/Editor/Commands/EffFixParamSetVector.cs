@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffFixParamSetVector)]
     public class EffFixParamSetVector : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffFixParamSetVector;
         public override string Name => "EffFixParamSetVector";
         public override string Color => "lightgreen";
         public override string Type => "";

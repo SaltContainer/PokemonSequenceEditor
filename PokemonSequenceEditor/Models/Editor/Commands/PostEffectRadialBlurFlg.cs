@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.PostEffectRadialBlurFlg)]
     public class PostEffectRadialBlurFlg : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PostEffectRadialBlurFlg;
         public override string Name => "PostEffectRadialBlurFlg";
         public override string Color => "lightgreen";
         public override string Type => "";

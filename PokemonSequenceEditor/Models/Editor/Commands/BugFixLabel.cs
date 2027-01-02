@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.BugFixLabel)]
     public class BugFixLabel : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.BugFixLabel;
         public override string Name => "BugFixLabel";
         public override string Color => "Black";
         public override string Type => "";

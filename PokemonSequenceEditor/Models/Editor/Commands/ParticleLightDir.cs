@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ParticleLightDir)]
     public class ParticleLightDir : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ParticleLightDir;
         public override string Name => "ParticleLightDir";
         public override string Color => "green";
         public override string Type => "one_frame";

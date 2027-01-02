@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestModelChangeAnimationState)]
     public class ContestModelChangeAnimationState : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestModelChangeAnimationState;
         public override string Name => "ContestModelChangeAnimationState";
         public override string Color => "pink";
         public override string Type => "one_frame";

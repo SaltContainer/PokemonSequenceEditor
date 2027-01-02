@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelSpMoveShake)]
     public class ModelSpMoveShake : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelSpMoveShake;
         public override string Name => "ModelSpMoveShake";
         public override string Color => "pink";
         public override string Type => "";

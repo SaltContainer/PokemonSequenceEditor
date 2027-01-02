@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelMoveRelativeTrainer)]
     public class ModelMoveRelativeTrainer : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelMoveRelativeTrainer;
         public override string Name => "ModelMoveRelativeTrainer";
         public override string Color => "pink";
         public override string Type => "";

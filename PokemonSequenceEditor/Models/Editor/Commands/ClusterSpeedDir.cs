@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ClusterSpeedDir)]
     public class ClusterSpeedDir : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ClusterSpeedDir;
         public override string Name => "ClusterSpeedDir";
         public override string Color => "orange";
         public override string Type => "one_frame";

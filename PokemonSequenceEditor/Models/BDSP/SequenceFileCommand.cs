@@ -1,5 +1,6 @@
 ﻿using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.Editor;
+using PokemonSequenceEditor.Models.Enums;
 using PokemonSequenceEditor.Models.Unity;
 using System.Numerics;
 using System.Reflection;
@@ -30,7 +31,7 @@ namespace PokemonSequenceEditor.Models.BDSP
             IsActive = editorCommand.IsActive;
             Macro = new SequenceFileMacro()
             {
-                CommandNo = editorCommand.CommandNo,
+                CommandNo = (BDSPCommandNo)editorCommand.Metadata.CommandID,
                 Name = editorCommand.Name,
                 CamFile = new UnityFileReference()
                 {

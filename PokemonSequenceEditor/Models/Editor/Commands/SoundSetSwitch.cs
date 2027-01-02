@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.SoundSetSwitch)]
     public class SoundSetSwitch : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SoundSetSwitch;
         public override string Name => "SoundSetSwitch";
         public override string Color => "blue";
         public override string Type => "one_frame";

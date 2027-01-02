@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.LabelContestSpEffect)]
     public class LabelContestSpEffect : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.LabelContestSpEffect;
         public override string Name => "LabelContestSpEffect";
         public override string Color => "orange";
         public override string Type => "";

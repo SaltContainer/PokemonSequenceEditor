@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ClusterMoveSpecialPos)]
     public class ClusterMoveSpecialPos : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ClusterMoveSpecialPos;
         public override string Name => "ClusterMoveSpecialPos";
         public override string Color => "orange";
         public override string Type => "";

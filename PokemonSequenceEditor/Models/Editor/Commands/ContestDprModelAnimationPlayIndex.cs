@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestDprModelAnimationPlayIndex)]
     public class ContestDprModelAnimationPlayIndex : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestDprModelAnimationPlayIndex;
         public override string Name => "ContestDprModelAnimationPlayIndex";
         public override string Color => "orange";
         public override string Type => "";

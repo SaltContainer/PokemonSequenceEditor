@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SoundBelugaMoveRelativePoke)]
     public class SoundBelugaMoveRelativePoke : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SoundBelugaMoveRelativePoke;
         public override string Name => "SoundBelugaMoveRelativePoke";
         public override string Color => "blue";
         public override string Type => "";

@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.MessageDispSelect)]
     public class MessageDispSelect : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.MessageDispSelect;
         public override string Name => "MessageDispSelect";
         public override string Color => "purple";
         public override string Type => "one_frame";

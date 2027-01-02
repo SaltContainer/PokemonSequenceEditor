@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprParticleHide)]
     public class DprParticleHide : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprParticleHide;
         public override string Name => "DprParticleHide";
         public override string Color => "green";
         public override string Type => "one_frame";

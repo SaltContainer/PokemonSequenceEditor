@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialSyncDemoFade)]
     public class SpecialSyncDemoFade : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialSyncDemoFade;
         public override string Name => "SpecialSyncDemoFade";
         public override string Color => "purple";
         public override string Type => "one_frame";

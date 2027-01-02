@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestPokemonMoveReset)]
     public class ContestPokemonMoveReset : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestPokemonMoveReset;
         public override string Name => "ContestPokemonMoveReset";
         public override string Color => "orange";
         public override string Type => "";

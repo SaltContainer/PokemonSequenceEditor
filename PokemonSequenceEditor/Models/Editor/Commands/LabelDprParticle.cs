@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.LabelDprParticle)]
     public class LabelDprParticle : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.LabelDprParticle;
         public override string Name => "LabelDprParticle";
         public override string Color => "green";
         public override string Type => "";

@@ -1,4 +1,5 @@
-﻿using PokemonSequenceEditor.Models.Editor;
+﻿using PokemonSequenceEditor.Models.Attributes;
+using PokemonSequenceEditor.Models.Editor;
 using PokemonSequenceEditor.Utils;
 using System.Numerics;
 using System.Reflection;
@@ -91,7 +92,7 @@ namespace PokemonSequenceEditor.Forms
             label.TextAlign = ContentAlignment.MiddleRight;
             label.Name = $"lb{property.Name}";
             label.TabIndex = Controls.Count - 1;
-            label.Text = $"{property.Name}:";
+            label.Text = $"{property.GetCustomAttribute<CommandValueNameAttribute>()?.Name ?? property.Name}:";
             label.Location = new Point(Constants.CommandEditor.PropertiesNameLocation.X,
                                        Constants.CommandEditor.PropertiesNameLocation.Y + (Constants.CommandEditor.PropertiesFullSize.Height * index));
             label.Size = Constants.CommandEditor.PropertiesNameSize;

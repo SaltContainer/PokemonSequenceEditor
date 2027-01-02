@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonMotionStopResource)]
     public class PokemonMotionStopResource : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonMotionStopResource;
         public override string Name => "PokemonMotionStopResource";
         public override string Color => "red";
         public override string Type => "one_frame";

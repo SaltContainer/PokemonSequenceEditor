@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.MessageDispTalk)]
     public class MessageDispTalk : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.MessageDispTalk;
         public override string Name => "MessageDispTalk";
         public override string Color => "purple";
         public override string Type => "one_frame";

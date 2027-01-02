@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestEmitVisualHeart)]
     public class ContestEmitVisualHeart : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestEmitVisualHeart;
         public override string Name => "ContestEmitVisualHeart";
         public override string Color => "orange";
         public override string Type => "";

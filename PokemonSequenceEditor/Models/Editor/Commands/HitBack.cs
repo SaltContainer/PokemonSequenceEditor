@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.HitBack)]
     public class HitBack : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.HitBack;
         public override string Name => "HitBack";
         public override string Color => "lightblue";
         public override string Type => "one_frame";

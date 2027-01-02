@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.LabelDprCamera)]
     public class LabelDprCamera : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.LabelDprCamera;
         public override string Name => "LabelDprCamera";
         public override string Color => "yellow";
         public override string Type => "";

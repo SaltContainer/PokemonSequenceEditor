@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.LabelCluster)]
     public class LabelCluster : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.LabelCluster;
         public override string Name => "LabelCluster";
         public override string Color => "orange";
         public override string Type => "";

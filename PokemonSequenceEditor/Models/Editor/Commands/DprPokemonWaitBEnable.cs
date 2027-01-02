@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprPokemonWaitBEnable)]
     public class DprPokemonWaitBEnable : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprPokemonWaitBEnable;
         public override string Name => "DprPokemonWaitBEnable";
         public override string Color => "red";
         public override string Type => "one_frame";

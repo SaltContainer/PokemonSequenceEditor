@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelSetConstantColor)]
     public class ModelSetConstantColor : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelSetConstantColor;
         public override string Name => "ModelSetConstantColor";
         public override string Color => "pink";
         public override string Type => "";

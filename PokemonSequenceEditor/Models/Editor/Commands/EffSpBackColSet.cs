@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffSpBackColSet)]
     public class EffSpBackColSet : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffSpBackColSet;
         public override string Name => "EffSpBackColSet";
         public override string Color => "lightgreen";
         public override string Type => "";

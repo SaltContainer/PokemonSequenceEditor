@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestSwitchMonitor)]
     public class ContestSwitchMonitor : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestSwitchMonitor;
         public override string Name => "ContestSwitchMonitor";
         public override string Color => "orange";
         public override string Type => "";

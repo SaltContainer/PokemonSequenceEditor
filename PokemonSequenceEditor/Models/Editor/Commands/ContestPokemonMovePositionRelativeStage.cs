@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestPokemonMovePositionRelativeStage)]
     public class ContestPokemonMovePositionRelativeStage : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestPokemonMovePositionRelativeStage;
         public override string Name => "ContestPokemonMovePositionRelativeStage";
         public override string Color => "orange";
         public override string Type => "";

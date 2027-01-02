@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffCascadeLevelSetModel)]
     public class EffCascadeLevelSetModel : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffCascadeLevelSetModel;
         public override string Name => "EffCascadeLevelSetModel";
         public override string Color => "lightgreen";
         public override string Type => "";

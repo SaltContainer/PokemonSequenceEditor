@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonReplaceAnimationConfig)]
     public class PokemonReplaceAnimationConfig : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonReplaceAnimationConfig;
         public override string Name => "PokemonReplaceAnimationConfig";
         public override string Color => "red";
         public override string Type => "one_frame";

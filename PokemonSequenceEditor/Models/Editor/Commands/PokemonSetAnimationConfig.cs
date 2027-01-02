@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonSetAnimationConfig)]
     public class PokemonSetAnimationConfig : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonSetAnimationConfig;
         public override string Name => "PokemonSetAnimationConfig";
         public override string Color => "red";
         public override string Type => "one_frame";

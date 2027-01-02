@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.CameraMoveRelativeOtherModel)]
     public class CameraMoveRelativeOtherModel : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.CameraMoveRelativeOtherModel;
         public override string Name => "CameraMoveRelativeOtherModel";
         public override string Color => "violet";
         public override string Type => "";

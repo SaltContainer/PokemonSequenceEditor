@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.GPokemonEffectVisible)]
     public class GPokemonEffectVisible : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.GPokemonEffectVisible;
         public override string Name => "GPokemonEffectVisible";
         public override string Color => "red";
         public override string Type => "one_frame";

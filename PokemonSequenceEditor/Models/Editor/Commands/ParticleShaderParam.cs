@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ParticleShaderParam)]
     public class ParticleShaderParam : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ParticleShaderParam;
         public override string Name => "ParticleShaderParam";
         public override string Color => "lightgreen";
         public override string Type => "";

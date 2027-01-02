@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprTrainerChangeMotionIndex)]
     public class DprTrainerChangeMotionIndex : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprTrainerChangeMotionIndex;
         public override string Name => "DprTrainerChangeMotionIndex";
         public override string Color => "lightyellow";
         public override string Type => "one_frame";

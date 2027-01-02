@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.LabelDispUI)]
     public class LabelDispUI : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.LabelDispUI;
         public override string Name => "LabelDispUI";
         public override string Color => "lightblue";
         public override string Type => "";

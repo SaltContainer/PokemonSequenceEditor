@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonDisableSleepEye)]
     public class PokemonDisableSleepEye : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonDisableSleepEye;
         public override string Name => "PokemonDisableSleepEye";
         public override string Color => "red";
         public override string Type => "";

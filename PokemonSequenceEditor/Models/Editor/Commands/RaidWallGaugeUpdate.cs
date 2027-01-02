@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.RaidWallGaugeUpdate)]
     public class RaidWallGaugeUpdate : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.RaidWallGaugeUpdate;
         public override string Name => "RaidWallGaugeUpdate";
         public override string Color => "lightblue";
         public override string Type => "one_frame";

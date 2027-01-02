@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffRadialBlurFlg)]
     public class EffRadialBlurFlg : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffRadialBlurFlg;
         public override string Name => "EffRadialBlurFlg";
         public override string Color => "lightgreen";
         public override string Type => "";

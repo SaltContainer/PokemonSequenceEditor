@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.VibrationPlay)]
     public class VibrationPlay : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.VibrationPlay;
         public override string Name => "VibrationPlay";
         public override string Color => "blue";
         public override string Type => "one_frame";

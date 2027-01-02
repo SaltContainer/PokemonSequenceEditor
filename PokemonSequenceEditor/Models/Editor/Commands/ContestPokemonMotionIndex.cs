@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestPokemonMotionIndex)]
     public class ContestPokemonMotionIndex : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestPokemonMotionIndex;
         public override string Name => "ContestPokemonMotionIndex";
         public override string Color => "orange";
         public override string Type => "one_frame";

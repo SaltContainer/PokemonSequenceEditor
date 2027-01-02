@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestHideDanceUI)]
     public class ContestHideDanceUI : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestHideDanceUI;
         public override string Name => "ContestHideDanceUI";
         public override string Color => "orange";
         public override string Type => "";

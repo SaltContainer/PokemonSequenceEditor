@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ClusterCreateEffect)]
     public class ClusterCreateEffect : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ClusterCreateEffect;
         public override string Name => "ClusterCreateEffect";
         public override string Color => "orange";
         public override string Type => "";

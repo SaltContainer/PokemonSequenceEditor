@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonSetEnableFloat)]
     public class PokemonSetEnableFloat : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonSetEnableFloat;
         public override string Name => "PokemonSetEnableFloat";
         public override string Color => "red";
         public override string Type => "one_frame";

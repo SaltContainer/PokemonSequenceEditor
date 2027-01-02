@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestCloseMsg)]
     public class ContestCloseMsg : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestCloseMsg;
         public override string Name => "ContestCloseMsg";
         public override string Color => "orange";
         public override string Type => "one_frame";

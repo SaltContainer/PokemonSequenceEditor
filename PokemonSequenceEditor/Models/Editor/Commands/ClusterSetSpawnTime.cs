@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ClusterSetSpawnTime)]
     public class ClusterSetSpawnTime : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ClusterSetSpawnTime;
         public override string Name => "ClusterSetSpawnTime";
         public override string Color => "orange";
         public override string Type => "one_frame";

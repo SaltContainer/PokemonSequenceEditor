@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ParticlCameraAutoRotate)]
     public class ParticlCameraAutoRotate : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ParticlCameraAutoRotate;
         public override string Name => "ParticlCameraAutoRotate";
         public override string Color => "green";
         public override string Type => "";

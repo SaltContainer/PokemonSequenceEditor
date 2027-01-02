@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.OtherModelCreate)]
     public class OtherModelCreate : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.OtherModelCreate;
         public override string Name => "OtherModelCreate";
         public override string Color => "violet";
         public override string Type => "";

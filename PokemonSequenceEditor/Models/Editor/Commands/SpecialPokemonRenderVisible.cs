@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialPokemonRenderVisible)]
     public class SpecialPokemonRenderVisible : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialPokemonRenderVisible;
         public override string Name => "SpecialPokemonRenderVisible";
         public override string Color => "purple";
         public override string Type => "";

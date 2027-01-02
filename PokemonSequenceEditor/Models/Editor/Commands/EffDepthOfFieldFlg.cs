@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffDepthOfFieldFlg)]
     public class EffDepthOfFieldFlg : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffDepthOfFieldFlg;
         public override string Name => "EffDepthOfFieldFlg";
         public override string Color => "lightgreen";
         public override string Type => "";

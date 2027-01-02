@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.BelugaSoundPlaySeVersion)]
     public class BelugaSoundPlaySeVersion : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.BelugaSoundPlaySeVersion;
         public override string Name => "BelugaSoundPlaySeVersion";
         public override string Color => "blue";
         public override string Type => "one_frame";

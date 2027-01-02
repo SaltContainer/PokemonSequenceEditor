@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialDynamicResolution)]
     public class SpecialDynamicResolution : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialDynamicResolution;
         public override string Name => "SpecialDynamicResolution";
         public override string Color => "purple";
         public override string Type => string.Empty;

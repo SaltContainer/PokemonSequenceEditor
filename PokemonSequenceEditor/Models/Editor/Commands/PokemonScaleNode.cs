@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonScaleNode)]
     public class PokemonScaleNode : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonScaleNode;
         public override string Name => "PokemonScaleNode";
         public override string Color => "red";
         public override string Type => "";

@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.SoundPostTrigger)]
     public class SoundPostTrigger : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SoundPostTrigger;
         public override string Name => "SoundPostTrigger";
         public override string Color => "blue";
         public override string Type => "one_frame";

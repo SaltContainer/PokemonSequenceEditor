@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.GPokemonSetLookAtPosition)]
     public class GPokemonSetLookAtPosition : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.GPokemonSetLookAtPosition;
         public override string Name => "GPokemonSetLookAtPosition";
         public override string Color => "red";
         public override string Type => "";

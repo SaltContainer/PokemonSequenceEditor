@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffFixParamSetFloat)]
     public class EffFixParamSetFloat : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffFixParamSetFloat;
         public override string Name => "EffFixParamSetFloat";
         public override string Color => "lightgreen";
         public override string Type => "";

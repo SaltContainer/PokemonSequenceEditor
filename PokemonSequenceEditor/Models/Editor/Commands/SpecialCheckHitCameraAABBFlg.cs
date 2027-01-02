@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialCheckHitCameraAABBFlg)]
     public class SpecialCheckHitCameraAABBFlg : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialCheckHitCameraAABBFlg;
         public override string Name => "SpecialCheckHitCameraAABBFlg";
         public override string Color => "yellow";
         public override string Type => "";

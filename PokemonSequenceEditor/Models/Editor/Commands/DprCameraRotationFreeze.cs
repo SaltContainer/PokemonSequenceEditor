@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprCameraRotationFreeze)]
     public class DprCameraRotationFreeze : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprCameraRotationFreeze;
         public override string Name => "DprCameraRotationFreeze";
         public override string Color => "yellow";
         public override string Type => "";

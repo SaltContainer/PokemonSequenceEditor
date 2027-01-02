@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelFollowTrainer)]
     public class ModelFollowTrainer : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelFollowTrainer;
         public override string Name => "ModelFollowTrainer";
         public override string Color => "pink";
         public override string Type => "one_frame";

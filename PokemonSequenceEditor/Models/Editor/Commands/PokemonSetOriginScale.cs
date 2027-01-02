@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonSetOriginScale)]
     public class PokemonSetOriginScale : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonSetOriginScale;
         public override string Name => "PokemonSetOriginScale";
         public override string Color => "red";
         public override string Type => "";

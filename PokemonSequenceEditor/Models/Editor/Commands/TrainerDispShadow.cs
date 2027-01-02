@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.TrainerDispShadow)]
     public class TrainerDispShadow : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.TrainerDispShadow;
         public override string Name => "TrainerDispShadow";
         public override string Color => "lightyellow";
         public override string Type => "one_frame";

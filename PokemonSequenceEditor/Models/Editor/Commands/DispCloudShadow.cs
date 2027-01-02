@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DispCloudShadow)]
     public class DispCloudShadow : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DispCloudShadow;
         public override string Name => "DispCloudShadow";
         public override string Color => "lightgreen";
         public override string Type => "one_frame";

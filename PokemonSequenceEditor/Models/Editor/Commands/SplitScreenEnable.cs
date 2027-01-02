@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SplitScreenEnable)]
     public class SplitScreenEnable : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SplitScreenEnable;
         public override string Name => "SplitScreenEnable";
         public override string Color => "lightgreen";
         public override string Type => "";

@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.LabelUniQualitySettings)]
     public class LabelUniQualitySettings : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.LabelUniQualitySettings;
         public override string Name => "LabelUniQualitySettings";
         public override string Color => "violet";
         public override string Type => "";

@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelSetVectorParam)]
     public class ModelSetVectorParam : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelSetVectorParam;
         public override string Name => "ModelSetVectorParam";
         public override string Color => "pink";
         public override string Type => "";

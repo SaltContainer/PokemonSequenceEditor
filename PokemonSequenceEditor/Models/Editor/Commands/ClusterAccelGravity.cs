@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ClusterAccelGravity)]
     public class ClusterAccelGravity : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ClusterAccelGravity;
         public override string Name => "ClusterAccelGravity";
         public override string Color => "orange";
         public override string Type => "one_frame";

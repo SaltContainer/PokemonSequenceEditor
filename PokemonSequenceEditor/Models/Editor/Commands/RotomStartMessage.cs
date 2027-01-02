@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.RotomStartMessage)]
     public class RotomStartMessage : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.RotomStartMessage;
         public override string Name => "RotomStartMessage";
         public override string Color => "darkred";
         public override string Type => "one_frame";

@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.LabelVibration)]
     public class LabelVibration : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.LabelVibration;
         public override string Name => "LabelVibration";
         public override string Color => "blue";
         public override string Type => "";

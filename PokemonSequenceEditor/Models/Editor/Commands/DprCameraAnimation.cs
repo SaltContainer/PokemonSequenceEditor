@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprCameraAnimation)]
     public class DprCameraAnimation : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprCameraAnimation;
         public override string Name => "DprCameraAnimation";
         public override string Color => "yellow";
         public override string Type => "one_frame";

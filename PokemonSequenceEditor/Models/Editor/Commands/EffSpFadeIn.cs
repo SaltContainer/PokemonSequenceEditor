@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffSpFadeIn)]
     public class EffSpFadeIn : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffSpFadeIn;
         public override string Name => "EffSpFadeIn";
         public override string Color => "lightgreen";
         public override string Type => "";

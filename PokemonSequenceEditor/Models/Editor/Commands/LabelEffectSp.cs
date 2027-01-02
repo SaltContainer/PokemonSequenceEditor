@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.LabelEffectSp)]
     public class LabelEffectSp : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.LabelEffectSp;
         public override string Name => "LabelEffectSp";
         public override string Color => "lightgreen";
         public override string Type => "";

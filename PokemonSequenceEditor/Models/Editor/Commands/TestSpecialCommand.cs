@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.TestSpecialCommand)]
     public class TestSpecialCommand : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.TestSpecialCommand;
         public override string Name => "TestSpecialCommand";
         public override string Color => "Black";
         public override string Type => "";

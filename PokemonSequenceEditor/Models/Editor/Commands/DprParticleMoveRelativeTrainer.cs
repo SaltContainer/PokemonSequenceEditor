@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprParticleMoveRelativeTrainer)]
     public class DprParticleMoveRelativeTrainer : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprParticleMoveRelativeTrainer;
         public override string Name => "DprParticleMoveRelativeTrainer";
         public override string Color => "green";
         public override string Type => "";

@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.LabelCamera)]
     public class LabelCamera : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.LabelCamera;
         public override string Name => "LabelCamera";
         public override string Color => "yellow";
         public override string Type => "";

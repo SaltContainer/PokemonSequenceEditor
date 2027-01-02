@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DispEffectSpBackgroundTranslate)]
     public class DispEffectSpBackgroundTranslate : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DispEffectSpBackgroundTranslate;
         public override string Name => "DispEffectSpBackgroundTranslate";
         public override string Color => "lightgreen";
         public override string Type => "";

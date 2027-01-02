@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.RotomDelete)]
     public class RotomDelete : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.RotomDelete;
         public override string Name => "RotomDelete";
         public override string Color => "darkred";
         public override string Type => "one_frame";

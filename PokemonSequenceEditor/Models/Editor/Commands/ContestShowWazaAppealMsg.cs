@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestShowWazaAppealMsg)]
     public class ContestShowWazaAppealMsg : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestShowWazaAppealMsg;
         public override string Name => "ContestShowWazaAppealMsg";
         public override string Color => "orange";
         public override string Type => "one_frame";

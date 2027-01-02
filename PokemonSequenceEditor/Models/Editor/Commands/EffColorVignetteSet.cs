@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffColorVignetteSet)]
     public class EffColorVignetteSet : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffColorVignetteSet;
         public override string Name => "EffColorVignetteSet";
         public override string Color => "lightgreen";
         public override string Type => "";

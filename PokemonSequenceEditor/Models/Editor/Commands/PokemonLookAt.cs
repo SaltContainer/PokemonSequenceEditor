@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonLookAt)]
     public class PokemonLookAt : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonLookAt;
         public override string Name => "PokemonLookAt";
         public override string Color => "red";
         public override string Type => "";

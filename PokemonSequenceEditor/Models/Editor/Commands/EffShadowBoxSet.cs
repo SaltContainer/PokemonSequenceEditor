@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffShadowBoxSet)]
     public class EffShadowBoxSet : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffShadowBoxSet;
         public override string Name => "EffShadowBoxSet";
         public override string Color => "lightgreen";
         public override string Type => "";

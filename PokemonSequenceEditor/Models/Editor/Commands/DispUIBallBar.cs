@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DispUIBallBar)]
     public class DispUIBallBar : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DispUIBallBar;
         public override string Name => "DispUIBallBar";
         public override string Color => "lightblue";
         public override string Type => "one_frame";

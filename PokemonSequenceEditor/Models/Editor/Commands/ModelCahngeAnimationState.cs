@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelCahngeAnimationState)]
     public class ModelCahngeAnimationState : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelCahngeAnimationState;
         public override string Name => "ModelCahngeAnimationState";
         public override string Color => "pink";
         public override string Type => "one_frame";

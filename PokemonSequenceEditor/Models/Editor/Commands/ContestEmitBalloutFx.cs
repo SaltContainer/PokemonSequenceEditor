@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestEmitBalloutFx)]
     public class ContestEmitBalloutFx : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestEmitBalloutFx;
         public override string Name => "ContestEmitBalloutFx";
         public override string Color => "orange";
         public override string Type => "";

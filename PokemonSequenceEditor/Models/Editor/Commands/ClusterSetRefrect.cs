@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ClusterSetRefrect)]
     public class ClusterSetRefrect : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ClusterSetRefrect;
         public override string Name => "ClusterSetRefrect";
         public override string Color => "orange";
         public override string Type => "one_frame";

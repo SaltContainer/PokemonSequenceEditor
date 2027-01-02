@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialFieldEffectCreate)]
     public class SpecialFieldEffectCreate : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialFieldEffectCreate;
         public override string Name => "SpecialFieldEffectCreate";
         public override string Color => "purple";
         public override string Type => "one_frame";

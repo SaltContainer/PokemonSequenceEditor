@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprParticleCreateCutSceneTrainer)]
     public class DprParticleCreateCutSceneTrainer : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprParticleCreateCutSceneTrainer;
         public override string Name => "DprParticleCreateCutSceneTrainer";
         public override string Color => "green";
         public override string Type => "";

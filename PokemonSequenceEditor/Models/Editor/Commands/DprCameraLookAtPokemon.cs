@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprCameraLookAtPokemon)]
     public class DprCameraLookAtPokemon : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprCameraLookAtPokemon;
         public override string Name => "DprCameraLookAtPokemon";
         public override string Color => "yellow";
         public override string Type => "";

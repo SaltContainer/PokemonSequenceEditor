@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffStencilBufferDisable)]
     public class EffStencilBufferDisable : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffStencilBufferDisable;
         public override string Name => "EffStencilBufferDisable";
         public override string Color => "lightgreen";
         public override string Type => "one_frame";

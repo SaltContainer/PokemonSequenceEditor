@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialFesTrainerSetup)]
     public class SpecialFesTrainerSetup : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialFesTrainerSetup;
         public override string Name => "SpecialFesTrainerSetup";
         public override string Color => "purple";
         public override string Type => "one_frame";

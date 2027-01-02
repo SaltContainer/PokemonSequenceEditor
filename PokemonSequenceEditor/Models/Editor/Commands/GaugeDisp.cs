@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.GaugeDisp)]
     public class GaugeDisp : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.GaugeDisp;
         public override string Name => "GaugeDisp";
         public override string Color => "lightblue";
         public override string Type => "one_frame";

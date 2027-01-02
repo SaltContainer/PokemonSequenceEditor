@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprCameraGroundCheckFlg)]
     public class DprCameraGroundCheckFlg : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprCameraGroundCheckFlg;
         public override string Name => "DprCameraGroundCheckFlg";
         public override string Color => "yellow";
         public override string Type => "one_frame";

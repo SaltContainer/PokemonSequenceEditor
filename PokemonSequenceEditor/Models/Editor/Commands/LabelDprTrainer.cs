@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.LabelDprTrainer)]
     public class LabelDprTrainer : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.LabelDprTrainer;
         public override string Name => "LabelDprTrainer";
         public override string Color => "lightyellow";
         public override string Type => "";

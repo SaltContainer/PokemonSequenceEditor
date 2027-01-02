@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprModelFollowModel)]
     public class DprModelFollowModel : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprModelFollowModel;
         public override string Name => "DprModelFollowModel";
         public override string Color => "pink";
         public override string Type => "one_frame";

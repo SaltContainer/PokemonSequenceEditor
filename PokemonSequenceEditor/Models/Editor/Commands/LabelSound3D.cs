@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.LabelSound3D)]
     public class LabelSound3D : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.LabelSound3D;
         public override string Name => "LabelSound3D";
         public override string Color => "blue";
         public override string Type => "";

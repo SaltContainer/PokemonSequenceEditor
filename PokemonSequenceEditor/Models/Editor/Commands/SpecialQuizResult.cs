@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialQuizResult)]
     public class SpecialQuizResult : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialQuizResult;
         public override string Name => "SpecialQuizResult";
         public override string Color => "purple";
         public override string Type => "one_frame";

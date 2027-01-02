@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprTrainerScale)]
     public class DprTrainerScale : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprTrainerScale;
         public override string Name => "DprTrainerScale";
         public override string Color => "lightyellow";
         public override string Type => "";

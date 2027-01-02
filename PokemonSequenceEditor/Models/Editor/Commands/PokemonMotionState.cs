@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonMotionState)]
     public class PokemonMotionState : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonMotionState;
         public override string Name => "PokemonMotionState";
         public override string Color => "red";
         public override string Type => "one_frame";

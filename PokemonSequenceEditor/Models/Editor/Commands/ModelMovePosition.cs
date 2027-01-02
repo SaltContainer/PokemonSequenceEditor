@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.ModelMovePosition)]
     public class ModelMovePosition : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ModelMovePosition;
         public override string Name => "ModelMovePosition";
         public override string Color => "pink";
         public override string Type => "";

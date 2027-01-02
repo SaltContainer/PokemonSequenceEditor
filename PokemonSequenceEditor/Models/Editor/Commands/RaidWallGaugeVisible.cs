@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.RaidWallGaugeVisible)]
     public class RaidWallGaugeVisible : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.RaidWallGaugeVisible;
         public override string Name => "RaidWallGaugeVisible";
         public override string Color => "lightblue";
         public override string Type => "one_frame";

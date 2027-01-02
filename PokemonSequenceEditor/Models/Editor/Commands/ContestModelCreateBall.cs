@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestModelCreateBall)]
     public class ContestModelCreateBall : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestModelCreateBall;
         public override string Name => "ContestModelCreateBall";
         public override string Color => "orange";
         public override string Type => "";

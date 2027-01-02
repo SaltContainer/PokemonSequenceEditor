@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.Sound3DFollowModel)]
     public class Sound3DFollowModel : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.Sound3DFollowModel;
         public override string Name => "Sound3DFollowModel";
         public override string Color => "blue";
         public override string Type => "one_frame";

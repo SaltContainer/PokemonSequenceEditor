@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.SoundFinishCheckInvalid)]
     public class SoundFinishCheckInvalid : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SoundFinishCheckInvalid;
         public override string Name => "SoundFinishCheckInvalid";
         public override string Color => "blue";
         public override string Type => "one_frame";

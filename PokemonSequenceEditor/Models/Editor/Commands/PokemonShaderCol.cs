@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonShaderCol)]
     public class PokemonShaderCol : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonShaderCol;
         public override string Name => "PokemonShaderCol";
         public override string Color => "red";
         public override string Type => "";

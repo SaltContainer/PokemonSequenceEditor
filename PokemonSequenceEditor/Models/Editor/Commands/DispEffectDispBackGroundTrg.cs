@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DispEffectDispBackGroundTrg)]
     public class DispEffectDispBackGroundTrg : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DispEffectDispBackGroundTrg;
         public override string Name => "DispEffectDispBackGroundTrg";
         public override string Color => "lightgreen";
         public override string Type => "one_frame";

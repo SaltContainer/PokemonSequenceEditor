@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialAutoPilotTrigger)]
     public class SpecialAutoPilotTrigger : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialAutoPilotTrigger;
         public override string Name => "SpecialAutoPilotTrigger";
         public override string Color => "purple";
         public override string Type => "one_frame";

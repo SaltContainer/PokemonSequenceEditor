@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffBackGroundLightDirection)]
     public class EffBackGroundLightDirection : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffBackGroundLightDirection;
         public override string Name => "EffBackGroundLightDirection";
         public override string Color => "lightgreen";
         public override string Type => "";

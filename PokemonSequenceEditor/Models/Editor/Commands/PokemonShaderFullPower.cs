@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonShaderFullPower)]
     public class PokemonShaderFullPower : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonShaderFullPower;
         public override string Name => "PokemonShaderFullPower";
         public override string Color => "red";
         public override string Type => "";

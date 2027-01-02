@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonFollowMode)]
     public class PokemonFollowMode : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonFollowMode;
         public override string Name => "PokemonFollowMode";
         public override string Color => "red";
         public override string Type => "one_frame";

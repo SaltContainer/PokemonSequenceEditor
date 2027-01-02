@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.DprTrainerMoveResetAll)]
     public class DprTrainerMoveResetAll : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.DprTrainerMoveResetAll;
         public override string Name => "DprTrainerMoveResetAll";
         public override string Color => "lightyellow";
         public override string Type => "one_frame";

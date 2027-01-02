@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.PokemonIntroMotion)]
     public class PokemonIntroMotion : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.PokemonIntroMotion;
         public override string Name => "PokemonIntroMotion";
         public override string Color => "red";
         public override string Type => "one_frame";

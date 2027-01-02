@@ -1,6 +1,7 @@
 ﻿using PokemonSequenceEditor.Models.Attributes;
 using PokemonSequenceEditor.Models.BDSP;
 using PokemonSequenceEditor.Models.Enums;
+using PokemonSequenceEditor.Models.SESD;
 using PokemonSequenceEditor.Models.Unity;
 using PokemonSequenceEditor.Utils;
 using System.ComponentModel;
@@ -22,7 +23,6 @@ namespace PokemonSequenceEditor.Models.Editor
         public EditorSequenceFileGroup Group { get; set; }
         public SequenceFileType OriginalType { get; set; }
 
-        public abstract BDSPCommandNo CommandNo { get; }
         public abstract string Name { get; }
         public abstract string Color { get; }
         public abstract string Type { get; }
@@ -144,11 +144,13 @@ namespace PokemonSequenceEditor.Models.Editor
                     CommandID = klass.GetCustomAttributes<CommandMetadataAttribute>().FirstOrDefault(a => a.Type == type)?.ID ?? 0,
                     Type = type,
                     Parameters = [.. GetClassSpecificProperties(klass).Where(p => p.GetCustomAttribute<ValidForFileTypeAttribute>().FileTypes.Contains(type))
+                        .OrderBy(p => p.GetCustomAttributes<CommandParameterOrderAttribute>().FirstOrDefault(a => a.Type == type)?.Order ?? 0)
                         .Select(p => new EditorParameterMetadata()
                         {
                             ParameterName = p.GetCustomAttribute<CommandValueNameAttribute>().Name,
                             Property = p,
                             ByteSize = p.GetCustomAttribute<CommandParameterByteSizeAttribute>()?.ByteSize ?? -1,
+                            Order = p.GetCustomAttributes<CommandParameterOrderAttribute>().FirstOrDefault(a => a.Type == type)?.Order ?? 0,
                             DefaultValue = p.GetCustomAttribute<DefaultValueAttribute>()?.Value,
                         })],
                 };
@@ -167,6 +169,14 @@ namespace PokemonSequenceEditor.Models.Editor
         {
             var klass = GetClassFromID(type, (long)c.Macro.CommandNo);
             var obj = Activator.CreateInstance(klass, [c.StartFrame, c.EndFrame, c.ColR, c.ColG, c.ColB, c.Comment, c.IsActive, c.Macro.CamFile.FileID, c.Macro.CamFile.PathID, c.Macro.Values.Array.ToDictionary(v => v.Name, v => v as ISequenceFileValue), type]);
+            return obj as EditorSequenceFileCommand;
+        }
+
+        public static EditorSequenceFileCommand ConvertFromSESDCommand(SESDSequenceFileCommand c, SequenceFileType type)
+        {
+            // TODO: Dict
+            var klass = GetClassFromID(type, c.CommandNo);
+            var obj = Activator.CreateInstance(klass, [c.StartFrame, c.EndFrame, (byte)255, (byte)255, (byte)255, string.Empty, 1, 0L, 0L, new Dictionary<string, ISequenceFileValue>(), type]);
             return obj as EditorSequenceFileCommand;
         }
     }

@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.ContestCaptureScene)]
     public class ContestCaptureScene : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.ContestCaptureScene;
         public override string Name => "ContestCaptureScene";
         public override string Color => "orange";
         public override string Type => "";

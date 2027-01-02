@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialMigawariVisibleZenryoku)]
     public class SpecialMigawariVisibleZenryoku : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialMigawariVisibleZenryoku;
         public override string Name => "SpecialMigawariVisibleZenryoku";
         public override string Color => "purple";
         public override string Type => "one_frame";

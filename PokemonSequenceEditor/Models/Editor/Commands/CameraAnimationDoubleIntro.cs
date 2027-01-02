@@ -12,7 +12,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.CameraAnimationDoubleIntro)]
     public class CameraAnimationDoubleIntro : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.CameraAnimationDoubleIntro;
         public override string Name => "CameraAnimationDoubleIntro";
         public override string Color => "yellow";
         public override string Type => "one_frame";

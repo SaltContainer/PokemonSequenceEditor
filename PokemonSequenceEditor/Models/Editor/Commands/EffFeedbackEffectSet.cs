@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffFeedbackEffectSet)]
     public class EffFeedbackEffectSet : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffFeedbackEffectSet;
         public override string Name => "EffFeedbackEffectSet";
         public override string Color => "lightgreen";
         public override string Type => "";

@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialAllReset)]
     public class SpecialAllReset : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialAllReset;
         public override string Name => "SpecialAllReset";
         public override string Color => "purple";
         public override string Type => "one_frame";

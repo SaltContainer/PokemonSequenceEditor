@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SubCameraResetFieldAll)]
     public class SubCameraResetFieldAll : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SubCameraResetFieldAll;
         public override string Name => "SubCameraResetFieldAll";
         public override string Color => "yellow";
         public override string Type => "";

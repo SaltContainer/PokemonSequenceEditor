@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialDeleteCamera)]
     public class SpecialDeleteCamera : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialDeleteCamera;
         public override string Name => "SpecialDeleteCamera";
         public override string Color => "purple";
         public override string Type => "one_frame";

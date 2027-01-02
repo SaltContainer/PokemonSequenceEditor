@@ -11,7 +11,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffPokeLightDirection)]
     public class EffPokeLightDirection : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffPokeLightDirection;
         public override string Name => "EffPokeLightDirection";
         public override string Color => "lightgreen";
         public override string Type => "";

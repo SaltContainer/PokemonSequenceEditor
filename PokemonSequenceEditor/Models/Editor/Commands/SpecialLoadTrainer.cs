@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.SpecialLoadTrainer)]
     public class SpecialLoadTrainer : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SpecialLoadTrainer;
         public override string Name => "SpecialLoadTrainer";
         public override string Color => "purple";
         public override string Type => "";

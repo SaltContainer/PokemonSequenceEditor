@@ -9,7 +9,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.BDSP_NO_ARRAY, (long)BDSPCommandNo.SoundPokePinchFlg)]
     public class SoundPokePinchFlg : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.SoundPokePinchFlg;
         public override string Name => "SoundPokePinchFlg";
         public override string Color => "blue";
         public override string Type => "";

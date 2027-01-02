@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.CameraAnimationEnd)]
     public class CameraAnimationEnd : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.CameraAnimationEnd;
         public override string Name => "CameraAnimationEnd";
         public override string Color => "yellow";
         public override string Type => "one_frame";

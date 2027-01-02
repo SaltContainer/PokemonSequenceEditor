@@ -10,7 +10,6 @@ namespace PokemonSequenceEditor.Models.Editor.Commands
     [CommandMetadata(SequenceFileType.SESD_SWSH, (long)SwShCommandNo.EffFixParamRemoveBool)]
     public class EffFixParamRemoveBool : EditorSequenceFileCommand
     {
-        public override BDSPCommandNo CommandNo => BDSPCommandNo.EffFixParamRemoveBool;
         public override string Name => "EffFixParamRemoveBool";
         public override string Color => "lightgreen";
         public override string Type => "one_frame";
